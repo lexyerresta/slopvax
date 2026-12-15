@@ -10,7 +10,7 @@ window.SLOPVAX_I18N = {
     lede: 'SLOPVAX adalah skill Claude Code open-source dan scanner tanpa dependency. Model dipaksa menumbuhkan <em>genom desain</em> dari dunia produkmu sendiri, membangun hanya dari genom itu, dan build akan gagal saat halaman kembali ke rata-rata statistik.',
     copy: 'Salin',
     herolinks: 'Baca kodenya di GitHub',
-    dark: 'Gelap', light: 'Terang', m1: 'Patogen tercatat', m2: 'Dicek otomatis', m3: 'Dependency', m4: 'Lisensi',
+    dark: 'Gelap', powered: 'Didukung oleh', light: 'Terang', m1: 'Patogen tercatat', m2: 'Dicek otomatis', m3: 'Dependency', m4: 'Lisensi',
     spec_h: 'Spesimen',
     spec_p: 'Kiri garis: sudah divaksin. Kanan garis: situs pendakian Fuji yang sama, versi buatan AI pada umumnya, belum diobati. Geser garisnya, atau fokuskan lalu pakai tombol panah. Kedua skor adalah hasil scanner sungguhan pada file yang sama persis.',
     stamp: 'Tervaksin',
