@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stensil — katalog ikon</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1C1B19; --paper: #EEEBE4; --plate: #3F6B57; --dust: #B9B3A6; --reg: #D2452B;
+      --click: 100ms; --slide: 240ms; --ease: cubic-bezier(.2,.8,.2,1.1);
+    }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 16px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+    h1 { font-size: 64px; line-height: 1; margin: 0 0 12px; font-weight: 600; }
+    h2 { font-size: 28px; margin: 0 0 8px; }
+    .masthead { padding: 96px 32px 24px; }
+    .catalogue { padding: 24px 32px 128px; }
+    .colophon { padding: 48px 32px; border-top: 1px solid var(--ink); }
+    .ruler { display: flex; align-items: center; gap: 12px; }
+    .ruler input { accent-color: var(--reg); width: 240px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; border-top: 1px solid var(--dust); border-left: 1px solid var(--dust); }
+    .plate { border-right: 1px solid var(--dust); border-bottom: 1px solid var(--dust); padding: 16px; border-radius: 2px;
+      background-image: linear-gradient(to right, rgba(63,107,87,.12) 1px, transparent 1px); /* slopvax-ignore ORN-04 */
+      background-size: 4px 4px; transition: transform var(--click) var(--ease); }
+    .plate:active { transform: translateY(1px); }
+    .plate button { all: unset; cursor: pointer; display: block; width: 100%; }
+    .plate button:focus-visible { outline: 2px solid var(--reg); outline-offset: 2px; }
+    .caption { margin-top: 8px; color: var(--plate); }
+    @media (prefers-reduced-motion: reduce) { .plate { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <p class="mono">Katalog No. 1 · {{metric:icon count}} ikon · 24 × 24 · stroke 1.5</p>
+    <h1>Stensil</h1>
+    <p>Ikon garis untuk antarmuka. Cari dalam bahasa Indonesia atau Inggris, salin sebagai SVG atau React.</p>
+    <label class="ruler mono">Ukuran <input type="range" min="16" max="48" value="24" aria-label="Ukuran pratinjau ikon" /> <output>24 px</output></label>
+  </header>
+
+  <main class="catalogue">
+    <h2>Arah</h2>
+    <div class="grid">
+      <div class="plate">
+        <button type="button" data-copy="arrow-up-right" aria-label="Salin SVG panah kanan atas">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </button>
+        <p class="caption mono">arrow-up-right · v1.0</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <p class="mono">Lisensi MIT. Tidak ditemukan? <a href="/request">Minta ikon baru</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "$schema_version": 1,
+  "product": "Example icon library",
+  "organ": "asset-library",
+  "host": ["graphic-designer", "frontend-dev", "layperson"],
+  "anchor": "Drafting stencil plate — punched shapes, measured grid, green plastic",
+  "tension": "Museum wall label — quiet, catalogued, every object has provenance",
+  "thesis": "It should feel like a catalogue of precision tools, for people who care about 1px.",
+  "genes": {
+    "pigment": "stencil green, gallery-wall off-white, label ink, registration red",
+    "structure": "faint 24-unit measured grid behind every icon; caption plates",
+    "behaviour": "things slot into place: short click (100ms) with tiny overshoot; nothing floats",
+    "voice": "catalogue captions: name, size, stroke, version. One dry sentence max.",
+    "material": "matte plastic and paper — no glass, no glow, no gloss"
+  },
+  "traits": { "volume": -1, "hand": -2, "density": 1, "kinesis": 0, "edge": 2, "mood": 0 },
+  "mark": "The ruler: drag it and every icon on the page re-renders at that size, grid and stroke recalculating live.",
+  "tokens": {
+    "palette": {
+      "ink": "#1C1B19",
+      "paper": "#EEEBE4",
+      "support": ["#3F6B57", "#B9B3A6"],
+      "accent": "#D2452B"
+    },
+    "fonts": ["IBM Plex Sans Condensed", "IBM Plex Mono"],
+    "scale_ratio": 1.333,
+    "space_base": 4,
+    "rhythm_ratio": 4,
+    "radius": [0, 2],
+    "elevation": "none — flat material",
+    "motion": { "click": "100ms", "slide": "240ms", "easing": "cubic-bezier(.2,.8,.2,1.1)" }
+  },
+  "mutations": [
+    { "id": "ORN-04", "where": "icon preview tiles", "reason": "structure gene: the measured grid IS the stencil plate" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "slopvax",
+  "version": "1.0.0",
+  "description": "A vaccine for AI slop: design-genome engine, slop scanner and vitals score for AI-built interfaces.",
+  "type": "module",
+  "bin": { "slopvax": "skills/slopvax/scripts/slopvax.mjs" },
+  "files": ["skills/slopvax", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node skills/slopvax/scripts/slopvax.mjs scan examples/alive --genome skills/slopvax/templates/slopvax.genome.json --gate 85" },
+  "keywords": ["ai-slop", "design", "lint", "ui", "claude-skill", "design-system"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/lexyerresta/slopvax.git" },
+  "homepage": "https://slopvax.nodezio.com"
+}

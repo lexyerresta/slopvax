@@ -1,0 +1,82 @@
+{
+  "$schema_version": 1,
+  "product": "SLOPVAX — slopvax.nodezio.com",
+  "organ": "devtool-landing",
+  "host": [
+    "frontend-dev",
+    "ui-ux-designer",
+    "graphic-designer",
+    "programmer"
+  ],
+  "anchor": "An amber glass vaccine vial with its printed pharmacy label — exact dosage, batch number, fine print, nothing extra",
+  "tension": "A herbarium specimen sheet — one pressed plant, mounted on wide white paper, labelled by hand in a corner; patient, archival, quiet",
+  "thesis": "It should feel like a well-kept laboratory archive, for people who care about the last 5% of a design.",
+  "genes": {
+    "pigment": "bone-white sheet, archival ink, amber vial glass, pressed-leaf sage, pencil-grey hairlines",
+    "structure": "a specimen mounted in generous white space; a small label in the corner; hairline rules instead of boxes",
+    "behaviour": "things settle, they don't bounce: 400ms ease-out; the specimen divider follows the hand 1:1",
+    "voice": "the pharmacy label: exact, calm, no adjectives. Numbers are measured or absent.",
+    "material": "paper and glass. Amber glass exists to keep light out, so the archive is kept dark by default; glass appears only as the amber accent, never as frosted UI"
+  },
+  "traits": {
+    "volume": -1,
+    "hand": -2,
+    "density": -1,
+    "kinesis": 0,
+    "edge": 1,
+    "mood": -2
+  },
+  "mark": "The specimen slide: drag a single hairline across a live AI-generated landing page and watch it become the vaccinated version; an amber seal appears only when the whole specimen is treated.",
+  "tokens": {
+    "palette": {
+      "ink": "#15171A",
+      "paper": "#F6F4EF",
+      "support": [
+        "#6E7178",
+        "#5E6F5A"
+      ],
+      "accent": "#A8571B",
+      "extra": [
+        "#ECE8DF",
+        "#0F1012",
+        "#17191C",
+        "#8E9198",
+        "#8FA08A",
+        "#D07A35"
+      ]
+    },
+    "fonts": [
+      "Newsreader",
+      "IBM Plex Mono"
+    ],
+    "scale_ratio": 1.5,
+    "space_base": 4,
+    "rhythm_ratio": 4,
+    "radius": [
+      0,
+      2
+    ],
+    "elevation": "none — paper is flat",
+    "motion": {
+      "settle": "400ms",
+      "divider": "direct (0ms)",
+      "easing": "cubic-bezier(.2,.7,.2,1)"
+    },
+    "themes": {
+      "night": "default — ink #ECE8DF on #0F1012, amber #D07A35",
+      "day": "on request — ink #15171A on #F6F4EF, amber #A8571B"
+    }
+  },
+  "refusals": [
+    "cream + serif + grain 'editorial' costume: no grain, no terracotta, the serif is a journal face chosen by the voice gene",
+    "glass cards: glass is the vial, a colour, not a blur",
+    "anything that bounces or loops"
+  ],
+  "mutations": [
+    {
+      "id": "PIG-04",
+      "where": "site default theme",
+      "reason": "material gene: amber glass protects its contents from light, the archive cabinet is dark; day theme always one click away"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SLOPVAX — a vaccine for AI slop</title>
+  <meta name="description" content="Open-source Claude Code skill and zero-dependency scanner. Gives AI-built interfaces a design genome and fails the build when they drift back to the average." />
+  <meta property="og:title" content="SLOPVAX — a vaccine for AI slop" />
+  <meta property="og:description" content="Design genome, slop scanner and vitals score for AI-built interfaces." />
+  <meta property="og:url" content="https://slopvax.nodezio.com" />
+  <meta name="theme-color" content="#0F1012" />
+  <script>try{var t=localStorage.getItem('slopvax-theme');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=8" />
+</head>
+<body>
+  <a class="skip" href="#specimen" data-i18n="skip">Skip to the specimen</a>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="SLOPVAX home">
+      <svg class="mark" width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.2 51.8 L46 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M46 18 L51.8 12.2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="41" r="6" fill="var(--amber)"/></svg>
+      <span class="brand__name">Slopvax</span>
+    </a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#specimen" data-i18n="nav1">Specimen</a>
+      <a href="#doses" data-i18n="nav2">Doses</a>
+      <a href="#genome" data-i18n="nav3">Genome</a>
+      <a href="#strains" data-i18n="nav4">Strains</a>
+      <a href="#install" data-i18n="nav5">Install</a>
+      <a href="https://github.com/lexyerresta/slopvax">GitHub</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </span>
+    <span class="theme" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="dark" aria-pressed="true" data-i18n="dark">Dark</button>
+      <button type="button" data-theme-set="light" aria-pressed="false" data-i18n="light">Light</button>
+    </span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker" data-i18n="field">Specimen No. 001 — a vaccine for AI slop</p>
+      <h1 data-i18n="h1">Your AI designs the average. <em>Vaccinate&nbsp;it.</em></h1>
+      <div class="hero__aside">
+        <p class="lede" data-i18n="lede">SLOPVAX is an open-source Claude Code skill and a zero-dependency scanner. It makes the model grow a <em>design genome</em> from your product's own world, build only from that genome, and fail the build when the page slides back to the statistical mean.</p>
+        <div class="cmd">
+          <code id="cmd-npx">npx github:lexyerresta/slopvax scan ./src</code>
+          <button type="button" class="copy" data-copy="cmd-npx" data-i18n="copy">Copy</button>
+        </div>
+        <p class="hero__links"><a href="https://github.com/lexyerresta/slopvax" data-i18n="herolinks">Read the source on GitHub</a></p>
+      </div>
+      <dl class="facts">
+        <div><dt data-i18n="m1">Pathogens catalogued</dt><dd>55</dd></div>
+        <div><dt data-i18n="m2">Checked automatically</dt><dd>45</dd></div>
+        <div><dt data-i18n="m3">Dependencies</dt><dd>0</dd></div>
+        <div><dt data-i18n="m4">Licence</dt><dd>MIT</dd></div>
+      </dl>
+    </section>
+
+    <section id="specimen" class="specimen" aria-labelledby="specimen-h">
+      <header class="sec-head">
+        <p class="sec-no">I</p>
+        <h2 id="specimen-h" data-i18n="spec_h">The specimen</h2>
+        <p class="sec-note" data-i18n="spec_p">Left of the line: treated. Right of it: a typical AI-generated landing page, untreated. Drag the line, or focus it and use the arrow keys. Both scores are real scanner runs on these exact files.</p>
+      </header>
+
+      <figure class="slide">
+        <div class="stage" id="stage">
+          <div class="stage__layer">
+            <iframe src="specimens/slop.html" title="Untreated specimen: typical AI landing page" tabindex="-1" loading="eager" scrolling="no"></iframe>
+          </div>
+          <div class="stage__layer stage__layer--treated">
+            <iframe src="specimens/alive.html" title="Treated specimen: page built from a genome" tabindex="-1" loading="eager" scrolling="no"></iframe>
+          </div>
+          <div class="divider" aria-hidden="true"><span class="divider__grip"></span></div>
+          <p class="seal" id="seal" aria-hidden="true"><em data-i18n="stamp">Vaccinated</em><span>100 / 100</span></p>
+          <input class="stage__range" id="range" type="range" min="0" max="100" value="22" aria-label="Divider position: share of the specimen that is treated" data-i18n-aria="range" />
+        </div>
+        <figcaption class="tags">
+          <dl class="tag">
+            <dt data-i18n="la_dt">A — untreated</dt>
+            <dd class="tag__score">16<small>/100</small></dd>
+            <dd class="tag__verdict" data-i18n="la_v">Slop · 10 lethal · 55 findings</dd>
+            <dd data-i18n="la_d">Invented metrics, a fake testimonial, dead links, an indigo-to-purple gradient, three glass cards, an eyebrow pill above the headline.</dd>
+          </dl>
+          <dl class="tag tag--treated">
+            <dt data-i18n="lb_dt">B — treated</dt>
+            <dd class="tag__score">100<small>/100</small></dd>
+            <dd class="tag__verdict" data-i18n="lb_v">Alive · 0 findings · genome loaded</dd>
+            <dd data-i18n="lb_d">Anchor: drafting stencil × museum wall label. Every colour, face and radius traced to the genome. Unknown numbers left as visible slots.</dd>
+          </dl>
+        </figcaption>
+      </figure>
+
+      <details class="report">
+        <summary data-i18n="report">Read the lab report for specimen A</summary>
+<pre>SLOPVAX v1.0.0 · 1 files · genome: none (EMBRYO)
+
+ LETHAL  TRU-01 Invented metric · Truth · 4×
+   slop.html:30  10,000+ designers<!-- slopvax-ignore TRU-01 -->
+   slop.html:30  4.9/5<!-- slopvax-ignore TRU-01 -->
+   ↳ Unless the user supplied it, replace with {{metric:…}}.
+ LETHAL  TRU-02 Phantom people / filler text · Truth · 4×
+   slop.html:51  John Doe<!-- slopvax-ignore TRU-02 -->
+ LETHAL  TRU-03 Dead control · Truth · 2×
+ SEVERE  PIG-01 Violet drift gradient · Specificity · 2×
+   slop.html:10  linear-gradient(90deg, &#35;6366f1, &#35;a855f7, &#35;ec4899)<!-- slopvax-ignore PIG-01 -->
+ SEVERE  ORN-01 Glass plague · Specificity · 3×
+ SEVERE  ORN-05 Eyebrow pill above headline · Specificity · 1×
+ SEVERE  VOX-01 Hype lexicon · Specificity · 8×
+   unlock · supercharge · seamless · elevate · best-in-class …<!-- slopvax-ignore VOX-01 -->
+ SEVERE  FRM-01 Dead rhythm · Pulse · 5/5 sections use py-24
+ …
+
+VITALS   Truth 0 · Specificity 0 · Craft 9 · Pulse 7
+SCORE    16/100  ·  SLOP  (10 lethal)</pre>
+      </details>
+    </section>
+
+    <section id="doses" class="doses" aria-labelledby="doses-h">
+      <header class="sec-head">
+        <p class="sec-no">II</p>
+        <h2 id="doses-h" data-i18n="doses_h">Course of doses</h2>
+        <p class="sec-note" data-i18n="doses_p">Six steps, in this order. The skill refuses to call a page finished without the first and the last.</p>
+      </header>
+      <ol class="course">
+        <li><span class="course__n">01</span><h3>Seed</h3><p data-i18n="d1">Reads the soil: existing genome, tokens in code, the surface and who it serves. One question to the user at most.</p><code>organ · host</code></li>
+        <li><span class="course__n">02</span><h3>Grow</h3><p data-i18n="d2">Breeds a genome: a physical anchor, a contradicting tension, six polar traits with an extremity budget, one signature mark.</p><code>slopvax.genome.json</code></li>
+        <li><span class="course__n">03</span><h3>Express</h3><p data-i18n="d3">Builds strictly from the genome. Any value not inherited from it is a mutation and needs a written reason.</p><code data-i18n="d3b">your UI</code></li>
+        <li><span class="course__n">04</span><h3>Scan</h3><p data-i18n="d4">45 pathogen checks, entropy metrics for palette, rhythm and type scale, and drift against the genome.</p><code>--json · --gate</code></li>
+        <li><span class="course__n">05</span><h3>Vitals</h3><p data-i18n="d5">Truth, Specificity, Craft, Pulse: 25 points each. Then four human senses: swap, squint, stranger, thumbnail.</p><code data-i18n="d5b">score + verdict</code></li>
+        <li><span class="course__n">06</span><h3>Booster</h3><p data-i18n="d6">The scanner goes into CI or a pre-commit hook. Any lethal finding fails the build.</p><code>exit 1</code></li>
+      </ol>
+      <ul class="verdicts" aria-label="Verdict scale">
+        <li data-i18n="v1"><b>Alive</b> 85 and above, no lethal</li>
+        <li data-i18n="v2"><b>Pulse</b> 70–84</li>
+        <li data-i18n="v3"><b>Coma</b> 50–69</li>
+        <li data-i18n="v4"><b>Slop</b> under 50, or any lethal</li>
+        <li data-i18n="v5"><b>Embryo</b> no genome yet</li>
+      </ul>
+    </section>
+
+    <section id="genome" class="genome" aria-labelledby="genome-h">
+      <div class="genome__text">
+        <header class="sec-head sec-head--tight">
+          <p class="sec-no">III</p>
+          <h2 id="genome-h" data-i18n="g_h">This page has a genome too</h2>
+        </header>
+        <p data-i18n="g_p1">Ban lists fail because a model designs by regressing to the mean: forbid purple gradients and it picks the next most common thing. SLOPVAX cures by <em>heredity</em> instead. Every visible decision has to come from a gene.</p>
+        <p data-i18n="g_p2">This site was grown from an amber glass vaccine vial crossed with a herbarium sheet. The vial gave the single amber accent, the exact label-like voice, and the dark cabinet: amber glass exists to keep light out, so the page opens at night. The herbarium gave the wide margins, the hairlines and the specimen mounted in the middle. The light theme is the same genome with the lamp on.</p>
+        <p class="traits"><span>volume −1</span><span>hand −2</span><span>density −1</span><span>kinesis 0</span><span>edge +1</span><span>mood −2</span><b>Σ 7</b></p>
+        <p><a href="slopvax.genome.json" data-i18n="g_link">Open this page's genome file</a></p>
+      </div>
+      <figure class="genome__file">
+        <figcaption data-i18n="g_cap">slopvax.genome.json — excerpt</figcaption>
+<pre><code>"anchor":  "An amber glass vaccine vial",
+"tension": "A herbarium specimen sheet",
+"genes": {
+  "pigment":   "bone-white sheet, archival ink, amber glass",
+  "structure": "a specimen mounted in white space; hairlines",
+  "behaviour": "things settle, they don't bounce",
+  "material":  "amber keeps light out: dark by default"
+},
+"mark":  "The specimen slide",
+"tokens": {
+  "palette": { "ink": "#15171A", "paper": "#F6F4EF",
+               "accent": "#A8571B" },
+  "fonts":   ["Newsreader", "IBM Plex Mono"]
+}</code></pre>
+      </figure>
+    </section>
+
+    <section id="strains" class="strains" aria-labelledby="strains-h">
+      <header class="sec-head">
+        <p class="sec-no">IV</p>
+        <h2 id="strains-h" data-i18n="s_h">Known strains</h2>
+        <p class="sec-note" data-i18n="s_p">55 pathogens in the atlas, 45 detected automatically. Each one records its lineage: where models picked it up, so you know which regression you are fighting.</p>
+      </header>
+      <div class="table-wrap">
+        <table class="atlas">
+          <thead><tr><th scope="col">ID</th><th scope="col" data-i18n="s_th1">Strain</th><th scope="col" data-i18n="s_th2">Class</th><th scope="col" data-i18n="s_th3">Lineage</th></tr></thead>
+          <tbody>
+            <tr><td>PIG-01</td><td>Violet drift</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l1">SaaS hero templates; framework default primaries</td></tr>
+            <tr><td>PIG-03</td><td>Gradient text</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l2">landing pages of the early 2020s</td></tr>
+            <tr><td>FRM-01</td><td>Dead rhythm</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l3">the same section padding copied down the page</td></tr>
+            <tr><td>FRM-02</td><td>Triplet reflex</td><td class="cls cls--mild" data-i18n="mild">mild</td><td data-i18n="l4">the "features" block of every template</td></tr>
+            <tr><td>ORN-05</td><td>Eyebrow pill</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l5">launch pages announcing a release</td></tr>
+            <tr><td>ORN-10</td><td>Fake terminal</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l6">devtool heroes with invented commands</td></tr>
+            <tr><td>KIN-01</td><td>Perpetual motion</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l7">utility animation classes left on</td></tr>
+            <tr><td>TRU-01</td><td>Invented metric</td><td class="cls cls--lethal" data-i18n="lethal">lethal</td><td data-i18n="l8">social-proof sections with no data behind them</td></tr>
+            <tr><td>TRU-03</td><td>Dead control</td><td class="cls cls--lethal" data-i18n="lethal">lethal</td><td data-i18n="l9">placeholder anchors that never got a destination</td></tr>
+            <tr><td>VOX-01</td><td>Hype lexicon</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l10">marketing copy, in English and Indonesian</td></tr>
+            <tr><td>VOX-03</td><td>Robot error</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l11">framework default error strings</td></tr>
+            <tr><td>GEN-04</td><td>Beige genome</td><td class="cls" data-i18n="severe">severe</td><td data-i18n="l12">every trait set to the middle</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="more" data-i18n="s_more"><a href="https://github.com/lexyerresta/slopvax/blob/main/skills/slopvax/references/pathogens.md">Read the full atlas</a>, and <a href="https://github.com/lexyerresta/slopvax/blob/main/skills/slopvax/references/immune.md">second-order slop</a>: the looks models reach for when told to avoid the first kind.</p>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="install-h">
+      <header class="sec-head">
+        <p class="sec-no">V</p>
+        <h2 id="install-h" data-i18n="i_h">Administer</h2>
+      </header>
+      <ol class="steps">
+        <li>
+          <p class="steps__label" data-i18n="i1">As a Claude Code skill</p>
+          <div class="cmd">
+            <code id="cmd-skill">git clone https://github.com/lexyerresta/slopvax &amp;&amp; cp -r slopvax/skills/slopvax ~/.claude/skills/</code>
+            <button type="button" class="copy" data-copy="cmd-skill" data-i18n="copy">Copy</button>
+          </div>
+        </li>
+        <li>
+          <p class="steps__label" data-i18n="i2">Start a genome in your project</p>
+          <div class="cmd">
+            <code id="cmd-init">npx github:lexyerresta/slopvax init</code>
+            <button type="button" class="copy" data-copy="cmd-init" data-i18n="copy">Copy</button>
+          </div>
+        </li>
+        <li>
+          <p class="steps__label" data-i18n="i3">Gate your CI</p>
+          <div class="cmd">
+            <code id="cmd-gate">npx github:lexyerresta/slopvax scan ./src --gate 80</code>
+            <button type="button" class="copy" data-copy="cmd-gate" data-i18n="copy">Copy</button>
+          </div>
+        </li>
+      </ol>
+      <p class="valid"><span data-i18n="valid_l">Valid for</span> — <span data-i18n="valid_p">frontend developers, UI/UX designers, graphic designers, backend developers (API errors, CLI output), and anyone who asks an AI for a website.</span></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <svg class="mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.2 51.8 L46 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M46 18 L51.8 12.2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="41" r="6" fill="var(--amber)"/></svg>
+    <p data-i18n="foot">Scanned with its own genome before release: <b>100/100, alive</b>. MIT licence. Part of <a href="https://nodezio.com">nodezio</a>.</p>
+    <a href="https://github.com/lexyerresta/slopvax">GitHub</a>
+  </footer>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script src="i18n.js?v=8" defer></script>
+  <script src="app.js?v=8" defer></script>
+</body>
+</html>
