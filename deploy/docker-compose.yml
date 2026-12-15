@@ -1,0 +1,14 @@
+# slopvax.nodezio.com — Cloudflare Tunnel public hostname points to http://127.0.0.1:4380
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4380:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    deploy:
+      resources:
+        limits:
+          memory: 64m
