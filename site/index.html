@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <a class="skip" href="#specimen" data-i18n="skip">Skip to the specimen</a>
@@ -66,7 +66,7 @@
       <header class="sec-head">
         <p class="sec-no">I</p>
         <h2 id="specimen-h" data-i18n="spec_h">The specimen</h2>
-        <p class="sec-note" data-i18n="spec_p">Left of the line: treated. Right of it: a typical AI-generated landing page, untreated. Drag the line, or focus it and use the arrow keys. Both scores are real scanner runs on these exact files.</p>
+        <p class="sec-note" data-i18n="spec_p">Left of the line: treated. Right of it: the same Fuji climbing site as a typical AI would build it, untreated. Drag the line, or focus it and use the arrow keys. Both scores are real scanner runs on these exact files.</p>
       </header>
 
       <figure class="slide">
@@ -85,14 +85,14 @@
           <dl class="tag">
             <dt data-i18n="la_dt">A — untreated</dt>
             <dd class="tag__score">16<small>/100</small></dd>
-            <dd class="tag__verdict" data-i18n="la_v">Slop · 10 lethal · 55 findings</dd>
-            <dd data-i18n="la_d">Invented metrics, a fake testimonial, dead links, an indigo-to-purple gradient, three glass cards, an eyebrow pill above the headline.</dd>
+            <dd class="tag__verdict" data-i18n="la_v">Slop · 11 lethal · 59 findings</dd>
+            <dd data-i18n="la_d">"FujiVerse": a Fuji photo under an indigo-to-pink overlay, gradient headline, glass cards, emoji, an eyebrow pill, and four numbers nobody measured.</dd>
           </dl>
           <dl class="tag tag--treated">
             <dt data-i18n="lb_dt">B — treated</dt>
             <dd class="tag__score">100<small>/100</small></dd>
             <dd class="tag__verdict" data-i18n="lb_v">Alive · 0 findings · genome loaded</dd>
-            <dd data-i18n="lb_d">Anchor: drafting stencil × museum wall label. Every colour, face and radius traced to the genome. Unknown numbers left as visible slots.</dd>
+            <dd data-i18n="lb_d">"Goraikō", same subject and photo. Anchor: a Fuji walking stick burned at every station × a Hokusai woodblock print. The only numbers are real altitudes.</dd>
           </dl>
         </figcaption>
       </figure>
@@ -102,15 +102,17 @@
 <pre>SLOPVAX v1.0.0 · 1 files · genome: none (EMBRYO)
 
  LETHAL  TRU-01 Invented metric · Truth · 4×
-   slop.html:30  10,000+ designers<!-- slopvax-ignore TRU-01 -->
-   slop.html:30  4.9/5<!-- slopvax-ignore TRU-01 -->
+   slop.html:34  50,000+ travelers<!-- slopvax-ignore TRU-01 -->
+   slop.html:34  99.9% satisfaction<!-- slopvax-ignore TRU-01 -->
+   slop.html:34  4.9/5<!-- slopvax-ignore TRU-01 -->
    ↳ Unless the user supplied it, replace with {{metric:…}}.
  LETHAL  TRU-02 Phantom people / filler text · Truth · 4×
-   slop.html:51  John Doe<!-- slopvax-ignore TRU-02 -->
- LETHAL  TRU-03 Dead control · Truth · 2×
- SEVERE  PIG-01 Violet drift gradient · Specificity · 2×
+   slop.html:46  John Doe, CEO at Acme Inc<!-- slopvax-ignore TRU-02 -->
+ LETHAL  TRU-03 Dead control · Truth · 3×
+ SEVERE  PIG-01 Violet drift gradient · Specificity · 3×
+   slop.html:11  linear-gradient(135deg, indigo → pink) over the photo<!-- slopvax-ignore PIG-01 -->
    slop.html:10  linear-gradient(90deg, &#35;6366f1, &#35;a855f7, &#35;ec4899)<!-- slopvax-ignore PIG-01 -->
- SEVERE  ORN-01 Glass plague · Specificity · 3×
+ SEVERE  ORN-01 Glass plague · Specificity · 4×
  SEVERE  ORN-05 Eyebrow pill above headline · Specificity · 1×
  SEVERE  VOX-01 Hype lexicon · Specificity · 8×
    unlock · supercharge · seamless · elevate · best-in-class …<!-- slopvax-ignore VOX-01 -->
@@ -118,7 +120,7 @@
  …
 
 VITALS   Truth 0 · Specificity 0 · Craft 9 · Pulse 7
-SCORE    16/100  ·  SLOP  (10 lethal)</pre>
+SCORE    16/100  ·  SLOP  (11 lethal)</pre>
       </details>
     </section>
 
@@ -242,7 +244,7 @@ SCORE    16/100  ·  SLOP  (10 lethal)</pre>
   </footer>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
-  <script src="i18n.js?v=8" defer></script>
-  <script src="app.js?v=8" defer></script>
+  <script src="i18n.js?v=9" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

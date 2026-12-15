@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>IconVerse — AI-powered icons</title>
+  <title>FujiVerse — AI-powered Fuji adventures</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body { font-family: 'Inter', sans-serif; background: #0a0a0a; }
     .hero-title { background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899); -webkit-background-clip: text; color: transparent; }
+    .hero-bg { background-image: linear-gradient(135deg, rgba(99,102,241,.75), rgba(168,85,247,.55), rgba(236,72,153,.45)), url('https://images.unsplash.com/photo-1780498178879-4064b19e6517?w=1600&q=80&auto=format&fit=crop'); background-size: cover; background-position: center; }
     .glow { box-shadow: 0 0 40px rgba(139, 92, 246, 0.5); }
     .glow-2 { box-shadow: 0 0 60px rgba(59, 130, 246, 0.6); }
     .float { animation: float 3s ease-in-out infinite; }
@@ -16,47 +17,45 @@
   </style>
 </head>
 <body class="text-white">
-  <nav class="fixed w-full backdrop-blur-md bg-white/5 border-b border-white/10">
-    <a href="#" class="font-bold">IconVerse</a>
+  <nav class="fixed w-full z-10 backdrop-blur-md bg-white/5 border-b border-white/10 px-8 py-4 flex justify-between">
+    <a href="#" class="font-bold">🗻 FujiVerse</a>
+    <a href="#" class="text-slate-300">Get started →</a>
   </nav>
 
-  <section class="py-24 relative overflow-hidden">
+  <section class="py-24 relative overflow-hidden hero-bg min-h-[800px] px-16 pt-40">
     <div class="absolute -top-20 left-1/2 w-96 h-96 bg-purple-500 rounded-full blur-3xl opacity-30"></div>
-    <span class="rounded-full px-3 py-1 text-xs bg-white/10 border border-white/20">✨ New: AI-powered icon generation</span>
-    <h1 class="text-6xl font-extrabold hero-title">Unlock Your Creative Potential 🚀</h1>
-    <p class="text-lg text-gray-400">Supercharge your workflow with seamless, beautiful icons. Fast, simple, and powerful.</p>
-    <button class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl px-6 py-3 glow">Get started →</button>
-    <a href="#" class="text-slate-300">Learn more →</a>
-    <p>Trusted by 10,000+ designers · 99.9% uptime · 4.9/5 rating</p>
-  </section>
+    <span class="rounded-full px-3 py-1 text-xs bg-white/10 border border-white/20">✨ New: AI-powered trip planner</span>
+    <h1 class="text-7xl font-extrabold hero-title mt-6">Unlock the Journey of a Lifetime 🚀</h1>
+    <p class="text-xl text-gray-200 mt-4">Supercharge your adventure with seamless, unforgettable Fuji experiences. Fast, simple, and powerful.</p>
+    <div class="flex gap-4 mt-8">
+      <button class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl px-6 py-3 glow">Book now →</button>
+      <a href="#" class="rounded-2xl px-6 py-3 backdrop-blur-md bg-white/10">Learn more →</a>
+    </div>
+    <p class="mt-6 text-gray-300">Trusted by 50,000+ travelers · 99.9% satisfaction · 4.9/5 rating</p>
 
-  <section class="py-24">
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="rounded-2xl backdrop-blur-xl bg-white/5 p-6 hover:-translate-y-1 glow-2"><h3>⚡ Lightning Fast</h3><p>Lorem ipsum dolor sit amet.</p></div>
-      <div class="rounded-2xl backdrop-blur-xl bg-white/5 p-6 hover:-translate-y-1"><h3>🎨 Beautiful Design</h3><p>Elevate your projects.</p></div>
-      <div class="rounded-2xl backdrop-blur-xl bg-white/5 p-6 hover:-translate-y-1"><h3>🔒 Secure</h3><p>Enterprise-grade, best-in-class.</p></div>
+    <div class="grid md:grid-cols-3 gap-6 mt-16">
+      <div class="rounded-2xl backdrop-blur-xl bg-white/10 p-6 hover:-translate-y-1 glow-2"><h3>⚡ Lightning Fast Booking</h3><p>Lorem ipsum dolor sit amet.</p></div>
+      <div class="rounded-2xl backdrop-blur-xl bg-white/10 p-6 hover:-translate-y-1"><h3>🌸 Breathtaking Views</h3><p>Elevate your travel game.</p></div>
+      <div class="rounded-2xl backdrop-blur-xl bg-white/10 p-6 hover:-translate-y-1"><h3>🔒 Safe &amp; Secure</h3><p>Enterprise-grade, best-in-class.</p></div>
     </div>
   </section>
 
-  <section class="py-24">
-    <div class="rounded-xl bg-zinc-900 p-4">
-      <div class="flex gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-yellow-500"></span><span class="w-3 h-3 rounded-full bg-green-500"></span></div>
-      <code>$ npx iconverse generate --ai</code>
-    </div>
-    <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> All systems operational
-  </section>
-
-  <section class="py-24">
+  <section class="py-24 px-16">
+    <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> All guides online
     <div class="grid grid-cols-3">
-      <div><img src="avatar.png" loading="lazy"><p>"Game-changer for our team!" — John Doe, CEO at Acme Inc</p></div>
+      <div><img src="avatar.png" loading="lazy"><p>"Game-changer for our trip!" — John Doe, CEO at Acme Inc</p></div>
     </div>
-    <p class="text-emerald-400">+23.5% productivity</p>
+    <p class="text-emerald-400">+35.5% happier travelers</p>
   </section>
 
-  <section class="py-24 text-center">
+  <section class="py-24 px-16 text-center">
     <h2>Solusi terbaik di era digital</h2>
     <div onClick="go()" class="cursor-pointer animate-bounce">Mulai sekarang</div>
     <p class="text-red-400">Oops! Something went wrong.</p>
+  </section>
+
+  <section class="py-24 px-16">
+    <p class="text-xs text-gray-500">Photo by Jayesh Patel on Unsplash</p>
   </section>
 </body>
 </html>

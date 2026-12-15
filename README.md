@@ -61,7 +61,7 @@ Ignore one line: `<!-- slopvax-ignore ORN-04 -->` (also `/* */` and `//`).
 
 ```bash
 node skills/slopvax/scripts/slopvax.mjs scan examples/slop      # → 16/100  SLOP
-node skills/slopvax/scripts/slopvax.mjs scan examples/alive --genome skills/slopvax/templates/slopvax.genome.json   # → 100/100 ALIVE
+node skills/slopvax/scripts/slopvax.mjs scan examples/alive --genome examples/alive/slopvax.genome.json   # → 100/100 ALIVE
 ```
 
 ## Layout

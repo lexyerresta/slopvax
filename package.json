@@ -6,7 +6,7 @@
   "bin": { "slopvax": "skills/slopvax/scripts/slopvax.mjs" },
   "files": ["skills/slopvax", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
-  "scripts": { "test": "node skills/slopvax/scripts/slopvax.mjs scan examples/alive --genome skills/slopvax/templates/slopvax.genome.json --gate 85" },
+  "scripts": { "test": "node skills/slopvax/scripts/slopvax.mjs scan examples/alive --genome examples/alive/slopvax.genome.json --gate 85" },
   "keywords": ["ai-slop", "design", "lint", "ui", "claude-skill", "design-system"],
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/lexyerresta/slopvax.git" },

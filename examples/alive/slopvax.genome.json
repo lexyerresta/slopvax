@@ -1,0 +1,28 @@
+{
+  "$schema_version": 1,
+  "product": "Goraikō — a night-climb guide to the Fuji sunrise (specimen)",
+  "organ": "landing",
+  "host": ["layperson"],
+  "anchor": "A kongō-zue: the wooden walking stick Fuji climbers carry, burned with a stamp at every station hut",
+  "tension": "A Hokusai woodblock print: flat planes, one horizon, the mountain small and certain",
+  "thesis": "It should feel like the last quiet hour before sunrise, for people about to climb through the night.",
+  "genes": {
+    "pigment": "night sky, washi paper, ember of the stamp iron, cold mist, the stick's wood",
+    "structure": "a single vertical stick marking stations; one horizon line; the photograph as the print",
+    "behaviour": "nothing moves. The night is still; the only change is light.",
+    "voice": "trail notes: altitude, season, when to turn back. No exclamation marks.",
+    "material": "wood, paper, burned ink. No glass, no glow"
+  },
+  "traits": { "volume": -1, "hand": 1, "density": -1, "kinesis": 0, "edge": 2, "mood": -1 },
+  "mark": "The walking stick: station stamps burned down the page, from 五合目 at 2,305 m to 頂上 at 3,776 m.",
+  "tokens": {
+    "palette": { "ink": "#ECE6D8", "paper": "#0C0E13", "support": ["#8D94A0", "#7A5236"], "accent": "#D2603A" },
+    "fonts": ["Shippori Mincho", "IBM Plex Mono"],
+    "scale_ratio": 1.5,
+    "radius": [0],
+    "motion": { "none": "still" }
+  },
+  "mutations": [
+    { "id": "PIG-04", "where": "whole page", "reason": "anchor: the climb happens at night, before sunrise" }
+  ]
+}

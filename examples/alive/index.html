@@ -1,57 +1,79 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stensil — katalog ikon</title>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet" />
+  <title>Goraikō — the night climb to the Fuji sunrise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #1C1B19; --paper: #EEEBE4; --plate: #3F6B57; --dust: #B9B3A6; --reg: #D2452B;
-      --click: 100ms; --slide: 240ms; --ease: cubic-bezier(.2,.8,.2,1.1);
+      --night: #0C0E13; --washi: #ECE6D8; --mist: #8D94A0; --wood: #7A5236; --ember: #D2603A;
+      --serif: 'Shippori Mincho', serif; --mono: 'IBM Plex Mono', monospace;
     }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 16px; }
-    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
-    h1 { font-size: 64px; line-height: 1; margin: 0 0 12px; font-weight: 600; }
-    h2 { font-size: 28px; margin: 0 0 8px; }
-    .masthead { padding: 96px 32px 24px; }
-    .catalogue { padding: 24px 32px 128px; }
-    .colophon { padding: 48px 32px; border-top: 1px solid var(--ink); }
-    .ruler { display: flex; align-items: center; gap: 12px; }
-    .ruler input { accent-color: var(--reg); width: 240px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0; border-top: 1px solid var(--dust); border-left: 1px solid var(--dust); }
-    .plate { border-right: 1px solid var(--dust); border-bottom: 1px solid var(--dust); padding: 16px; border-radius: 2px;
-      background-image: linear-gradient(to right, rgba(63,107,87,.12) 1px, transparent 1px); /* slopvax-ignore ORN-04 */
-      background-size: 4px 4px; transition: transform var(--click) var(--ease); }
-    .plate:active { transform: translateY(1px); }
-    .plate button { all: unset; cursor: pointer; display: block; width: 100%; }
-    .plate button:focus-visible { outline: 2px solid var(--reg); outline-offset: 2px; }
-    .caption { margin-top: 8px; color: var(--plate); }
-    @media (prefers-reduced-motion: reduce) { .plate { transition: none; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--night); color: var(--washi); font: 400 18px/1.7 var(--serif); }
+    a { color: inherit; }
+    a:focus-visible { outline: 1px solid var(--ember); outline-offset: 4px; }
+    .label { font: 400 12px/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
+
+    .bar { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 56px; border-bottom: 1px solid rgba(236, 230, 216, .12); }
+    .bar__name { font: 500 18px/1 var(--serif); letter-spacing: .08em; }
+    .bar__name span { font-family: var(--mono); font-size: 12px; color: var(--mist); margin-left: 12px; letter-spacing: .16em; }
+    .bar nav { display: flex; gap: 32px; }
+    .bar nav a { text-decoration: none; }
+
+    .print { display: grid; grid-template-columns: 168px 456px 1fr; height: 720px; }
+    .trail { position: relative; border-right: 1px solid rgba(236, 230, 216, .12); }
+    .notes { padding: 72px 48px 48px 48px; display: flex; flex-direction: column; }
+    h1 { margin: 24px 0 24px; font: 400 54px/1.12 var(--serif); letter-spacing: -.01em; }
+    h1 em { font-style: normal; color: var(--ember); }
+    .notes p { margin: 0; max-width: 34ch; color: var(--mist); }
+    .act { margin-top: auto; display: flex; gap: 32px; align-items: baseline; }
+    .act a:first-child { font: 500 18px/1 var(--serif); text-decoration: none; padding-bottom: 6px; border-bottom: 1px solid var(--ember); }
+
+    /* the walking stick */
+    .stick { position: absolute; left: 48px; top: 72px; bottom: 48px; width: 1px; background: var(--wood); margin: 0; padding: 0; list-style: none; }
+    .stick li { position: absolute; left: -14px; width: 28px; height: 28px; border: 1px solid var(--wood); border-radius: 50%;
+      display: grid; place-items: center; background: var(--night); font: 500 12px/1 var(--serif); color: var(--wood); }
+    .stick li.is-burned { border-color: var(--ember); color: var(--ember); }
+    .stick li span { position: absolute; left: 40px; top: 2px; white-space: nowrap; font: 400 12px/1.5 var(--mono); letter-spacing: .04em; color: var(--mist); }
+
+    .plate { position: relative; margin: 0; overflow: hidden; border-left: 1px solid rgba(236, 230, 216, .12); }
+    .plate img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; display: block; filter: saturate(.85) brightness(.78); }
+    .plate figcaption { position: absolute; left: 32px; bottom: 28px; }
+    .plate figcaption a { text-decoration: none; }
   </style>
 </head>
 <body>
-  <header class="masthead">
-    <p class="mono">Katalog No. 1 · {{metric:icon count}} ikon · 24 × 24 · stroke 1.5</p>
-    <h1>Stensil</h1>
-    <p>Ikon garis untuk antarmuka. Cari dalam bahasa Indonesia atau Inggris, salin sebagai SVG atau React.</p>
-    <label class="ruler mono">Ukuran <input type="range" min="16" max="48" value="24" aria-label="Ukuran pratinjau ikon" /> <output>24 px</output></label>
+  <header class="bar">
+    <p class="bar__name">Goraikō <span>ご来光</span></p>
+    <nav class="label" aria-label="Guide">
+      <a href="/route">Route</a><a href="/huts">Huts</a><a href="/cold">Cold</a><a href="/turn-back">When to turn back</a>
+    </nav>
   </header>
 
-  <main class="catalogue">
-    <h2>Arah</h2>
-    <div class="grid">
-      <div class="plate">
-        <button type="button" data-copy="arrow-up-right" aria-label="Salin SVG panah kanan atas">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </button>
-        <p class="caption mono">arrow-up-right · v1.0</p>
+  <main class="print">
+    <aside class="trail">
+      <ol class="stick" aria-label="Stations on the Yoshida Trail">
+        <li class="is-burned" style="top: 0">五<span>5th station<br />2,305 m</span></li>
+        <li style="top: 34%">七<span>7th station</span></li>
+        <li style="top: 58%">八<span>8th station</span></li>
+        <li style="top: calc(100% - 28px)">頂<span>Summit<br />3,776 m</span></li>
+      </ol>
+    </aside>
+    <section class="notes">
+      <p class="label">Yoshida Trail · night ascent · July to early September</p>
+      <h1>Leave at night.<br />Arrive before <em>the sun.</em></h1>
+      <p>A guide for climbing Fuji in the dark to watch the sunrise from the crater rim: pace, huts, the cold at the top, and the signs that mean you should turn back.</p>
+      <div class="act">
+        <a href="/plan">Plan the climb</a>
+        <a class="label" href="/turn-back">Safety notes</a>
       </div>
-    </div>
+    </section>
+    <figure class="plate">
+      <img src="https://images.unsplash.com/photo-1780498178879-4064b19e6517?w=1600&q=80&auto=format&fit=crop" width="1600" height="1067" alt="Mount Fuji's snow-capped summit under orange-lit clouds at sunrise" fetchpriority="high" />
+      <figcaption class="label">Photo · <a href="https://unsplash.com/@jayescapes">Jayesh Patel</a> / <a href="https://unsplash.com/photos/snow-capped-mount-fuji-at-sunrise-with-vibrant-clouds-zHRlfpTGXx8">Unsplash</a></figcaption>
+    </figure>
   </main>
-
-  <footer class="colophon">
-    <p class="mono">Lisensi MIT. Tidak ditemukan? <a href="/request">Minta ikon baru</a>.</p>
-  </footer>
 </body>
 </html>

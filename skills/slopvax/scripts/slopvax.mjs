@@ -192,7 +192,7 @@ def('KIN-04', 'M', 'Specificity', 'Hover lift on every card', 'Hover feedback fr
 });
 def('TRU-01', 'L', 'Truth', 'Invented metric', 'Unless the user supplied it, replace with {{metric:…}}.', c => {
   if (!c.markup) return [];
-  const re = /(?<!\{\{[^}]*)(?:\b\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?\s?[kKmMbB]?\+\s*(?:users|customers|developers|teams|companies|downloads|designers|creators|businesses|members|pengguna|pelanggan|developer|tim|perusahaan|unduhan|desainer|bisnis)|\b99(?:\.9+)?\s?%\s*(?:uptime|satisfaction|kepuasan)?|\b4\.[5-9]\s?\/\s?5\b|\b\d+(?:\.\d+)?x\s+(?:faster|lebih cepat|more productive)|[+↑]\s?\d{1,3}(?:\.\d+)?\s?%)/gi;
+  const re = /(?<!\{\{[^}]*)(?:\b\d{1,3}(?:[.,]\d{3})*(?:[.,]\d+)?\s?[kKmMbB]?\+\s*(?:users|customers|developers|teams|companies|downloads|designers|creators|businesses|members|travell?ers|clients|students|subscribers|reviews|installs|orders|projects|pengguna|pelanggan|developer|tim|perusahaan|unduhan|desainer|bisnis|wisatawan|siswa|pelajar|klien|ulasan)|\b99(?:\.9+)?\s?%\s*(?:uptime|satisfaction|kepuasan)?|\b4\.[5-9]\s?\/\s?5\b|\b\d+(?:\.\d+)?x\s+(?:faster|lebih cepat|more productive)|[+↑]\s?\d{1,3}(?:\.\d+)?\s?%)/gi;
   return all(re, c.vis).map(m => ({ index: m.index, detail: m[0].trim() }));
 });
 def('TRU-02', 'L', 'Truth', 'Phantom people / filler text', 'Real names with permission, or a {{testimonial}} slot.', c =>
