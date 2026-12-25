@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Perigee, design an orbit</title>
+<meta name="description" content="Set an altitude and a tilt, and see when a satellite flies over your city." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--blue:#1023C4;--deep:#0A1790;--white:#F5F7FF;--haze:#B9C3FF;--sun:#FFE95C;--face:'Geologica',sans-serif;--edge:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blue);color:var(--white);font:300 18px/1.55 var(--face)}
+h1,h2,p,dl,dd{margin:0}h1,h2{font-weight:300;letter-spacing:-.045em;line-height:1;text-wrap:balance}
+a{color:inherit;text-underline-offset:5px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+.sky{position:relative;height:100svh;min-height:680px;overflow:hidden}
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#globe:active{cursor:grabbing}
+.top{position:relative;display:flex;gap:28px;padding:22px var(--edge);pointer-events:none}
+.top a{pointer-events:auto;text-decoration:none}.top a:first-child{font-weight:600;font-size:20px;letter-spacing:-.03em;margin-right:auto}.top a:not(:first-child):hover{text-decoration:underline}
+h1{position:relative;pointer-events:none;font-size:clamp(46px,7.4vw,124px);padding:3vh var(--edge) 0;max-width:7.2ch}
+.dials{position:absolute;left:var(--edge);bottom:32px;width:min(340px,calc(100% - var(--edge)*2));display:grid;gap:18px}
+.dials label{display:grid;grid-template-columns:1fr auto;gap:4px}
+.dials output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;appearance:none;width:100%;height:30px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--haze)}
+input[type=range]::-moz-range-track{height:2px;background:var(--haze)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--sun)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--sun)}
+.pass{position:absolute;right:var(--edge);bottom:32px;width:min(330px,calc(100% - var(--edge)*2));text-align:right}
+.pass select{appearance:none;background:none;border:0;border-bottom:2px solid var(--sun);padding:2px 0;font-weight:600;cursor:pointer;text-align:right;field-sizing:content}
+.pass option{color:#0A1790}
+.pass strong{display:block;font-size:clamp(40px,4.8vw,80px);font-weight:300;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums}
+.pass p{color:var(--haze)}
+
+.how{background:var(--white);color:var(--deep);padding:clamp(80px,16vh,180px) var(--edge)}
+.how h2,.end h2{font-size:clamp(38px,5.6vw,94px);max-width:15ch}
+.how>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,7vw,120px);margin-top:clamp(48px,10vh,110px)}
+.how p{max-width:46ch}
+.how dl{border-top:2px solid var(--deep)}.how dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #BCC5F2}
+.how dd{font-weight:600;font-variant-numeric:tabular-nums}
+.end{padding:clamp(80px,16vh,180px) var(--edge) 32px}
+.btn{display:inline-block;margin-top:36px;background:var(--sun);color:var(--deep);padding:17px 28px;border-radius:40px;font-weight:600;text-decoration:none}.btn:hover{background:#FFF3A3}
+.end p{margin-top:clamp(60px,14vh,140px);color:var(--haze)}
+@media (max-width:760px){.sky{height:auto;min-height:0;display:flex;flex-direction:column}#globe{position:relative;height:96vw;flex:none;order:1}.dials,.pass{order:2}.dials,.pass{position:static;margin:0 var(--edge) 28px;text-align:left}.pass select{text-align:left}.how>div{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="sky">
+  <canvas id="globe" role="img" aria-label="Globe with your satellite's orbit. Drag to turn it."></canvas>
+  <header class="top"><a href="./">Perigee</a><a href="#how">The maths</a><a href="#talk">Talk to us</a></header>
+  <h1>Design an orbit</h1>
+  <div class="dials">
+    <label>Altitude<output id="altv"></output><input id="alt" type="range" min="300" max="2000" step="10" value="550" /></label>
+    <label>Tilt<output id="incv"></output><input id="inc" type="range" min="0" max="98" value="52" /></label>
+  </div>
+  <div class="pass"><p>Next pass over <select id="city" aria-label="City"></select></p><strong id="next" aria-live="polite"></strong><p id="dur"></p></div>
+</section>
+<section class="how" id="how">
+  <h2>Move a slider and watch physics argue back</h2>
+  <div><p>Go lower and the satellite moves faster but sees less ground. Go higher and it sees more, but every lap takes longer. Tilt decides how far north and south it ever gets, so a flat orbit will never fly over Reykjavík.</p>
+  <dl><div><dt>One lap</dt><dd id="lap"></dd></div><div><dt>Speed</dt><dd id="spd"></dd></div><div><dt>Laps a day</dt><dd id="laps"></dd></div><div><dt>Ground it can see at once</dt><dd id="see"></dd></div></dl></div>
+</section>
+<section class="end" id="talk"><h2>Have a payload and no idea where to put it?</h2><a class="btn" href="mailto:orbits@example.com">Write to an orbit planner</a><p>Sample company, real equations: a circular orbit over a spinning, perfectly round Earth. Good enough to learn from, not to fly with.</p></section>
+</main>
+<script>
+const LAND='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf8Af/AAAAAAAAAAAAAAAAAAAAAAAA//////+AAAAAAAADgAAAAAAAAAAAABf/f///wAA/AAAAAB8AAAAAAAAAABxAz4////wAAIAAAEAAPwAAAAAAAAAAfi/wAf//wAAAAADgAf/4AHAAAAAAAH4338AP//gAAAAAMBD///8DAAAgD4ACf53/wP//gAAA4AMH///////wAf///////////////wAf+GwAAAAAAAAP///////////////gANAAgAAAAAAAA3////////////////////////////+AP/////4g4D4AAAH5/////////////Af/////gHgA4AAAP5///////////P4AHgP///gH0AAAAAH4/////////+GMAADAB///4D+AAAAGCx/////////4A8AAAAA////v/gAAAODj/////////wA4AAAAAf///v/wAAAbv///////////AwAAAAAP/////wAAAH////////////AAAAAAAH////8YAAAB///////////9AAAAAAAD////8MAAAB///////////9AAAAAAAD////+AAAAB//7/P//////4AAAAAAAD////gAAAAfxvwPP//////jAAAAAAAD////AAAAAfif//n/////+CAAAAAAAD///+AAAAAfCLf/n////+MCAAAAAAAB///8AAAAAOORP/n/////mMAAAAAAAB///8AAAAAH+AC///////E8AAAAAAAAf//wAAAAAP/gB///////hgAAAAAAAAP//gAAAAAf/7////////gAAAAAAAAAP/AwAAAAAf////f/////gAAAAAAAAAF+AQAAAAB///+/v/////AAAAAAAAAAC+AAAAAAD/////0X////AAAAAAAAAAAeAQAAAAD////f/D///8gAAAAAAAAAAeGGAAAAH////v/B/z/QAAAAAAAAAAAPMBgAAAD////v+A/h+gAAAAAAAAAAAD8AAAAAD////34AeB/AgAAAAAAAAAAAfAAAAAH////3wAcAfggAAAAAAAAAAADAAAAAH////+AAcAfgwAAAAAAAAAAABDwAAAD////9wAMATAYAAAAAAAAAAAA//AAAB/////gAKAQAYAAAAAAAAAAAAH/gAAA/////gACAIAIAAAAAAAAAAAAH/8AAAeH///AAAAsGAAAAAAAAAAAAAH/+AAAAB//+AAAAcOAAAAAAAAAAAAAP/+AAAAD//8AAAAc+gAAAAAAAAAAAAP//gAAAD//4AAAAMeggAAAAAAAAAAAP//8AAAB//wAAAAGdi+AAAAAAAAAAAf///AAAA//wAAAACAAPkAAAAAAAAAAP///gAAA//wAAAABwAHwAAAAAAAAAAP///AAAA//wAAAAABoCYIAAAAAAAAAH///AAAAf/wAAAAAAAAAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAD//+AAAA//xgAAAAAPxgAAAAAAAAAAB//+AAAA//zgAAAAAf/gAAAAAAAAAAAf/8AAAA//DgAAAAAf/wAAAAAAAAAAAf/8AAAAf/DAAAAAD//4CAAAAAAAAAAf/4AAAAf/DAAAAAH//8AAAAAAAAAAA//AAAAAf+CAAAAAH//8AAAAAAAAAAA//AAAAAf8AAAAAAH//+AAAAAAAAAAA//AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAH4AAAAAAD//+AAAAAAAAAAA/8AAAAAHwAAAAAAD4f8AAAAAAAAAAA/4AAAAAAAAAAAAACAH8AAAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAB/AAAAAAAAAAAAAAAAAAAGAAAAAAAAB+AAAAAAAAAAAAAAAAAQAMAAAAAAAAB8AAAAAAAAAAAAAAAAAQAYAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAACAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAeAB/////gAAAAAAAAAAAsAAAAAAADv/+H//////AAAAAAAAAAB+AAAAL/////8////////gAAAAAAPWB/AAAD///////////////gAAAf/////8AAAH//////////////+AABn/////+AAAH///////////////8AAE//////8ABw////////////////+AAAT//////1Dg////////////////4AAAf/////////////////////////+AAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+const cities={Jakarta:[-6.2,106.8],Reykjavík:[64.1,-21.9],Nairobi:[-1.3,36.8],'São Paulo':[-23.5,-46.6],Tokyo:[35.7,139.7],Toronto:[43.7,-79.4],Sydney:[-33.9,151.2]};
+const $=s=>document.querySelector(s),R=6371,MU=398600.44,W=2*Math.PI/86164,rad=Math.PI/180,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const raw=atob(LAND),isLand=(la,lo)=>{const x=Math.min(179,((lo+180)/2)|0),y=Math.min(89,((90-la)/2)|0),i=y*180+x;return raw.charCodeAt(i>>3)>>(7-(i&7))&1};
+const xyz=(la,lo)=>[Math.cos(la*rad)*Math.cos(lo*rad),Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad)];
+const dots=[];for(let la=-88;la<=88;la+=2.4){const n=Math.max(1,Math.round(Math.cos(la*rad)*150));for(let i=0;i<n;i++){const lo=i/n*360-180;if(isLand(la,lo))dots.push(xyz(la,lo))}}
+$('#city').innerHTML=Object.keys(cities).map(c=>`<option>${c}</option>`).join('');
+const o=()=>{const h=+$('#alt').value,a=R+h;return{h,a,i:$('#inc').value*rad,n:Math.sqrt(MU/a**3)}};
+// satellite position in Earth-fixed axes, t in seconds
+const sat=(t,q)=>{const u=q.n*t+.6,x=Math.cos(u),y=Math.sin(u)*Math.cos(q.i),z=Math.sin(u)*Math.sin(q.i),g=-W*t+1.1;return[x*Math.cos(g)-y*Math.sin(g),x*Math.sin(g)+y*Math.cos(g),z]};
+const cap=(q,el=10)=>Math.acos(R/q.a*Math.cos(el*rad))-el*rad; // angle on the ground seen above 10 degrees
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+let now=0;
+function read(){const q=o(),lap=2*Math.PI/q.n/60,c=cap(q);$('#altv').textContent=q.h+' km';$('#incv').textContent=$('#inc').value+'°';$('#lap').textContent=lap.toFixed(1)+' minutes';$('#spd').textContent=(q.n*q.a).toFixed(2)+' km/s';$('#laps').textContent=(1440/lap).toFixed(1);$('#see').textContent=((1-Math.cos(c))/2*100).toFixed(1)+'% of the planet';
+ const p=xyz(...cities[$('#city').value]),k=Math.cos(c);let t=now,s=null;for(;t<now+3*86400;t+=20){if(dot(sat(t,q),p)>k){s=t;break}}
+ if(s===null){$('#next').textContent='Never';$('#dur').textContent='Tilt it more, or fly higher.';return}let e=s;while(dot(sat(e,q),p)>k&&e-s<86400)e+=10;const m=Math.round((s-now)/60);$('#next').textContent=m<1?'Right now':m<60?m+' min':(m/60|0)+' h '+m%60+' min';$('#dur').textContent=e-s>=86400?'And it never leaves your sky.':`In view for ${Math.max(1,Math.round((e-s)/60))} minutes`}
+['alt','inc','city'].forEach(k=>$('#'+k).addEventListener('input',read));
+const cv=$('#globe'),c=cv.getContext('2d');let w,h,yaw=-1.9,tip=.32,vy=0,drag=null;
+function size(){const d=Math.min(devicePixelRatio,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0)}
+const turn=p=>{const a=Math.cos(yaw),b=Math.sin(yaw),x=p[0]*a-p[1]*b,y=p[0]*b+p[1]*a,s=Math.sin(tip),k=Math.cos(tip);return[y,p[2]*k-x*s,x*k+p[2]*s]}; // right, up, toward you
+function frame(){const q=o(),small=w<760,r=small?w*.33:Math.min(h*.37,w*.27),X=small?w/2:w*.56,Y=small?h/2:h*.5;c.clearRect(0,0,w,h);
+ c.fillStyle='#0A1790';c.beginPath();c.arc(X,Y,r,0,7);c.fill();
+ const here=xyz(...cities[$('#city').value]),s=sat(now,q),k=Math.cos(cap(q)),z=r/170;
+ for(const p of dots){const v=turn(p);if(v[2]<0)continue;const lit=dot(p,s)>k;c.fillStyle=lit?'#FFE95C':'#F5F7FF';c.globalAlpha=lit?1:.3+v[2]*.7;const d=z*(lit?1.7:1.15);c.beginPath();c.arc(X+v[0]*r,Y-v[1]*r,d,0,6.3);c.fill()}
+ c.globalAlpha=1;const f=q.a/R*r,T=2*Math.PI/q.n;c.strokeStyle='#FFE95C';
+ for(const front of[false,true]){c.lineWidth=front?2.2:1.2;c.setLineDash(front?[]:[2,6]);c.beginPath();let on=false;for(let i=0;i<=220;i++){const v=turn(sat(now-T*.75+T*i/220,q)),x=v[0]*f,y=v[1]*f,vis=v[2]>0||x*x+y*y>r*r;if(vis===front&&(front||0)){on?c.lineTo(X+x,Y-y):c.moveTo(X+x,Y-y);on=true}else on=false}c.stroke()}c.setLineDash([]);
+ const g=turn(here);if(g[2]>0){c.strokeStyle='#F5F7FF';c.lineWidth=2;c.beginPath();c.arc(X+g[0]*r,Y-g[1]*r,9*z,0,7);c.stroke();c.fillStyle='#F5F7FF';c.font='600 16px Geologica, sans-serif';c.fillText($('#city').value,X+g[0]*r+14*z,Y-g[1]*r+5)}
+ const v=turn(s),x=v[0]*f,y=v[1]*f;if(v[2]>0||x*x+y*y>r*r){c.save();c.translate(X+x,Y-y);c.rotate(.5);c.fillStyle='#F5F7FF';c.fillRect(-20,-5,14,10);c.fillRect(6,-5,14,10);c.fillStyle='#FFE95C';c.fillRect(-5,-7,10,14);c.restore()}}
+let last=0,tock=0;function loop(t){const d=Math.min(50,t-last);last=t;if(!document.hidden&&scrollY<innerHeight*1.2){if(!still)now+=d*.06;if(!drag){yaw+=vy;vy*=.95;if(!still)yaw+=d*.00004}frame();if(t-tock>500){tock=t;read()}}requestAnimationFrame(loop)}
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-drag[0])*.005;yaw+=vy;tip=Math.max(-1.2,Math.min(1.2,tip+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drag=null));
+$('#city').addEventListener('change',()=>{const p=cities[$('#city').value];yaw=-p[1]*rad;tip=p[0]*rad*.6});
+addEventListener('resize',size);size();read();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

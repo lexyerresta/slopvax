@@ -4,10 +4,10 @@
 
 **Template website yang nggak kelihatan buatan AI**, plus skill Claude Code dan scanner-nya.
 
-<img src="site/shots/lowlight.webp" width="49%" alt="lowlight template" />
-<img src="site/shots/kotak.webp" width="49%" alt="kotak template" />
-<img src="site/shots/nada.webp" width="49%" alt="nada template" />
-<img src="site/shots/sajen.webp" width="49%" alt="sajen template" />
+<img src="site/shots/perigee.webp" width="49%" alt="perigee template" />
+<img src="site/shots/roda.webp" width="49%" alt="roda template" />
+<img src="site/shots/tinta.webp" width="49%" alt="tinta template" />
+<img src="site/shots/janji.webp" width="49%" alt="janji template" />
 
 ## Template
 
@@ -16,13 +16,21 @@ Masing-masing satu file HTML, tanpa build. Coba langsung di [slopvax.nodezio.com
 | Template | Untuk | Fitur khas |
 |---|---|---|
 | [**Goraikō**](https://slopvax.nodezio.com/templates/goraiko/) | Panduan perjalanan | Langit makin terang dan ketinggian naik seiring kamu scroll. |
+| [**Perigee**](https://slopvax.nodezio.com/templates/perigee/) | Perusahaan antariksa | Atur orbit di globe 3D dan lihat kapan satelitnya lewat di atas kotamu. |
+| [**Roda**](https://slopvax.nodezio.com/templates/roda/) | Rakit produk | Rakit sepeda sendiri. Warna, setang, dan aksesori langsung mengubah gambar dan harganya. |
+| [**Janji**](https://slopvax.nodezio.com/templates/janji/) | Undangan nikah | Pintu batik terbuka ke foto pengantin. Ada nama tamu, hitung mundur, kalender, dan RSVP WhatsApp. |
+| [**Tinta**](https://slopvax.nodezio.com/templates/tinta/) | Studio kreatif | Tinta hidup yang berputar mengikuti kursor dan berubah di tiap proyek. |
 | [**Kotak**](https://slopvax.nodezio.com/templates/kotak/) | Halaman produk | Drum machine yang beneran bisa dimainkan, beat-nya bisa dibagikan. |
+| [**Cukur**](https://slopvax.nodezio.com/templates/cukur/) | Barbershop | Pilih potongan, tukang cukur, dan jam, lalu pesan lewat WhatsApp. |
 | [**Lowlight**](https://slopvax.nodezio.com/templates/lowlight/) | Portofolio foto | Satu strip foto menyamping. Bisa di-scroll, digeser, atau pakai keyboard. |
+| [**Tanah**](https://slopvax.nodezio.com/templates/tanah/) | Toko online | Ada filter, batas stok, dan keranjang yang tetap ada saat kamu kembali. |
+| [**Meja**](https://slopvax.nodezio.com/templates/meja/) | Portofolio pribadi | Meja penuh foto yang bisa digeser, dibalik, dan dilihat pakai kaca pembesar. |
 | [**Tailrace**](https://slopvax.nodezio.com/templates/tailrace/) | Alat developer | Konsol log live yang memfilter sambil kamu mengetik. |
-| [**Sajen**](https://slopvax.nodezio.com/templates/sajen/) | Restoran | Sorot menu untuk lihat piringnya, lalu tulis email reservasi. |
 | [**Nada Malam**](https://slopvax.nodezio.com/templates/nada/) | Festival musik | Jadwal yang menyimpan pilihanmu dan memberi tahu kalau bentrok. |
-| [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Pesanan, penjualan, dan stok toko kecil. Semua tombolnya jalan. |
+| [**Receh**](https://slopvax.nodezio.com/templates/receh/) | Landing page aplikasi | HP di halamannya beneran bisa membagi tagihan, koinnya menumpuk per orang. |
+| [**Sajen**](https://slopvax.nodezio.com/templates/sajen/) | Restoran | Sorot menu untuk lihat piringnya, lalu tulis email reservasi. |
 | [**Batu**](https://slopvax.nodezio.com/templates/batu/) | Studio arsitektur | Tiap rumah bisa dilihat sebagai foto, denah, atau potongan. |
+| [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Pesanan, penjualan, dan stok toko kecil. Semua tombolnya jalan. |
 
 ```bash
 npx github:lexyerresta/slopvax templates            # daftar template

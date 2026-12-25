@@ -34,7 +34,7 @@ So Slopvax is not a list of don'ts. It is a lifecycle with a genome at the centr
 ## Ready-made templates
 
 If the user wants to start from a finished page, or names a template (goraiko, kotak, lowlight,
-tailrace, sajen, nada, loka, batu), run `node <skill>/scripts/slopvax.mjs templates` to list them and
+tailrace, sajen, nada, loka, batu, perigee, tinta, roda, tanah, janji, meja, receh, cukur), run `node <skill>/scripts/slopvax.mjs templates` to list them and
 `… new <template> <dir>` to write one. Then adapt it in GRAFT mode: replace the invented brand, copy,
 photos, prices and `example.com` addresses with the user's real ones, ask for any fact you don't have,
 and change the palette and type if the user's business calls for it.

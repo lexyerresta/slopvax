@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Roda, build the bike you'll keep</title>
+<meta name="description" content="A bicycle configurator with a live drawing, price and shareable link." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+@property --wall{syntax:'<color>';inherits:true;initial-value:#F6C7B8}
+:root{--wall:#F6C7B8;--frame:#D8321C;--dark:#1B1512;--white:#FFFDF8;--tyre:#1B1512;--leather:#1B1512;--face:'Lexend',sans-serif;--edge:clamp(16px,3vw,52px);transition:--wall .5s}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:var(--dark);font:400 17px/1.55 var(--face)}
+h1,h2,p,fieldset{margin:0}a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+.shop{min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;position:relative}
+.top{display:flex;gap:26px;align-items:center;padding:18px var(--edge)}
+.top strong{font-size:22px;font-weight:700;letter-spacing:-.05em;margin-right:auto}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+h1{position:absolute;left:0;right:0;top:11svh;text-align:center;font-weight:700;font-size:clamp(72px,24.5vw,460px);line-height:.8;letter-spacing:-.085em;color:var(--white);z-index:0;pointer-events:none}
+.bike{position:relative;z-index:1;align-self:end;justify-self:center;width:min(1080px,96vw,125svh);display:block;margin-top:9svh}
+.bike *{transition:stroke .4s,fill .4s}
+.wheel{transform-box:view-box}
+.panel{position:relative;z-index:2;background:var(--white);display:grid;grid-template-columns:repeat(4,auto) minmax(230px,1fr);gap:20px clamp(18px,3vw,48px);align-items:center;padding:20px var(--edge)}
+fieldset{border:0;padding:0;min-width:0}legend{padding:0;margin-bottom:9px;font-weight:500}
+.o{display:flex;gap:8px;flex-wrap:wrap}.o label{position:relative;cursor:pointer}
+.o input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.sw{display:block;width:38px;height:38px;border-radius:50%;border:3px solid var(--white);box-shadow:0 0 0 1.5px #CFC6BF}
+.tx{display:block;padding:7px 13px;border-radius:30px;box-shadow:inset 0 0 0 1.5px #CFC6BF}
+.o input:checked+.sw{box-shadow:0 0 0 3px var(--dark)}.o input:checked+.tx{background:var(--dark);color:var(--white);box-shadow:none}
+.o input:focus-visible+span{outline:3px solid var(--dark);outline-offset:4px}
+.buy{display:flex;gap:18px;align-items:center;justify-content:flex-end;text-align:right}
+.buy button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.buy b{display:block;font-size:32px;font-weight:700;letter-spacing:-.05em;line-height:1.1;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;background:var(--dark);color:var(--white);border:0;border-radius:40px;padding:15px 24px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}.btn:hover{background:#44362E}
+.fit{padding:clamp(90px,17vh,190px) var(--edge);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,8vw,140px);align-items:end}
+h2{font-size:clamp(40px,6.2vw,108px);font-weight:700;letter-spacing:-.07em;line-height:.92;text-wrap:balance}
+.size{background:var(--white);border-radius:28px;padding:clamp(22px,3vw,44px)}
+.size output{display:block;font-size:clamp(64px,9vw,150px);font-weight:700;letter-spacing:-.08em;line-height:1}
+.size input{width:100%;accent-color:var(--dark);height:34px;margin-top:20px}
+.care{background:var(--dark);color:var(--white);padding:clamp(70px,14vh,150px) var(--edge) 32px}
+.care p{font-size:clamp(20px,2.3vw,36px);line-height:1.35;max-width:30ch;margin-top:32px;letter-spacing:-.02em}
+.care footer{margin-top:clamp(60px,14vh,140px);color:#B9AEA6}
+@media (max-width:1180px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}.buy{grid-column:1/-1;justify-content:space-between;text-align:left}}
+@media (max-width:760px){.fit{grid-template-columns:minmax(0,1fr)}.bike{width:112vw;margin-left:-6vw;margin-right:-6vw}h1{top:15svh}.sw{width:34px;height:34px}.buy .btn{padding:13px 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bike *,:root{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="shop">
+  <header class="top"><strong>Roda</strong><a href="#fit">Find your size</a><a href="#care">Aftercare</a></header>
+  <h1>Roda</h1>
+  <svg class="bike" viewBox="0 0 1000 560" role="img" aria-labelledby="desc" fill="none" stroke-linecap="round" stroke-linejoin="round"><title id="desc">Your bike</title>
+    <ellipse cx="500" cy="545" rx="420" ry="9" fill="#1B1512" opacity=".14"/>
+    <g id="w1" class="wheel"></g><g id="w2" class="wheel"></g>
+    <g stroke="#1B1512" stroke-width="5"><circle cx="450" cy="392" r="50"/><circle cx="226" cy="378" r="21"/><path d="M448 342 226 357M452 442 226 399"/></g>
+    <g stroke="var(--frame)" stroke-width="15"><path d="M226 378 450 392 372 170M226 378 384 204" stroke-width="11"/><path d="M450 392 372 170 676 158 450 392M676 158 660 112M676 158Q706 270 774 378"/></g>
+    <path d="M372 170 354 118" stroke="#8E8682" stroke-width="10"/><path d="M300 112Q345 92 420 110Q398 124 352 122Q312 126 300 112Z" fill="var(--leather)" stroke="var(--leather)" stroke-width="6"/>
+    <g id="bars"></g><g id="extra"></g>
+    <g stroke="#1B1512" stroke-width="9"><path d="M450 392 494 458M478 460H514"/><path d="M450 392 406 326M388 324H424" opacity=".55"/></g><circle cx="450" cy="392" r="13" fill="#8E8682"/>
+  </svg>
+  <form class="panel" id="form">
+    <fieldset><legend>Frame</legend><div class="o" data-k="f"></div></fieldset>
+    <fieldset><legend>Bars</legend><div class="o" data-k="b"></div></fieldset>
+    <fieldset><legend>Leather and tyres</legend><div class="o" data-k="l"></div></fieldset>
+    <fieldset><legend>Add</legend><div class="o" data-k="x"></div></fieldset>
+    <div class="buy"><p><b id="price" aria-live="polite"></b><button type="button" id="share">Copy this build</button></p><a class="btn" id="order">Order it</a></div>
+  </form>
+</section>
+<section class="fit" id="fit"><h2>How tall are you?</h2><div class="size"><output id="size"></output><p id="why"></p><input type="range" id="cm" min="148" max="202" value="170" aria-label="Your height in centimetres" /></div></section>
+<section class="care" id="care"><h2>We'd rather fix it than sell you another</h2><p>Bring it back once a year. We true the wheels, change the cables and give it back the same afternoon.</p><footer>Roda is a sample brand. The bike is one SVG, so you can redraw it.</footer></section>
+</main>
+<script>
+// Your catalogue. Frame: [name, colour, wall colour]. The rest: [name, value, extra price]
+const opt={f:[['Tomato','#D8321C','#F6C7B8',0],['Harbour','#1D47B8','#BFD2F4',0],['Moss','#3E6B35','#D5DFB4',0],['Taxi','#F0B400','#8FC3BC',40],['Bone','#F4EFE4','#E58A4E',40]],b:[['Flat','flat',0],['Drop','drop',60],['Swept','swept',35]],l:[['Black','#1B1512',0],['Tan','#B9713A',45]],x:[['Nothing','none',0],['Mudguards','guard',55],['Basket','basket',50]]},BASE=890;
+const $=s=>document.querySelector(s),pick={f:0,b:0,l:0,x:0},still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const m=location.hash.match(/^#(\d)(\d)(\d)(\d)$/);if(m)'fblx'.split('').forEach((k,i)=>{if(opt[k][m[i+1]])pick[k]=+m[i+1]});
+document.querySelectorAll('[data-k]').forEach(d=>{const k=d.dataset.k;d.innerHTML=opt[k].map((o,i)=>`<label><input type="radio" name="${k}" value="${i}" ${pick[k]===i?'checked':''} aria-label="${o[0]}"><span class="${k==='f'||k==='l'?'sw':'tx'}" ${k==='f'||k==='l'?`style="background:${o[1]}" title="${o[0]}"`:''}>${k==='f'||k==='l'?'':o[0]}</span></label>`).join('')});
+const bars={flat:'<path d="M660 112 654 92M654 92 712 84" stroke="#8E8682" stroke-width="10"/><path d="M690 87 728 82" stroke="var(--leather)" stroke-width="15"/>',drop:'<path d="M660 112 654 94 706 88" stroke="#8E8682" stroke-width="10"/><path d="M700 89Q752 84 748 122Q742 154 700 148" stroke="var(--leather)" stroke-width="14"/>',swept:'<path d="M660 112 652 82Q650 62 620 66" stroke="#8E8682" stroke-width="10"/><path d="M622 66 572 78" stroke="var(--leather)" stroke-width="15"/>'};
+const extra={none:'',guard:'<path d="M66 330A168 168 0 0 1 356 272M622 312A168 168 0 0 1 906 276" stroke="var(--frame)" stroke-width="10"/>',basket:'<path d="M704 176 716 98M700 178H838L858 98H700Z" stroke="#7A5230" stroke-width="7"/><path d="M728 98 736 178M756 98 760 178M786 98 786 178M816 98 810 178M702 124H851M702 150H845" stroke="#7A5230" stroke-width="4"/>'};
+[['#w1',226],['#w2',774]].forEach(([id,x])=>{$(id).style.transformOrigin=`${x}px 378px`;$(id).innerHTML=`<circle cx="${x}" cy="378" r="150" stroke="var(--tyre)" stroke-width="17"/><circle cx="${x}" cy="378" r="137" stroke="#8E8682" stroke-width="5"/><g stroke="#8E8682" stroke-width="1.6">${Array.from({length:28},(_,i)=>{const a=i/28*6.283,b=a+(i%2?.9:-.9);return `<path d="M${x+14*Math.cos(b)} ${378+14*Math.sin(b)}L${x+136*Math.cos(a)} ${378+136*Math.sin(a)}"/>`}).join('')}</g><circle cx="${x}" cy="378" r="13" fill="#8E8682"/><path d="M${x} 252v-14" stroke="#1B1512" stroke-width="4"/>`});
+let shown=0,want=0;
+function draw(){const r=document.documentElement.style,f=opt.f[pick.f];r.setProperty('--frame',f[1]);r.setProperty('--wall',f[2]);r.setProperty('--leather',opt.l[pick.l][1]);r.setProperty('--tyre',opt.l[pick.l][1]);$('#bars').innerHTML=bars[opt.b[pick.b][1]];$('#extra').innerHTML=extra[opt.x[pick.x][1]];
+ want=BASE+f[3]+opt.b[pick.b][2]+opt.l[pick.l][2]+opt.x[pick.x][2];const words=`${f[0]} frame, ${opt.b[pick.b][0].toLowerCase()} bars, ${opt.l[pick.l][0].toLowerCase()} leather`+(pick.x?`, ${opt.x[pick.x][0].toLowerCase()}`:'');$('#desc').textContent=words;$('#order').href='mailto:shop@example.com?subject='+encodeURIComponent('Roda order')+'&body='+encodeURIComponent(words+`\nTotal: $${want}\nSize: ${$('#size').textContent}`);if(still||!shown)shown=want;count()}
+function count(){shown+=Math.sign(want-shown)*Math.min(Math.abs(want-shown),7);$('#price').textContent='$'+shown.toLocaleString('en');if(shown!==want)requestAnimationFrame(count)}
+const fit=()=>{const c=+$('#cm').value,s=c<158?'XS':c<168?'S':c<178?'M':c<188?'L':'XL';$('#size').textContent=s;$('#why').textContent=`At ${c} cm your size is ${s}.`;if(shown)draw()};$('#cm').oninput=fit;fit();draw();
+let spin=0,vel=0,ly=scrollY;$('#form').addEventListener('change',e=>{pick[e.target.name]=+e.target.value;vel=9;draw();kick()});$('#form').addEventListener('submit',e=>e.preventDefault());
+addEventListener('scroll',()=>{vel=Math.max(-16,Math.min(16,vel+(scrollY-ly)*.12));ly=scrollY;kick()},{passive:true});
+let going=false;function kick(){if(!going&&!still){going=true;requestAnimationFrame(roll)}}function roll(){spin+=vel;vel*=.96;['#w1','#w2'].forEach(i=>$(i).style.transform=`rotate(${spin}deg)`);if(Math.abs(vel)>.05)requestAnimationFrame(roll);else going=false}vel=12;kick();
+$('#share').onclick=async e=>{e.preventDefault();history.replaceState(null,'','#'+pick.f+pick.b+pick.l+pick.x);try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied'}catch{e.target.textContent='Link is in the address bar'}setTimeout(()=>e.target.textContent='Copy this build',1800)};
+</script>
+</body>
+</html>

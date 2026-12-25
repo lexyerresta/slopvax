@@ -17,12 +17,15 @@
   };
 
   // ── cards ──
+  let group = 'all';
   const cards = () => {
-    $('#cards').innerHTML = list.map((x) => `<li>
+    $('#sort').innerHTML = ['all', 'sell', 'show', 'local', 'tech'].map((g) => `<button type="button" data-g="${g}" aria-pressed="${g === group}">${t(g)}</button>`).join('');
+    $('#cards').innerHTML = list.filter((x) => group === 'all' || x.group === group).map((x) => `<li>
       <button type="button" class="shot" data-view="${x.id}" aria-label="${t('preview')} ${x.name}"><img src="shots/${x.id}.webp" width="1440" height="900" loading="lazy" alt="" /><img src="shots/${x.id}-m.webp" width="390" height="844" loading="lazy" alt="" /></button>
       <div class="meta"><h3>${x.name}</h3><span>${x.kind[lang]}</span><p>${x.does[lang]}</p>
       <div class="do"><button type="button" data-view="${x.id}">${t('preview')}</button><button type="button" data-html="${x.id}">${t('copyhtml')}</button><a href="${file(x)}" download="${x.id}.html">${t('download')}</a></div></div></li>`).join('');
   };
+  $('#sort').addEventListener('click', (e) => { const g = e.target.dataset.g; if (g) { group = g; cards(); $(`[data-g=${g}]`).focus({ preventScroll: true }); } });
   $('#cards').addEventListener('click', (e) => {
     const b = e.target.closest('[data-view],[data-html]'); if (!b) return;
     const x = list.find((i) => i.id === (b.dataset.view || b.dataset.html));

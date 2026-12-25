@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rani Meja, photographer of quiet buildings</title>
+<meta name="description" content="A portfolio you can push around: drag the prints, flip them, look closer." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{--desk:#671A1F;--deep:#430E13;--paper:#F7F2E9;--ink:#201617;--note:#F2C4CF;--face:'Familjen Grotesk',sans-serif;--edge:clamp(18px,3vw,48px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--paper);font:400 18px/1.45 var(--face)}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--note);outline-offset:4px}
+.desk{position:relative;height:100svh;min-height:620px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.bar{position:absolute;z-index:900;left:var(--edge);right:var(--edge);bottom:20px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.bar p{margin-left:auto}.bar button{pointer-events:auto;background:var(--paper);color:var(--ink);border:0;border-radius:6px;padding:12px 18px;font-weight:500}.bar button:hover{background:var(--note)}
+.o{position:absolute;left:0;top:0;touch-action:none;cursor:grab;background:none;border:0;padding:0;text-align:left;color:var(--ink);will-change:transform}
+.o:active{cursor:grabbing}
+.o>span{display:block;filter:drop-shadow(0 2px 2px #2A070A99);transition:filter .2s}.o.up>span{filter:drop-shadow(0 26px 22px #2A070AAA)}
+.print .in{display:block;position:relative;transition:transform .6s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.print>span{perspective:1200px}
+.print.flip .in{transform:rotateY(180deg)}
+.print img,.back{display:block;width:var(--w);height:var(--h);border:10px solid var(--paper);object-fit:cover;backface-visibility:hidden;background:var(--paper);pointer-events:none}
+.back{position:absolute;inset:0;transform:rotateY(180deg);padding:12px;font-size:18px;line-height:1.3}.back b{display:block;font-size:24px;line-height:1.1;margin-bottom:8px}
+.name{background:var(--paper);padding:26px 28px 24px;width:min(500px,88vw)}.name b{display:block;font-weight:700;font-size:clamp(66px,8.2vw,118px);line-height:.8;letter-spacing:-.065em;margin-bottom:26px}.name i{font-style:normal;display:block;max-width:27ch;font-size:20px;line-height:1.3}
+.note{background:var(--note);padding:18px 18px 40px;width:200px;font-size:20px;line-height:1.2}
+.pencil svg,.tape svg{display:block}
+#loupe{border-radius:50%;width:190px;height:190px;z-index:800}
+#loupe .glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--desk);border:13px solid #1B1B1D}
+#loupe .glass div{position:absolute;left:0;top:0;transform-origin:0 0}#loupe .glass img{position:absolute;left:0;top:0;transform-origin:50% 50%;border:10px solid var(--paper);object-fit:cover;max-width:none}
+.more{background:var(--paper);color:var(--ink);padding:14vh var(--edge) 32px;position:relative;z-index:2}
+.more h2{font-size:clamp(40px,6.4vw,108px);line-height:.92;letter-spacing:-.055em;max-width:15ch;text-wrap:balance}
+.more ul{margin:9vh 0}.more li{border-top:1px solid #CBBFB3;padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;font-size:22px}.more li b{font-weight:500}
+.more .mail{font-size:clamp(28px,4.4vw,70px);letter-spacing:-.04em;line-height:1}.more p:last-child{margin-top:12vh;color:#6A5A58}
+@media (max-width:760px){.bar p{display:none}.more li{grid-template-columns:minmax(0,1fr);gap:0}#loupe{width:140px;height:140px}.note{width:150px;font-size:18px;padding:12px 12px 24px}.back{padding:4px;font-size:16px}.back b{font-size:19px;margin-bottom:4px}.name{width:300px;padding:20px}}
+@media (prefers-reduced-motion:reduce){.print .in{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="desk" id="desk" aria-label="A desk with prints you can move"><h1 style="position:absolute;opacity:0;pointer-events:none">Rani Meja, photographer</h1><div class="bar"><button id="tidy">Tidy up</button><button id="mess">Mess it up</button><p>Drag anything. Click a print to turn it over.</p></div></section>
+<section class="more"><h2>I photograph buildings when nobody is using them</h2><ul id="list"></ul><a class="mail" href="mailto:rani@example.com">rani@example.com</a><p>Rani is made up. Photographs from Unsplash by <a href="https://unsplash.com/@declansun">declansun</a>, <a href="https://unsplash.com/@rgaleriacom">rgaleriacom</a>, <a href="https://unsplash.com/@frontrowsociety_net">frontrowsociety_net</a>, <a href="https://unsplash.com/@wellstudio">wellstudio</a>, <a href="https://unsplash.com/@denizdowntown">denizdowntown</a> and <a href="https://unsplash.com/@breakify">breakify</a>.</p></section>
+</main>
+<script>
+// Your prints: photo id, title, back of the print, width, height, then where it lies (0 to 1) and its angle
+const prints=[['1616577711667-3da65b20c36a','One lit window','Waited two hours for somebody to turn the light on.',270,400,.79,.36,5],['1625390711106-3728815ebcd9','Courtyard','The owner made tea. I photographed the wall instead.',380,270,.44,.22,-4],['1643717581437-6085fb85219b','Car park','After eleven the ramps go quiet.',250,320,.6,.63,-7],['1730170787482-2c9e1f4b360a','Garden wall','The bamboo was there first.',340,240,.86,.79,-3],['1645343182679-bf59289a9c89','Side street','Half the shutters were open, half were not.',330,230,.37,.83,6],['1797327350439-76d52ecd6760','Ledge','Shot from the neighbour\'s driveway, with permission.',300,220,.68,.1,3]];
+const $=s=>document.querySelector(s),desk=$('#desk'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,url=(i,w,h)=>`https://images.unsplash.com/photo-${i}?w=${w*2}&h=${h*2}&q=80&auto=format&fit=crop`;
+const small=()=>innerWidth<760,k=small()?.5:Math.min(1.15,Math.max(.72,innerWidth/1500));
+const objs=[];let pile=10;
+function add(html,cls,x,y,r,extra={}){const el=document.createElement(extra.tag||'div');el.className='o '+cls;el.innerHTML=html;if(!extra.tag){el.tabIndex=0;el.setAttribute('role','group')}if(extra.label)el.setAttribute('aria-label',extra.label);desk.append(el);const o={el,hx:x,hy:y,hr:r,x:0,y:0,r,vx:0,vy:0,...extra};objs.push(o);el.style.zIndex=extra.z||++pile;return o}
+prints.forEach(([id,t,b,w,h,x,y,r])=>{w=Math.round(w*k);h=Math.round(h*k);add(`<span><span class="in" style="--w:${w}px;--h:${h}px"><img src="${url(id,w,h)}" width="${w}" height="${h}" alt="" draggable="false"><span class="back"><b>${t}</b>${b}</span></span></span>`,'print',small()?[.72,.3,.68,.26,.7,.32][prints.findIndex(p=>p[0]===id)]:x,small()?[.18,.5,.5,.74,.8,.1][prints.findIndex(p=>p[0]===id)]:y,r,{tag:'button',label:t+'. Print, press Enter to turn over, arrow keys to move',w,h,src:url(id,w,h),print:true})});
+add(`<span class="note">Prints come signed, 30 by 40 cm. Ask me for a list.</span>`,'',small()?.24:.47,small()?.83:.62,-5,{label:'Pink note'});
+add(`<span class="pencil"><svg width="300" height="16" viewBox="0 0 300 16"><path d="M0 2h24v12H0z" fill="#E58FA3"/><path d="M24 2h14v12H24z" fill="#B9B4AF"/><path d="M38 2h226v12H38z" fill="#2B6E5B"/><path d="M38 6h226v4H38z" fill="#3B8A73"/><path d="M264 2l34 6-34 6z" fill="#E9C99B"/><path d="M288 6.2 298 8l-10 1.8z" fill="#201617"/></svg></span>`,'',small()?.6:.33,small()?.64:.58,-24,{label:'Pencil'});
+add(`<span class="name"><b>Rani Meja</b><i>Photographer in Semarang. Mostly buildings, mostly at the wrong hour.</i></span>`,'',small()?.45:.2,small()?.32:.42,-2,{label:'Name card'});
+const loupe=add(`<span class="glass"><div></div></span>`,'',small()?.32:.73,small()?.52:.4,0,{label:'Magnifying glass',z:800});loupe.el.id='loupe';
+const lens=$('#loupe .glass div'),ghost=objs.filter(o=>o.print).map(o=>{const i=new Image(o.w,o.h);i.src=o.src;i.alt='';i.style.width=o.w+'px';i.style.height=o.h+'px';lens.append(i);return[o,i]});
+function put(o){o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg)`}
+function look(){const Z=2.1,b=loupe.el.offsetWidth/2,cx=loupe.x+b,cy=loupe.y+b;lens.style.transform=`translate(${b-13-cx*Z}px,${b-13-cy*Z}px) scale(${Z})`;ghost.forEach(([o,i])=>{i.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg)`;i.style.zIndex=o.el.style.zIndex;i.style.visibility=o.el.classList.contains('flip')?'hidden':'visible'})}
+const half=o=>[o.el.offsetWidth/2,o.el.offsetHeight/2];
+function clamp(o){const[a,b]=half(o),W=desk.clientWidth,H=desk.clientHeight;o.x=Math.max(-a*.8,Math.min(W-a*1.2,o.x));o.y=Math.max(-b*.8,Math.min(H-b*1.2,o.y))}
+function go(target,ms=700){if(still)ms=1;const from=objs.map(o=>[o.x,o.y,o.r]),t0=performance.now();objs.forEach(o=>o.vx=o.vy=0);(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-p)**4;objs.forEach((o,i)=>{const n=target[i];o.x=from[i][0]+(n[0]-from[i][0])*e;o.y=from[i][1]+(n[1]-from[i][1])*e;o.r=from[i][2]+(n[2]-from[i][2])*e;put(o)});look();if(p<1)requestAnimationFrame(f)})(t0)}
+const home=()=>objs.map(o=>{const[a,b]=half(o);return[o.hx*desk.clientWidth-a,o.hy*desk.clientHeight-b,o.hr]});
+$('#tidy').onclick=()=>{const W=desk.clientWidth,H=desk.clientHeight-80,c=small()?3:5,n=objs.length,rows=Math.ceil(n/c);go(objs.map((o,i)=>{const[a,b]=half(o);return[(i%c+.5)*W/c-a,((i/c|0)+.5)*H/rows-b,0]}))};
+$('#mess').onclick=()=>go(objs.map(o=>{const[a,b]=half(o);return[(.1+Math.random()*.8)*desk.clientWidth-a,(.12+Math.random()*.7)*desk.clientHeight-b,o===loupe?0:Math.random()*50-25]}));
+let held=null;const flip=o=>{if(o.print){o.el.classList.toggle('flip');look()}};
+objs.forEach(o=>{const e=o.el;
+ e.addEventListener('pointerdown',v=>{if(v.button)return;held={o,px:v.clientX,py:v.clientY,moved:0,t:performance.now()};e.setPointerCapture(v.pointerId);if(o!==loupe)e.style.zIndex=++pile;e.classList.add('up');o.vx=o.vy=0});
+ e.addEventListener('pointermove',v=>{if(!held||held.o!==o)return;const dx=v.clientX-held.px,dy=v.clientY-held.py;held.px=v.clientX;held.py=v.clientY;held.moved+=Math.abs(dx)+Math.abs(dy);o.x+=dx;o.y+=dy;if(o!==loupe)o.r+=dx*.03;o.vx=dx;o.vy=dy;held.t=performance.now();clamp(o);put(o);look()});
+ const drop=()=>{if(!held||held.o!==o)return;e.classList.remove('up');o.skip=held.moved>6;if(performance.now()-held.t>60||still)o.vx=o.vy=0;held=null;slide(o)};e.addEventListener('pointerup',drop);e.addEventListener('pointercancel',drop);
+ e.addEventListener('click',()=>{if(o.skip){o.skip=false;return}flip(o)});
+ e.addEventListener('keydown',v=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[v.key];o.skip=false;if(!d)return;v.preventDefault();o.x+=d[0];o.y+=d[1];clamp(o);put(o);look()})});
+function slide(o){if(held?.o===o||Math.abs(o.vx)+Math.abs(o.vy)<.3)return;o.x+=o.vx;o.y+=o.vy;o.vx*=.9;o.vy*=.9;clamp(o);put(o);look();requestAnimationFrame(()=>slide(o))}
+$('#list').innerHTML=prints.map(p=>`<li><b>${p[1]}</b><span>${p[2]}</span></li>`).join('');
+const lay=()=>{home().forEach((n,i)=>{[objs[i].x,objs[i].y,objs[i].r]=n;put(objs[i])});look()};lay();document.fonts.ready.then(lay);let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;lay()}});
+</script>
+</body>
+</html>

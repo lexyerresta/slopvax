@@ -5,10 +5,10 @@ and scanner that keep your own pages from looking that way.
 
 [Website](https://slopvax.nodezio.com) · [Bahasa Indonesia](README.id.md)
 
-<img src="site/shots/lowlight.webp" width="49%" alt="lowlight template" />
-<img src="site/shots/kotak.webp" width="49%" alt="kotak template" />
-<img src="site/shots/nada.webp" width="49%" alt="nada template" />
-<img src="site/shots/sajen.webp" width="49%" alt="sajen template" />
+<img src="site/shots/perigee.webp" width="49%" alt="perigee template" />
+<img src="site/shots/roda.webp" width="49%" alt="roda template" />
+<img src="site/shots/tinta.webp" width="49%" alt="tinta template" />
+<img src="site/shots/janji.webp" width="49%" alt="janji template" />
 
 ## Templates
 
@@ -17,13 +17,21 @@ One HTML file each, no build step. Preview them live at [slopvax.nodezio.com](ht
 | Template | For | What it does |
 |---|---|---|
 | [**Goraikō**](https://slopvax.nodezio.com/templates/goraiko/) | Travel guide | The sky brightens and the altitude climbs as you scroll. |
+| [**Perigee**](https://slopvax.nodezio.com/templates/perigee/) | Space company | Set an orbit on a 3D globe and see when it passes over your city. |
+| [**Roda**](https://slopvax.nodezio.com/templates/roda/) | Product builder | Build a bicycle: colours, bars and extras change the drawing and the price. |
+| [**Janji**](https://slopvax.nodezio.com/templates/janji/) | Wedding invitation | Batik doors open on the couple. Guest names, countdown, calendar and RSVP. In Indonesian. |
+| [**Tinta**](https://slopvax.nodezio.com/templates/tinta/) | Creative studio | Live ink that swirls around your pointer and changes with each project. |
 | [**Kotak**](https://slopvax.nodezio.com/templates/kotak/) | Product page | A drum machine you can really play, with shareable beats. |
+| [**Cukur**](https://slopvax.nodezio.com/templates/cukur/) | Barbershop | Pick a cut, barber and time, then book by WhatsApp. In Indonesian. |
 | [**Lowlight**](https://slopvax.nodezio.com/templates/lowlight/) | Photo portfolio | One sideways strip of photographs. Scroll, drag or use the keys. |
+| [**Tanah**](https://slopvax.nodezio.com/templates/tanah/) | Online shop | Filters, stock limits and a cart that's still there when you come back. |
+| [**Meja**](https://slopvax.nodezio.com/templates/meja/) | Personal portfolio | A desk of prints to drag, flip and inspect with a magnifying glass. |
 | [**Tailrace**](https://slopvax.nodezio.com/templates/tailrace/) | Developer tool | A live log console that filters while you type. |
-| [**Sajen**](https://slopvax.nodezio.com/templates/sajen/) | Restaurant | Hover a dish to see the plate, then write a booking email. |
 | [**Nada Malam**](https://slopvax.nodezio.com/templates/nada/) | Festival | A timetable that saves your picks and warns about clashes. |
-| [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Orders, sales and stock for a small shop. Every control works. |
+| [**Receh**](https://slopvax.nodezio.com/templates/receh/) | App landing page | The phone on the page splits a real bill, and coins pile up for each friend. |
+| [**Sajen**](https://slopvax.nodezio.com/templates/sajen/) | Restaurant | Hover a dish to see the plate, then write a booking email. |
 | [**Batu**](https://slopvax.nodezio.com/templates/batu/) | Architecture studio | Each house flips between photograph, plan and section. |
+| [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Orders, sales and stock for a small shop. Every control works. |
 
 ```bash
 npx github:lexyerresta/slopvax templates            # list them
@@ -106,7 +114,7 @@ skills/slopvax/
 ├─ templates/               slopvax.genome.json, GENOME.md
 └─ scripts/slopvax.mjs      the scanner
 examples/                   slop vs alive fixtures
-site/templates/             the eight templates and index.json
+site/templates/             the sixteen templates and index.json
 site/                       slopvax.nodezio.com
 ```
 

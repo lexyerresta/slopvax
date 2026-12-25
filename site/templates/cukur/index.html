@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cukur, pangkas rambut di Bandung</title>
+<meta name="description" content="Pilih potongan, tukang cukur dan jam, lalu pesan lewat WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root{--room:#0E0D0E;--chair:#1B191B;--foam:#F5F1EA;--steel:#A5A0A0;--line:#38343A;--red:#D42B20;--blue:#2B55D4;--big:'Sofia Sans Extra Condensed',sans-serif;--text:'Sofia Sans',sans-serif;--edge:clamp(18px,3.4vw,60px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--room);color:var(--foam);font:400 19px/1.5 var(--text)}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2{font-family:var(--big);font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:17px 28px;font-weight:600;font-size:20px;text-decoration:none;cursor:pointer}.btn:hover{background:#B32017}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;padding-left:clamp(26px,4.4vw,72px)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:brightness(1.35)}
+.pole{position:absolute;z-index:2;left:0;top:0;bottom:0;width:clamp(26px,4.4vw,72px);background:repeating-linear-gradient(-45deg,var(--foam) 0 34px,var(--red) 34px 68px,var(--foam) 68px 102px,var(--blue) 102px 136px);background-size:100% 192.33px;animation:pole 5s linear infinite}
+@keyframes pole{to{background-position:0 -192.33px}}
+.top{position:relative;z-index:1;display:flex;gap:26px;padding:22px var(--edge)}.top a{text-decoration:none}.top a:hover{text-decoration:underline}.top a:first-child{margin-right:auto;font-weight:600}
+.hero h1{position:absolute;left:calc(clamp(26px,4.4vw,72px) + var(--edge));bottom:3.5vh;font-size:min(27vw,62svh)}
+.hero div{position:absolute;right:var(--edge);bottom:5vh;max-width:300px}.hero div p{margin-bottom:20px}
+.book{padding:15vh var(--edge);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(36px,6vw,110px);align-items:start}
+.book h2{font-size:clamp(60px,8.4vw,150px);margin-bottom:.4em}
+fieldset{border:0;padding:0;margin:0 0 52px;min-width:0}legend{padding:0;margin-bottom:12px;font-weight:600;font-size:22px}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;border-top:1px solid var(--line);padding:16px 14px;cursor:pointer}
+.row:hover{background:var(--chair)}.row h3{font:800 clamp(32px,3.2vw,50px)/1 var(--big);text-transform:uppercase}.row p{color:var(--steel);grid-column:1}.row b{font:800 clamp(32px,3.2vw,50px)/1 var(--big);grid-row:1;grid-column:2}
+label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.row:has(:checked){background:var(--foam);color:var(--room)}.row:has(:checked) p{color:#5B5557}label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;padding:13px 18px;border:1px solid var(--line);cursor:pointer;font-variant-numeric:tabular-nums}
+.chips label:hover{border-color:var(--steel)}.chips label:has(:checked){background:var(--foam);color:var(--room);border-color:var(--foam)}.chips label:has(:disabled){color:#6F696C;text-decoration:line-through}
+.chips p{color:var(--steel)}
+.slip{position:sticky;top:24px;background:var(--foam);color:var(--room);padding:30px 28px 28px;--n:14px;mask:radial-gradient(circle at 50% 0,#0000 calc(var(--n) * .6),#000 calc(var(--n) * .62)) 0 0/calc(var(--n) * 2) 100%}
+.slip>strong{display:block;font:900 clamp(56px,5.6vw,92px)/.85 var(--big);text-transform:uppercase;margin:8px 0 20px;overflow-wrap:anywhere}
+.slip li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid #CFC8BE}.slip li span:last-child{font-weight:600;text-align:right}
+.slip input{width:100%;border:0;border-bottom:2px solid var(--room);background:none;padding:10px 0;margin:4px 0 22px}.slip .btn{width:100%;text-align:center}.slip small{display:block;font-size:16px;margin-top:14px;color:#5B5557}
+.wall{display:grid;grid-template-columns:1.6fr 1fr 1.2fr;gap:8px;height:min(76vh,54vw)}.wall img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.shop{background:var(--red);color:#fff;padding:13vh var(--edge) 32px}
+.shop h2{font-size:clamp(64px,13.5vw,250px)}.shop>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 60px;margin:8vh 0 12vh;font-size:22px}.shop dl{margin:0}.shop dl div{display:flex;justify-content:space-between;border-top:1px solid #fff8;padding:10px 0}.shop dd{margin:0}
+@media (max-width:860px){.book{grid-template-columns:minmax(0,1fr)}.slip{position:relative;top:0}.hero h1{font-size:37vw;bottom:auto;top:calc(100svh - 330px)}.hero div{left:calc(26px + var(--edge));bottom:28px}.hero>img{object-position:62% 30%}.wall{grid-template-columns:1fr 1fr;height:auto}.wall img{height:60vw}.wall img:first-child{grid-column:1/-1}.shop>div{grid-template-columns:minmax(0,1fr)}.top{gap:18px}.top a:nth-child(2){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pole{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=2000&q=80&auto=format&fit=crop" width="2000" height="1333" alt="Tukang cukur merapikan janggut pelanggan di ruangan gelap" fetchpriority="high" /><span class="pole" aria-hidden="true"></span>
+<header class="top"><a href="#toko">Jl. Contoh 12, Bandung</a><a href="#pesan">Harga</a><a href="#toko">Jam buka</a></header><h1>Cukur</h1><div><p>Empat kursi, tiga tukang cukur, kopi gratis selama menunggu.</p><a class="btn" href="#pesan">Pilih jam</a></div></section>
+<section class="book" id="pesan"><form id="form"><h2>Mau dicukur apa?</h2><fieldset id="svc"><legend>Layanan</legend></fieldset><fieldset><legend>Tukang cukur</legend><div class="chips" id="who"></div></fieldset><fieldset><legend>Hari</legend><div class="chips" id="day"></div></fieldset><fieldset><legend>Jam</legend><div class="chips" id="slot"></div></fieldset></form>
+<aside class="slip"><span id="sday"></span><strong id="stime" aria-live="polite"></strong><ul id="sum"></ul><label for="name">Nama kamu</label><input id="name" form="form" autocomplete="given-name" /><button class="btn" id="go" form="form">Pesan lewat WhatsApp</button><small>Kami balas untuk memastikan jamnya masih kosong.</small></aside></section>
+<section class="wall" aria-label="Foto toko"><img src="https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=1300&q=80&auto=format&fit=crop" width="1300" height="867" loading="lazy" alt="Memotong bagian belakang dengan mesin" /><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=900&q=80&auto=format&fit=crop" width="900" height="1350" loading="lazy" alt="Mencukur janggut, foto hitam putih" /><img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?w=900&q=80&auto=format&fit=crop" width="900" height="1350" loading="lazy" alt="Gunting dan sisir di atas rambut" /></section>
+</main>
+<footer class="shop" id="toko"><h2>Datang saja langsung</h2><div><p>Kalau ada kursi kosong, silakan duduk. Kalau penuh, biasanya tunggu satu kepala.</p><dl id="hours"></dl></div><p>Contoh usaha, alamat dan nomornya rekaan. Foto dari Unsplash oleh <a href="https://unsplash.com/@seteph">seteph</a>, <a href="https://unsplash.com/@itspminhai">itspminhai</a>, <a href="https://unsplash.com/@onatecan">onatecan</a> dan <a href="https://unsplash.com/@modelyano">modelyano</a>.</p></footer>
+<script>
+// Ganti bagian ini
+const toko={wa:'620000000000', // nomor WhatsApp toko, pakai 62
+ layanan:[['Potong rambut','Cuci, potong, pijat pundak',60,45],['Potong dan janggut','Potong rambut, lalu rapikan janggut',90,60],['Cukur handuk panas','Pisau lipat, handuk hangat, tanpa buru-buru',55,30],['Anak di bawah 10 tahun','Boleh sambil nonton kartun',40,30]], // nama, isi, harga ribu, menit
+ tukang:['Siapa saja','Asep','Jajang','Rio'],
+ buka:[[10,17],null,[10,20],[10,20],[10,20],[10,21],[9,21]]}; // Minggu sampai Sabtu, null berarti tutup
+const $=s=>document.querySelector(s),hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],p2=n=>String(n).padStart(2,'0'),val=n=>document.querySelector(`[name=${n}]:checked`)?.value;
+$('#svc').insertAdjacentHTML('beforeend',toko.layanan.map((l,i)=>`<label class="row"><input type="radio" name="s" value="${i}" ${i?'':'checked'}><h3>${l[0]}</h3><b>${l[2]}rb</b><p>${l[1]}</p></label>`).join(''));
+const chip=(n,v,t,c,d)=>`<label><input type="radio" name="${n}" value="${v}" ${c?'checked':''} ${d?'disabled':''}>${t}</label>`;
+$('#who').innerHTML=toko.tukang.map((t,i)=>chip('w',i,t,!i)).join('');
+const slots=(d,m)=>{const b=toko.buka[d.getDay()],o=[];if(!b)return o;for(let t=b[0]*60;t+m<=b[1]*60;t+=60)o.push([t,new Date(d).setHours(0,t,0,0)<Date.now()]);return o};
+const days=[];for(let i=0;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);d.setHours(0,0,0,0);if(slots(d,60).some(s=>!s[1]))days.push(d)}
+const sebut=d=>{const n=Math.round((d-new Date().setHours(0,0,0,0))/864e5);return n===0?'Hari ini':n===1?'Besok':`${hari[d.getDay()]} ${d.getDate()}`};
+$('#day').innerHTML=days.map((d,i)=>chip('d',i,sebut(d),!i)).join('');
+let kept;function jam(){const s=slots(days[val('d')],toko.layanan[val('s')][3]),free=s.filter(x=>!x[1]);if(!free.some(x=>x[0]===kept))kept=free[0]?.[0];$('#slot').innerHTML=s.map(([t,x])=>chip('t',t,`${p2(t/60|0)}.${p2(t%60)}`,t===kept,x)).join('')||'<p>Sudah tidak ada jam yang cukup di hari ini.</p>'}
+function slip(){const l=toko.layanan[val('s')],d=days[val('d')],t=kept;$('#sday').textContent=`${hari[d.getDay()]}, ${d.toLocaleDateString('id-ID',{day:'numeric',month:'long'})}`;$('#stime').textContent=t==null?'Penuh':`${p2(t/60|0)}.${p2(t%60)}`;$('#go').disabled=t==null;$('#sum').innerHTML=[['Layanan',l[0]],['Tukang cukur',toko.tukang[val('w')]],['Lama',l[3]+' menit'],['Bayar di tempat',`Rp${l[2]}.000`]].map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')}
+$('#form').onchange=e=>{if(e.target.name==='t')kept=+e.target.value;if('sd'.includes(e.target.name))jam();slip()};
+$('#form').onsubmit=e=>{e.preventDefault();const l=toko.layanan[val('s')],n=$('#name').value.trim(),w=toko.tukang[val('w')];open(`https://wa.me/${toko.wa}?text=`+encodeURIComponent(`Halo Cukur, ${n?`saya ${n}. `:''}Mau pesan ${l[0].toLowerCase()} hari ${$('#sday').textContent} jam ${$('#stime').textContent}, dengan ${w==='Siapa saja'?'siapa saja':w}. Masih kosong?`),'_blank','noopener')};
+$('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div><dt>${hari[i]}</dt><dd>${toko.buka[i]?`${p2(toko.buka[i][0])}.00 sampai ${toko.buka[i][1]}.00`:'Tutup'}</dd></div>`).join('');jam();slip();
+</script>
+</body>
+</html>

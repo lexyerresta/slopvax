@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Receh, split the bill and stay friends</title>
+<meta name="description" content="An app landing page where the phone really works." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+:root{--orange:#FF6B1A;--dark:#1C0F08;--milk:#FFF8F0;--soft:#FFE3CF;--p0:#1B7F5C;--p1:#2D4FD0;--p2:#C22557;--p3:#7A4A12;--face:'Gabarito',sans-serif;--edge:clamp(18px,3.4vw,60px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--orange);color:var(--dark);font:400 18px/1.45 var(--face)}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2{font-weight:800;letter-spacing:-.055em;line-height:.88;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--dark);outline-offset:3px}
+.hero{position:relative;height:100svh;min-height:800px;overflow:hidden}
+.top{position:relative;z-index:3;display:flex;gap:26px;padding:20px var(--edge)}.top strong{font-size:26px;font-weight:800;letter-spacing:-.05em;margin-right:auto;line-height:1}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+h1{position:absolute;z-index:0;left:var(--edge);top:12vh;font-size:clamp(60px,9.4vw,170px);}
+.side{position:absolute;right:var(--edge);top:13vh;width:min(300px,24vw)}.side p{font-size:22px;line-height:1.3;margin-bottom:22px}
+.btn{display:inline-block;background:var(--dark);color:var(--milk);border:0;border-radius:50px;padding:16px 26px;font-weight:600;text-decoration:none}.btn:hover{background:#47291A}
+#coins{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.phone{position:absolute;z-index:2;left:50%;bottom:-14px;translate:-50% 0;width:360px;height:min(720px,86svh);background:var(--milk);border:10px solid var(--dark);border-radius:50px;display:flex;flex-direction:column;overflow:hidden}
+.phone header{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:baseline}.phone header b{font-size:24px;letter-spacing:-.03em}
+.faces{display:flex;gap:8px;padding:0 20px 14px}
+.faces button{flex:1;border:0;border-radius:18px;padding:9px 0 8px;background:var(--soft);line-height:1.15;font-weight:600}
+.faces small{display:block;font-size:15px;font-weight:400;font-variant-numeric:tabular-nums}
+.faces button[aria-pressed=true]{background:var(--c);color:#fff}
+#items{flex:1;overflow:auto;padding:0 20px;border-top:2px solid var(--soft)}
+#items li{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:2px solid var(--soft)}
+#items .it{border:0;background:none;padding:11px 0;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;grid-column:1/-1;width:100%}
+#items .it b{font-weight:600}.dots{display:flex;gap:4px;grid-column:1/-1;height:12px;align-items:center;font-size:15px}.dots i{width:28px;height:10px;border-radius:6px;background:var(--c)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 74px 46px;gap:6px;padding:12px 0}.add input{border:0;background:var(--soft);border-radius:12px;padding:10px 12px;width:100%;min-width:0}.add button{border:0;border-radius:12px;background:var(--dark);color:var(--milk);font-size:22px}
+.tip{padding:12px 20px 26px;background:var(--dark);color:var(--milk)}.tip label{display:flex;justify-content:space-between}.tip input{width:100%;accent-color:var(--orange);height:28px}.tip button{width:100%;border:0;border-radius:16px;background:var(--orange);color:var(--dark);font-weight:600;padding:13px}.tip :focus-visible{outline-color:var(--milk)}
+.why{background:var(--milk);padding:16vh var(--edge)}.why h2{font-size:clamp(50px,8.6vw,154px);max-width:10ch}
+.why>div{display:grid;grid-template-columns:1.2fr 1fr;gap:36px clamp(36px,8vw,140px);margin-top:9vh}.why p{font-size:clamp(22px,2.1vw,32px);line-height:1.3;max-width:26ch}.why p+p{align-self:end}
+.end{background:var(--dark);color:var(--milk);padding:15vh var(--edge) 30px}.end h2{font-size:clamp(46px,7vw,124px);max-width:12ch;margin-bottom:34px}.end .btn{background:var(--orange);color:var(--dark)}.end .btn:hover{background:#FF8D4D}.end p{margin-top:13vh;color:#C9AE9E}
+@media (max-width:900px){.hero{height:auto;min-height:0;padding-bottom:0;display:flex;flex-direction:column}h1,.side,.phone{position:relative;left:auto;right:auto;top:auto}h1{margin:4vh var(--edge) 20px;font-size:21vw}.side{width:auto;margin:0 var(--edge) 32px}.phone{translate:none;margin:0 auto -14px;width:min(360px,calc(100vw - 32px));height:680px;bottom:0}.why>div{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <header class="top"><strong>Receh</strong><a href="#why">Why</a><a href="#get">Get it</a></header>
+  <h1>Split it,<br />stay<br />friends</h1>
+  <div class="side"><p>Tap a friend, then tap what they ate. The coins on the floor are what each of them owes.</p><a class="btn" href="#get">Get the app</a></div>
+  <canvas id="coins" aria-hidden="true"></canvas>
+  <div class="phone" role="group" aria-label="Working demo of the app"><header><b>Friday noodles</b><span id="all"></span></header><div class="faces" id="faces"></div><ul id="items"></ul><div class="tip"><label for="tip">Tax and tip <span id="tipv"></span></label><input type="range" id="tip" min="0" max="30" value="10" /><button id="copy">Copy who owes what</button></div></div>
+</section>
+<section class="why" id="why"><h2>Nobody wants to be the one with the calculator</h2><div><p>Shared a plate? Tap two people and it's halved. Somebody only had tea? They pay for tea.</p><p>Tax and tip follow what you ate, so the salad doesn't pay for the steak.</p></div></section>
+</main>
+<footer class="end" id="get"><h2>Out for dinner soon?</h2><a class="btn" href="mailto:hello@example.com?subject=Receh%20beta">Ask for the beta</a><p>Receh is a sample app. The phone above does the real sums, so use it tonight if you like.</p></footer>
+<script>
+// Your demo: names, then [dish, price, who shared it]
+const people=['Ayu','Ben','Citra','Dewa'],colours=['#1B7F5C','#2D4FD0','#C22557','#7A4A12'];
+const items=[['Beef noodles',12.5,[0]],['Dumplings to share',9,[0,1,2]],['Fried rice',10.5,[1]],['Iced tea',3,[2]],['Hot pot',21,[3]],['Mango ice',6,[2,3]]];
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),usd=n=>'$'+n.toFixed(2),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let who=0;
+// work in cents and hand leftover cents out, so the parts always add up to the bill
+function split(){const part=(c,ids,o)=>ids.forEach((p,i)=>o[p]+=Math.floor(c/ids.length)+(i<c%ids.length?1:0)),o=people.map(()=>0);let un=0;items.forEach(([,p,w])=>w.length?part(Math.round(p*100),w,o):un+=Math.round(p*100));const base=o.reduce((a,b)=>a+b,0),extra=Math.round(base*$('#tip').value/100);let left=extra;const sh=o.map(v=>{const x=base?Math.floor(extra*v/base):0;left-=x;return x});for(let i=0;left>0;i=(i+1)%o.length)if(o[i]){sh[i]++;left--}return{owe:o.map((v,i)=>v+sh[i]),un}}
+function draw(){const{owe,un}=split(),keep=$('#items').scrollTop;$('#tipv').textContent=$('#tip').value+'%';$('#all').textContent=un?usd(un/100)+' unclaimed':usd(owe.reduce((a,b)=>a+b,0)/100);
+ $('#faces').innerHTML=people.map((p,i)=>`<button style="--c:${colours[i]}" data-p="${i}" aria-pressed="${i===who}">${p}<small>${usd(owe[i]/100)}</small></button>`).join('');
+ $('#items').innerHTML=items.map(([n,p,w],i)=>`<li><button class="it" data-i="${i}" aria-pressed="${w.includes(who)}"><b>${esc(n)}</b><span>${usd(p)}</span><span class="dots">${w.map(k=>`<i style="--c:${colours[k]}" title="${people[k]}"></i>`).join('')||'Whose is this?'}</span></button></li>`).join('')+`<li><form class="add" style="grid-column:1/-1"><input name="n" placeholder="Add a dish" aria-label="Dish" required maxlength="40"><input name="p" type="number" min="0.01" max="9999" step="0.01" placeholder="0.00" aria-label="Price" required><button aria-label="Add dish">+</button></form></li>`;$('#items').scrollTop=keep;pour(owe)}
+$('#faces').onclick=e=>{const b=e.target.closest('[data-p]');if(b){who=+b.dataset.p;draw();$(`[data-p="${who}"]`).focus({preventScroll:true})}};
+$('#items').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const w=items[b.dataset.i][2],k=w.indexOf(who);k<0?w.push(who):w.splice(k,1);draw();$(`[data-i="${b.dataset.i}"]`).focus({preventScroll:true})};
+$('#items').onsubmit=e=>{e.preventDefault();const f=e.target;items.push([f.n.value.trim()||'Something',+f.p.value,[who]]);draw();$('#items').scrollTop=1e4};
+$('#tip').oninput=()=>draw();
+$('#copy').onclick=async e=>{const{owe}=split(),t='Friday noodles\n'+people.map((p,i)=>`${p}: ${usd(owe[i]/100)}`).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied, send it to the group'}catch{e.target.textContent='Your browser blocked copying'}setTimeout(()=>e.target.textContent='Copy who owes what',1800)};
+// coins: one per dollar, dropped into a column for each person
+const cv=$('#coins'),c=cv.getContext('2d');let W,H,stack=people.map(()=>[]),busy=false;
+function size(){const d=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);wake()}
+function pour(owe){owe.forEach((v,i)=>{const n=Math.min(34,Math.round(v/100)),s=stack[i];while(s.length>n)s.pop();while(s.length<n)s.push({y:still?null:-40-(s.length)*26,v:0,x:(Math.random()-.5)*12,r:(Math.random()-.5)*.09})});wake()}
+const cols=()=>{const g=Math.max(0,(W-360)/2);return[g*.27,g*.73,W-g*.73,W-g*.27]};
+function wake(){if(!busy&&W>900){busy=true;requestAnimationFrame(fall)}else if(W<=900)c.clearRect(0,0,W,H)}
+function fall(){let live=false;c.clearRect(0,0,W,H);const X=cols(),r=Math.min(78,(W-360)/9.5),step=Math.min(14,H*.44/34);c.textAlign='center';stack.forEach((s,i)=>{s.forEach((k,j)=>{const ground=H-26-j*step;if(k.y===null)k.y=ground;if(k.y<ground){k.v+=1.5;k.y+=k.v;if(k.y>=ground){k.y=ground;k.v=k.v>9?-k.v*.18:0}live=true}else if(k.v<0){k.y+=k.v;k.v+=1.5;live=true}else if(k.y>ground+.5){k.y=ground}
+ c.save();c.translate(X[i]+k.x,k.y);c.rotate(k.r);c.lineWidth=2;c.strokeStyle='#1C0F08';c.fillStyle=colours[i];c.beginPath();c.ellipse(0,0,r,r*.27,0,0,Math.PI);c.lineTo(-r,-step+1);c.ellipse(0,-step+1,r,r*.27,0,Math.PI,0,true);c.closePath();c.fill();c.stroke();c.fillStyle='#FFF8F0';c.beginPath();c.ellipse(0,-step+1,r,r*.27,0,0,7);c.fill();c.stroke();c.beginPath();c.ellipse(0,-step+1,r*.74,r*.19,0,0,7);c.strokeStyle=colours[i];c.stroke();c.restore()});
+ if(s.length){const y=Math.min(...s.map(k=>k.y))-r*.27-step-14;if(!s.some(k=>k.y<0)){c.fillStyle='#1C0F08';c.font='800 26px Gabarito, sans-serif';c.fillText(people[i],X[i],y)}}});if(live)requestAnimationFrame(fall);else busy=false}
+addEventListener('resize',size);document.fonts.ready.then(wake);size();draw();
+</script>
+</body>
+</html>
