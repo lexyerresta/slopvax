@@ -4,13 +4,15 @@
 //   node slopvax.mjs scan <paths…> [--genome file] [--json] [--gate N]
 //   node slopvax.mjs sequence <paths…>
 //   node slopvax.mjs init
+//   node slopvax.mjs templates            list the ready-made pages
+//   node slopvax.mjs new <template> [dir] start from one
 // Inline ignore:  <!-- slopvax-ignore ORN-01 -->  /* slopvax-ignore ORN-01 */  // slopvax-ignore ORN-01   (same line)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const EXT = new Set(['.html', '.htm', '.css', '.scss', '.sass', '.less', '.jsx', '.tsx', '.js', '.ts', '.vue', '.svelte', '.astro', '.mdx']);
 const MARKUP = new Set(['.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte', '.astro', '.mdx']);
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', '.next', '.nuxt', 'out', 'coverage', '.svelte-kit', 'vendor']);
@@ -433,14 +435,38 @@ function init() {
   }
 }
 
+// ───────────────────────── templates ─────────────────────────
+// Read from the repo when it is there, from the website when only the skill folder is installed.
+async function templateFile(rel) {
+  const local = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'site', 'templates', rel);
+  if (fs.existsSync(local)) return fs.readFileSync(local, 'utf8');
+  const res = await fetch('https://slopvax.nodezio.com/templates/' + rel);
+  if (!res.ok) throw new Error(`could not fetch ${rel} (${res.status})`);
+  return res.text();
+}
+async function startFrom(name, dir) {
+  const list = JSON.parse(await templateFile('index.json'));
+  const show = () => { for (const x of list) console.log(`  ${x.id.padEnd(10)} ${x.kind.en.padEnd(20)} ${x.does.en}`); };
+  if (!name) { console.log('\nTemplates:\n'); show(); console.log('\nStart one:  slopvax new <template> [dir]\n'); return 0; }
+  if (!list.some(x => x.id === name)) { console.error(`slopvax: no template called "${name}". Pick one of these:\n`); show(); return 1; }
+  const dest = path.resolve(dir || name, 'index.html');
+  if (fs.existsSync(dest)) { console.error(`slopvax: ${dest} already exists. Choose another folder.`); return 1; }
+  const html = await templateFile(`${name}/index.html`);
+  fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, html);
+  console.log(`wrote ${dest}\nOpen it in a browser, then replace the copy, photos and example.com addresses.`); return 0;
+}
+
 // ───────────────────────── cli ─────────────────────────
 const argv = process.argv.slice(2);
-const cmd = ['scan', 'sequence', 'init', 'help'].includes(argv[0]) ? argv.shift() : 'scan';
+const cmd = ['scan', 'sequence', 'init', 'new', 'templates', 'help'].includes(argv[0]) ? argv.shift() : 'scan';
 const flag = n => { const i = argv.indexOf(n); if (i < 0) return undefined; const v = argv[i + 1]; argv.splice(i, v && !v.startsWith('--') ? 2 : 1); return v && !v.startsWith('--') ? v : true; };
 if (cmd === 'help' || argv.includes('--help')) {
-  console.log('slopvax scan <paths…> [--genome slopvax.genome.json] [--json] [--gate N]\nslopvax sequence <paths…>\nslopvax init'); process.exit(0);
+  console.log('slopvax scan <paths…> [--genome slopvax.genome.json] [--json] [--gate N]\nslopvax sequence <paths…>\nslopvax init\nslopvax templates\nslopvax new <template> [dir]'); process.exit(0);
 }
 if (cmd === 'init') { init(); process.exit(0); }
+if (cmd === 'new' || cmd === 'templates') {
+  try { process.exit(await startFrom(cmd === 'new' ? argv[0] : undefined, argv[1])); } catch (e) { console.error(`slopvax: ${e.message}`); process.exit(1); }
+}
 const json = flag('--json'); const gate = flag('--gate'); let gPath = flag('--genome');
 const paths = argv.length ? argv : ['.'];
 if (cmd === 'sequence') { sequence(paths); process.exit(0); }

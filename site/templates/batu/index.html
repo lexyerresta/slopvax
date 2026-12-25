@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Batu, an architecture practice</title>
+<meta name="description" content="Houses in concrete, shown as photographs and as drawings." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--slab:#B7BBB8;--pour:#C8CBC8;--ink:#161918;--soft:#3F4644;--moss:#2F4A32;--face:'Schibsted Grotesk',sans-serif;--edge:clamp(16px,2.6vw,44px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--slab);color:var(--ink);font:400 18px/1.5 var(--face)}
+h1,h2,h3,p,figure{margin:0;font-weight:400}a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:20px var(--edge)}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.top a:first-child{grid-column:span 6;font-weight:500}.top a{grid-column:span 2}
+h1{font-size:clamp(36px,5.7vw,100px);line-height:1;letter-spacing:-.045em;padding:clamp(40px,9vh,110px) var(--edge) clamp(40px,8vh,90px);max-width:19ch;text-wrap:balance}
+
+/* one frame, three ways to look at the same house */
+.view{position:relative;height:88svh;min-height:520px;background:var(--pour);overflow:hidden}
+.view img,.view svg{position:absolute;inset:0;width:100%;height:100%;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.view img{object-fit:cover}
+.view .draw{position:absolute;inset:0;background:var(--pour);clip-path:inset(0 0 0 100%);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.view .draw.on{clip-path:inset(0)}
+.draw svg{padding:clamp(24px,7vh,80px)}
+.draw svg *{vector-effect:non-scaling-stroke}
+.ctl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:18px var(--edge) 0;align-items:start}
+.ctl h2{grid-column:span 6;font-weight:500}.ctl p{grid-column:span 4;color:var(--soft);max-width:44ch}
+.ctl div{grid-column:span 2;display:grid;gap:4px;justify-items:start}
+.ctl button{border-bottom:1px solid transparent}.ctl button[aria-pressed=true]{border-color:var(--ink)}.ctl button:hover{border-color:var(--soft)}
+
+.index{padding:clamp(100px,20vh,220px) 0 0}
+.index ul{list-style:none;margin:0;padding:0}
+.index li button{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;width:100%;padding:18px var(--edge);border-top:1px solid var(--ink);align-items:baseline}
+.index li:last-child button{border-bottom:1px solid var(--ink)}
+.index b{grid-column:span 6;font-weight:400;font-size:clamp(28px,4.4vw,76px);letter-spacing:-.04em;line-height:1.05}
+.index span{grid-column:span 4}.index i{font-style:normal;grid-column:span 2}
+.index button:hover,.index button[aria-current=true]{background:var(--ink);color:var(--pour)}
+
+.practice{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:clamp(100px,20vh,220px) var(--edge)}
+.practice figure{grid-column:span 5}.practice img{width:100%;height:auto;display:block}
+.practice div{grid-column:7/span 6;align-self:end}
+.practice h2{font-size:clamp(28px,3.4vw,58px);line-height:1.08;letter-spacing:-.035em;margin-bottom:32px;text-wrap:balance}
+.practice p{max-width:48ch;color:var(--soft)}.practice p+p{margin-top:16px}
+.end{background:var(--moss);color:#E4EADF;padding:clamp(48px,10vh,110px) var(--edge) 24px}
+.end>a{font-size:clamp(28px,5.7vw,100px);letter-spacing:-.045em;line-height:1;text-decoration:none}.end>a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.end p{margin-top:clamp(60px,14vh,150px);color:#B5C4B0}
+@media (max-width:760px){.top a:first-child,.top a{grid-column:span 3}.ctl h2,.ctl p,.ctl div,.practice figure,.practice div{grid-column:1/-1}.ctl div{display:flex;gap:20px;order:-1}.view{height:62svh;min-height:380px}.index b{grid-column:1/-1}.index span{grid-column:span 8}.index i{grid-column:span 4}.index li button{gap:4px 20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view .draw{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="#top">Batu</a><a href="#index">Houses</a><a href="#practice">Practice</a><a href="#write">Contact</a></header>
+<main id="top">
+<h1>We build quiet houses out of heavy material</h1>
+<section aria-label="Selected house">
+  <div class="view" id="view"><img id="photo" width="2000" height="1333" alt="" /><div class="draw" id="plan"></div><div class="draw" id="section"></div></div>
+  <div class="ctl"><h2 id="name"></h2><p id="note" aria-live="polite"></p><div role="group" aria-label="View"><button data-v="photo">Photograph</button><button data-v="plan">Plan</button><button data-v="section">Section</button></div></div>
+</section>
+<section class="index" id="index" aria-label="All houses"><ul id="list"></ul></section>
+<section class="practice" id="practice">
+  <figure><img src="https://images.unsplash.com/photo-1616577711667-3da65b20c36a?w=1000&q=80&auto=format&fit=crop" width="1000" height="1500" loading="lazy" alt="A tall concrete wall with one lit window and a figure standing in it" /></figure>
+  <div><h2>We start with the shadow and work back to the wall</h2><p>Before there's a plan, there's a model on the roof of our office, turned to face the way your site does. We watch it for a day.</p><p>We take on a few houses at a time and stay with each one until the concrete has had its first winter.</p></div>
+</section>
+</main>
+<footer class="end" id="write"><a href="mailto:studio@example.com">studio@example.com</a><p>Sample practice. Photographs from Unsplash by <a href="https://unsplash.com/@rgaleriacom">rgaleriacom</a>, <a href="https://unsplash.com/@declansun">declansun</a>, <a href="https://unsplash.com/@frontrowsociety_net">frontrowsociety_net</a> and <a href="https://unsplash.com/@wellstudio">wellstudio</a>. The drawings are invented.</p></footer>
+<script>
+// Your houses. Rooms are [x, y, width, height, name] in metres; section lists storeys as [x, width, height] from the ground up.
+const houses=[
+ {n:'Courtyard House',where:'Among other houses',kind:'Family home',img:'1625390711106-3728815ebcd9',note:'Every room opens to the middle. The street sees one wall and a door.',rooms:[[0,0,9,5,'Living'],[9,0,5,5,'Kitchen'],[14,0,6,9,'Sleeping'],[0,5,4,8,'Study'],[4,5,10,8,'Court'],[14,9,6,4,'Bath']],sec:[[0,20,3],[14,6,3]]},
+ {n:'Ledge House',where:'Forested slope',kind:'Holiday house',img:'1797327350439-76d52ecd6760',note:'Two long rooms, stacked and slid apart, so the lower roof is the upper terrace.',rooms:[[0,0,12,5,'Living'],[12,0,6,5,'Kitchen'],[18,0,5,5,'Terrace'],[4,5,7,4,'Sleeping'],[11,5,7,4,'Sleeping']],sec:[[4,14,2.8],[0,23,3]]},
+ {n:'Garden Wall',where:'Edge of a village',kind:'Studio and home',img:'1730170787482-2c9e1f4b360a',note:'One wall bends around a bamboo grove. The house is whatever is behind it.',rooms:[[0,0,6,10,'Studio'],[6,0,8,4,'Living'],[14,0,5,4,'Kitchen'],[6,4,13,6,'Grove']],sec:[[0,6,4.6],[6,13,.4]]},
+ {n:'Screen House',where:'Beside a main road',kind:'Library and home',img:'1730170787342-28825e03d9ae',note:'The road is loud, so the front is a screen: it lets in air and light and keeps the noise.',rooms:[[0,0,24,2,'Screen'],[0,2,10,7,'Library'],[10,2,7,7,'Living'],[17,2,7,4,'Sleeping'],[17,6,7,3,'Bath']],sec:[[0,24,3.2],[0,24,3.2]]}];
+const $=s=>document.querySelector(s);let at=0,view='photo';
+const plan=h=>{const W=Math.max(...h.rooms.map(r=>r[0]+r[2])),H=Math.max(...h.rooms.map(r=>r[1]+r[3]));return `<svg viewBox="-1 -1 ${W+2} ${H+3}" role="img" aria-label="Plan of ${h.n}"><g fill="none" stroke="#161918">${h.rooms.map(r=>/Court|Grove|Terrace/.test(r[4])?`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" stroke-width="1" fill="#2F4A32" fill-opacity=".22"/>`:`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" stroke-width="7"/><path d="M${r[0]+r[2]/2-.6} ${r[1]+r[3]}h1.2" stroke="#C8CBC8" stroke-width="9"/>`).join('')}<path d="M0 ${H+1.2}h5M0 ${H+1}v.4M5 ${H+1}v.4" stroke-width="1.5"/></g><g fill="#161918" font-size=".52">${h.rooms.map(r=>`<text x="${r[0]+.45}" y="${r[1]+.95}">${r[4]}</text>`).join('')}<text x="5.4" y="${H+1.4}">5 m</text></g></svg>`};
+const cut=h=>{const W=Math.max(...h.sec.map(s=>s[0]+s[1])),T=h.sec.reduce((a,s)=>a+s[2],0);let y=0;return `<svg viewBox="-3 ${-T-3} ${W+6} ${T+6}" role="img" aria-label="Section through ${h.n}"><path d="M-3 0H${W+3}V3H-3Z" fill="#161918"/><g fill="#C8CBC8" stroke="#161918" stroke-width="8">${h.sec.map(s=>{y-=s[2];return `<rect x="${s[0]}" y="${y}" width="${s[1]}" height="${s[2]}"/>`}).join('')}</g><g fill="none" stroke="#2F4A32" stroke-width="2"><path d="M${-1.6} 0v-3.4M-1.6 -3.2c-1.2-.4-1.2-2 0-2.6c1.2.6 1.2 2.2 0 2.6"/></g><g fill="#161918"><circle cx="${W*.42}" cy="-1.62" r=".15"/><path d="M${W*.42-.2} -1.4h.4l.06 .75h-.12l-.05 .65h-.18l-.05-.65h-.12z"/></g></svg>`};
+$('#list').innerHTML=houses.map((h,i)=>`<li><button data-h="${i}"><b>${h.n}</b><span>${h.where}</span><i>${h.kind}</i></button></li>`).join('');
+const look=v=>{view=v;['plan','section'].forEach(k=>$('#'+k).classList.toggle('on',k===v));document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+const show=i=>{at=i;const h=houses[i];$('#photo').src=`https://images.unsplash.com/photo-${h.img}?w=2000&q=80&auto=format&fit=crop`;$('#photo').alt=h.n+', seen from outside';$('#name').textContent=h.n;$('#note').textContent=h.note;$('#plan').innerHTML=plan(h);$('#section').innerHTML=cut(h);document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-current',+b.dataset.h===i))};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>look(b.dataset.v));
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{show(+b.dataset.h);look('photo');$('#view').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+show(0);look('photo');
+</script>
+</body>
+</html>

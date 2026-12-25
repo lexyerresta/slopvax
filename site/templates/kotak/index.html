@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kotak 16, a drum machine you can play here</title>
+<meta name="description" content="A product page where the product works." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--mint:#A9D8C0;--case:#16211C;--key:#25352D;--lit:#FF5A36;--ink:#0D1511;--cream:#F0F4E8;--face:'Red Hat Display',sans-serif;--mono:'Red Hat Mono',monospace;--edge:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mint);color:var(--ink);font:500 18px/1.55 var(--face)}
+h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.unit :focus-visible{outline-color:var(--cream)}
+.top{display:flex;align-items:center;gap:28px;padding:18px var(--edge)}
+.top strong{font-weight:900;font-size:22px;letter-spacing:-.03em;margin-right:auto}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.top .btn:hover{text-decoration:none}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);border:0;border-radius:8px;padding:13px 22px;font-weight:700;text-decoration:none}
+.btn:hover{background:#2C4237}
+.hero{padding:clamp(24px,5vh,60px) var(--edge) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+h1{font-weight:900;font-size:clamp(54px,10.4vw,176px);line-height:.84;letter-spacing:-.065em}
+.hero p{max-width:28ch;font-size:20px;line-height:1.4;padding-bottom:8px}
+
+/* the machine */
+.unit{margin:clamp(24px,5vh,56px) var(--edge) 0;background:var(--case);color:var(--cream);border-radius:22px;padding:clamp(14px,2vw,30px);box-shadow:inset 0 2px 0 #35493F,0 14px 0 #0A110D,0 34px 40px -18px #4E8069}
+.panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 32px;align-items:center;margin-bottom:22px}
+.play{width:84px;height:84px;border-radius:50%;border:0;background:var(--lit);color:var(--ink);font-weight:900;box-shadow:0 5px 0 #A8300F}
+.play:active{transform:translateY(4px);box-shadow:0 1px 0 #A8300F}
+.screen{background:#C6D6A4;color:#1A2412;border-radius:8px;height:84px;position:relative;overflow:hidden}
+.screen canvas{width:100%;height:100%;display:block}
+.screen span{position:absolute;left:12px;top:8px;font:500 15px/1 var(--mono)}
+.knobs{display:flex;gap:22px}
+.knobs label{font:400 15px/1.4 var(--mono);display:grid;gap:8px;width:120px}
+input[type=range]{appearance:none;background:none;height:28px;margin:0;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#0A110D}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#0A110D}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:28px;margin-top:-11px;border-radius:4px;background:var(--cream)}
+input[type=range]::-moz-range-thumb{width:18px;height:28px;border:0;border-radius:4px;background:var(--cream)}
+.row{display:grid;grid-template-columns:92px repeat(16,minmax(0,1fr));gap:clamp(3px,.55vw,8px);margin-top:clamp(3px,.55vw,8px)}
+.row>button:first-child{background:none;border:0;text-align:left;font:500 16px/1 var(--mono);padding:0}
+.row>button:first-child:hover{color:var(--lit)}
+.pad{aspect-ratio:1;max-height:66px;width:100%;border:0;border-radius:8px;background:var(--key);box-shadow:inset 0 -4px 0 #131C17;padding:0}
+.pad:nth-child(8n+2),.pad:nth-child(8n+3),.pad:nth-child(8n+4),.pad:nth-child(8n+5){background:#324739}
+.pad:hover{background:#48644F}
+.pad[aria-pressed=true]{background:var(--lit);box-shadow:inset 0 -4px 0 #A8300F}
+.pad.now{background:#7E9B87}.pad.now[aria-pressed=true]{background:var(--cream);box-shadow:inset 0 -4px 0 #B9C4AC}
+.tray{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font:500 15px/1 var(--mono)}
+.tray button{background:none;border:1px solid #4A6154;border-radius:8px;padding:12px 16px}
+.tray button:hover{border-color:var(--cream)}
+.tray p{margin-left:auto;align-self:center;color:#A9BDB0}
+
+.say{padding:clamp(110px,20vh,220px) var(--edge) 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px clamp(40px,8vw,140px)}
+h2{font-weight:900;font-size:clamp(38px,5.8vw,98px);line-height:.92;letter-spacing:-.05em;text-wrap:balance}
+.say p{align-self:end;max-width:38ch;font-size:20px}
+.spec{padding:clamp(80px,14vh,150px) var(--edge)}
+.spec table{width:100%;border-collapse:collapse}
+.spec td{border-top:2px solid var(--ink);padding:18px 0;vertical-align:top;width:50%}
+.spec td:first-child{font-weight:700}
+.buy{background:var(--ink);color:var(--cream);padding:clamp(64px,13vh,140px) var(--edge);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:36px}
+.buy p{font-size:22px;margin-bottom:20px}
+.buy .btn{background:var(--lit);color:var(--ink);font-size:20px;padding:18px 30px}.buy .btn:hover{background:#FF8263}
+footer{background:var(--ink);color:#A9BDB0;padding:20px var(--edge) 32px}
+@media (max-width:820px){
+ .hero,.say{grid-template-columns:minmax(0,1fr)}.top a:not(.btn){display:none}
+ .panel{grid-template-columns:auto minmax(0,1fr)}.knobs{grid-column:1/-1}.knobs label{width:50%}
+ .row{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:14px}.row>button:first-child{grid-column:1/-1;padding:4px 0;min-height:28px}
+ .tray p{margin-left:0;line-height:1.4}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><strong>Kotak</strong><a href="#spec">What's inside</a><a class="btn" href="#buy">Order one</a></header>
+<main>
+<section class="hero"><h1>Sixteen steps. Go on.</h1><p>This is the actual machine. Press play, then change the beat.</p></section>
+<section class="unit" aria-label="Kotak 16 drum machine">
+  <div class="panel">
+    <button class="play" id="play">Play</button>
+    <div class="screen"><span id="lcd">Beat 1</span><canvas id="wave" aria-hidden="true"></canvas></div>
+    <div class="knobs"><label>Tempo<input id="bpm" type="range" min="70" max="170" value="112" /></label><label>Swing<input id="swing" type="range" min="0" max="60" value="18" /></label></div>
+  </div>
+  <div id="rows"></div>
+  <div class="tray"><button data-b="0">Beat 1</button><button data-b="1">Beat 2</button><button data-b="2">Beat 3</button><button id="clear">Clear</button><button id="share">Copy link to this beat</button><p>Space plays and stops</p></div>
+</section>
+<section class="say"><h2>It does one thing and has no menu</h2><p>Every sound sits under its own button. Every step is in front of you. If you want to know what the machine is doing, look at it.</p></section>
+<section class="spec" id="spec"><table><tbody>
+  <tr><td>Voices</td><td>Five, all synthesised. There are no samples to load.</td></tr>
+  <tr><td>Steps</td><td>Sixteen, with swing</td></tr>
+  <tr><td>Case</td><td>Folded aluminium, four screws, made to be opened</td></tr>
+  <tr><td>Connections</td><td>Headphones, line out, MIDI in and out, USB-C</td></tr>
+  <tr><td>Power</td><td>USB-C or three AA batteries</td></tr>
+</tbody></table></section>
+<section class="buy" id="buy"><h2>Take one home</h2><div><p>$249, posted within a week</p><a class="btn" href="mailto:shop@example.com?subject=One%20Kotak%2016">Order by email</a></div></section>
+</main>
+<footer>Kotak is a sample product. The drum machine is real and yours to reuse.</footer>
+<script>
+const $=s=>document.querySelector(s),names=['Kick','Snare','Hat','Clap','Tom'];
+const beats=[['1000001010000100','0000100000001000','1010101010101011','0000000000001000','0000000000000010'],['1000100010001000','0000100000001001','0010001000100010','0000100000001000','0000000100100000'],['1001001000101000','0000100000000100','1111011110111101','0000000000000001','0001000001000000']];
+let grid=beats[0].map(r=>[...r].map(Number)),ac,out,an,timer,step=0,next=0,playing=false,noise;const queue=[];
+const from=location.hash.match(/^#b=([0-9a-f]{20})$/);if(from){grid=from[1].match(/.{4}/g).map(h=>[...parseInt(h,16).toString(2).padStart(16,'0')].map(Number));$('#lcd').textContent='Your beat'}
+$('#rows').innerHTML=names.map((n,r)=>`<div class="row"><button data-r="${r}" aria-label="Hear ${n}">${n}</button>`+Array.from({length:16},(_,i)=>`<button class="pad" data-p="${r},${i}" aria-label="${n}, step ${i+1}"></button>`).join('')+'</div>').join('');
+const pads=names.map((_,r)=>[...document.querySelectorAll(`[data-p^="${r},"]`)]);
+const paint=()=>grid.forEach((r,y)=>r.forEach((v,x)=>pads[y][x].setAttribute('aria-pressed',!!v)));paint();
+function boot(){if(ac)return ac.resume();ac=new AudioContext();out=ac.createDynamicsCompressor();an=ac.createAnalyser();an.fftSize=1024;const g=ac.createGain();g.gain.value=.7;out.connect(g).connect(an).connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+const env=(t,v,l)=>{const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);g.connect(out);return g};
+const tone=(t,a,b,l,v,type='sine')=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+l*.6);o.connect(env(t,v,l));o.start(t);o.stop(t+l)};
+const hiss=(t,f,l,v,type='highpass')=>{const s=ac.createBufferSource(),q=ac.createBiquadFilter();s.buffer=noise;q.type=type;q.frequency.value=f;s.connect(q).connect(env(t,v,l));s.start(t,Math.random()*.5);s.stop(t+l)};
+const voices=[t=>tone(t,150,42,.42,1),t=>{tone(t,210,150,.14,.5,'triangle');hiss(t,1500,.2,.55)},t=>hiss(t,8000,.06,.35),t=>[0,.011,.024].forEach(d=>hiss(t+d,1300,.13,.5,'bandpass')),t=>tone(t,190,85,.32,.7)];
+function plan(){while(next<ac.currentTime+.12){const t=next;grid.forEach((r,i)=>r[step]&&voices[i](t));queue.push([step,t]);const s=60/$('#bpm').value/4,w=$('#swing').value/100*.5;next+=s*(step%2?1-w:1+w);step=(step+1)%16}}
+function toggle(){boot();playing=!playing;$('#play').textContent=playing?'Stop':'Play';if(playing){step=0;next=ac.currentTime+.06;queue.length=0;plan();timer=setInterval(plan,25);requestAnimationFrame(draw)}else{clearInterval(timer);document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'))}}
+const cv=$('#wave'),c=cv.getContext('2d');
+function draw(){if(!playing){flat();return}while(queue.length&&queue[0][1]<=ac.currentTime){const s=queue.shift()[0];document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));pads.forEach(r=>r[s].classList.add('now'))}
+ const d=new Uint8Array(an.fftSize);an.getByteTimeDomainData(d);line(i=>d[i*d.length|0]/255);requestAnimationFrame(draw)}
+function line(f){const w=cv.width=cv.clientWidth*devicePixelRatio,h=cv.height=cv.clientHeight*devicePixelRatio;c.strokeStyle='#1A2412';c.lineWidth=2.5*devicePixelRatio;c.beginPath();for(let x=0;x<=w;x+=3)c.lineTo(x,h*(.12+.86*f(Math.min(.999,x/w))));c.stroke()}
+const flat=()=>line(()=>.5);flat();addEventListener('resize',()=>playing||flat());
+$('#bpm').oninput=e=>$('#lcd').textContent=e.target.value+' BPM';$('#swing').oninput=e=>$('#lcd').textContent='Swing '+e.target.value;
+$('#play').onclick=toggle;
+$('#rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){boot();voices[b.dataset.r](ac.currentTime+.01);return}const[r,i]=b.dataset.p.split(',');grid[r][i]^=1;b.setAttribute('aria-pressed',!!grid[r][i]);if(!playing&&grid[r][i]){boot();voices[r](ac.currentTime+.01)}$('#lcd').textContent='Your beat'};
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{grid=beats[b.dataset.b].map(r=>[...r].map(Number));paint();$('#lcd').textContent=b.textContent});
+$('#clear').onclick=()=>{grid=grid.map(r=>r.map(()=>0));paint();$('#lcd').textContent='Empty'};
+$('#share').onclick=async e=>{const h='b='+grid.map(r=>parseInt(r.join(''),2).toString(16).padStart(4,'0')).join('');history.replaceState(null,'','#'+h);try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied'}catch{e.target.textContent='Link is in the address bar'}setTimeout(()=>e.target.textContent='Copy link to this beat',1800)};
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,input,a')){e.preventDefault();toggle()}});
+</script>
+</body>
+</html>

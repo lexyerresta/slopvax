@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Loka, today at the counter</title>
+<meta name="description" content="A working dashboard for a small shop: orders, sales and stock." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--floor:#15161B;--desk:#1D1F26;--line:#31343F;--text:#ECEDF1;--quiet:#A0A5B4;--lamp:#F4C84A;--done:#7CCB9A;--late:#FF8A73;--face:'Hanken Grotesk',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--floor);color:var(--text);font:400 16px/1.5 var(--face)}
+h1,h2,p,dl,dd{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.app{display:grid;grid-template-columns:208px minmax(0,1fr) 340px;min-height:100vh}
+.side{padding:22px 16px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+.side strong{font-size:22px;font-weight:700;letter-spacing:-.03em;padding:0 12px 24px}
+.side button{display:flex;justify-content:space-between;background:none;border:0;border-radius:8px;padding:10px 12px;text-align:left;color:var(--quiet)}
+.side button:hover{color:var(--text)}
+.side button[aria-current=true]{background:var(--desk);color:var(--text);font-weight:600}
+.side p{margin-top:auto;padding:0 12px;color:var(--quiet);font-size:15px}
+
+.main{padding:22px clamp(16px,2.6vw,40px) 48px;min-width:0}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+h1{font-size:20px;font-weight:600}
+.seg{display:flex;background:var(--desk);border-radius:8px;padding:3px}
+.seg button{background:none;border:0;border-radius:6px;padding:7px 14px;color:var(--quiet)}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--text)}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-top:32px}
+.total output{font-size:clamp(48px,6.4vw,92px);font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.total p{color:var(--quiet)}.total b{color:var(--done);font-weight:600}.total b.down{color:var(--late)}
+.chart{position:relative;margin-top:24px}
+.chart svg{display:block;width:100%;height:240px;overflow:visible;touch-action:pan-y}
+.tip{position:absolute;top:0;background:var(--text);color:var(--floor);border-radius:6px;padding:5px 10px;font-weight:600;white-space:nowrap;transform:translateX(-50%);pointer-events:none;font-variant-numeric:tabular-nums}
+.axis{display:flex;justify-content:space-between;color:var(--quiet);font-size:15px;margin-top:8px}
+
+.orders{margin-top:44px}
+.orders header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+h2{font-size:20px;font-weight:600;margin-right:auto}
+.orders input{background:var(--desk);border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:220px}
+.orders input::placeholder{color:var(--quiet)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:400;color:var(--quiet);padding:10px 12px 10px 0}
+td{border-top:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--quiet);font-size:15px}
+.st{border:1px solid var(--line);background:none;border-radius:8px;padding:7px 12px;min-width:104px;text-align:left}
+.st:hover{border-color:var(--quiet)}
+.st.new{color:var(--lamp)}.st.ready{color:var(--done)}.st.out{color:var(--quiet)}
+.late{color:var(--late)}
+
+.rail{border-left:1px solid var(--line);padding:22px 24px 40px;background:var(--desk)}
+.rail h2+p{color:var(--quiet);margin-top:4px}
+.shelf{list-style:none;margin:20px 0 40px;padding:0}
+.shelf li{padding:14px 0;border-top:1px solid var(--line)}
+.shelf div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.shelf meter{display:block;width:100%;height:6px;margin-top:10px;appearance:none;background:var(--line);border:0;border-radius:3px}
+.shelf meter::-webkit-meter-bar{background:var(--line);border:0;height:6px;border-radius:3px}
+.shelf meter::-webkit-meter-optimum-value{background:var(--quiet)}
+.shelf meter::-webkit-meter-suboptimum-value,.shelf meter::-webkit-meter-even-less-good-value{background:var(--late)}
+.shelf meter::-moz-meter-bar{background:var(--quiet)}
+.shelf button{background:var(--lamp);color:#1C1705;border:0;border-radius:6px;padding:5px 12px;font-weight:600}
+.shelf button:disabled{background:none;color:var(--quiet);padding-right:0;cursor:default}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;margin-top:20px}
+.bars i{height:10px;background:var(--lamp);border-radius:2px}
+.bars dd{font-variant-numeric:tabular-nums}
+.empty{padding:32px 0;color:var(--quiet)}
+@media (max-width:1180px){.app{grid-template-columns:180px minmax(0,1fr)}.rail{grid-column:2;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:760px){.app{display:block}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);align-items:center;padding:12px 16px}.side strong{padding:0 12px 0 0}.side button{gap:8px;white-space:nowrap}.side p{display:none}.orders input{width:100%}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Orders by status"><strong>Loka</strong><button data-f="all">All orders<span></span></button><button data-f="new">New<span></span></button><button data-f="making">Making<span></span></button><button data-f="ready">Ready<span></span></button><button data-f="out">Collected<span></span></button><p>Sample data. Edit the arrays at the bottom of the file.</p></nav>
+<main class="main">
+  <div class="head"><h1 id="hi">Today at the counter</h1><div class="seg" role="group" aria-label="Period"><button data-r="day">Today</button><button data-r="week">Week</button><button data-r="month">Month</button></div></div>
+  <div class="total"><output id="sum"></output><p id="cmp"></p></div>
+  <div class="chart"><svg id="chart" role="img" aria-label="Sales over the period"></svg><div class="tip" id="tip" hidden></div><div class="axis" id="axis"></div></div>
+  <section class="orders"><header><h2>Orders</h2><input id="find" type="search" placeholder="Name or item" aria-label="Search orders" /></header>
+    <table><thead><tr><th>Order</th><th>Status</th><th>Waiting</th><th class="n">Total</th></tr></thead><tbody id="rows"></tbody></table><p class="empty" id="none" hidden></p></section>
+</main>
+<aside class="rail">
+  <h2>Running low</h2><p>Sorted by what runs out first.</p><ul class="shelf" id="shelf"></ul>
+  <h2>Selling today</h2><dl class="bars" id="bars"></dl>
+</aside>
+</div>
+<script>
+// ── your data ──
+const sales={day:{was:412,labels:['7:00','10:00','13:00','16:00','now'],v:[18,46,71,64,38,29,52,68,41,33,24]},week:{was:3180,labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],v:[388,412,371,465,540,692,484]},month:{was:13920,labels:['1','8','15','22','30'],v:[402,388,415,471,508,644,470,396,420,433,452,561,702,498,377,401,428,466,539,671,482,410,399,441,470,552,688,511,420,484]}};
+const word={day:'yesterday',week:'last week',month:'last month'};
+let orders=[{id:148,who:'Dewi',what:'Flat white, almond croissant',st:'new',min:2,t:8.5},{id:147,who:'Table 4',what:'2 long blacks, toast',st:'new',min:4,t:13},{id:146,who:'Marcus',what:'Batch brew to go',st:'making',min:6,t:3.5},{id:145,who:'Ayu',what:'Iced latte, oat',st:'making',min:12,t:5.5},{id:144,who:'Table 1',what:'Eggs, sourdough, cappuccino',st:'making',min:9,t:16},{id:143,who:'Jonas',what:'250 g filter beans',st:'ready',min:11,t:14},{id:142,who:'Table 6',what:'3 flat whites',st:'out',min:0,t:13.5},{id:141,who:'Sari',what:'Matcha, banana bread',st:'out',min:0,t:9}];
+let stock=[{n:'Oat milk',left:3,of:24,u:'cartons'},{n:'Croissants',left:5,of:30,u:'pieces'},{n:'House beans',left:4,of:12,u:'kg'},{n:'Takeaway lids',left:210,of:500,u:'lids'}];
+const top5=[['Flat white',41],['Batch brew',28],['Croissant',25],['Iced latte',19],['Matcha',9]];
+// ── the rest ──
+const $=s=>document.querySelector(s),money=n=>'$'+n.toLocaleString('en',{minimumFractionDigits:n%1?2:0}),flow=['new','making','ready','out'],label={new:'New',making:'Making',ready:'Ready',out:'Collected'};
+let range='day',filter='all';
+function chart(){const d=sales[range],s=$('#chart'),W=s.clientWidth,H=240,mx=Math.max(...d.v)*1.12,x=i=>i/(d.v.length-1)*W,y=v=>H-v/mx*(H-34),pts=d.v.map((v,i)=>[x(i),y(v)]);
+ const path=pts.map((p,i)=>i?`L${p}`:`M${p}`).join('');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=`<path d="${path}L${W},${H}L0,${H}Z" fill="#F4C84A" opacity=".13"/><path d="M0 ${H}H${W}" stroke="#31343F"/><path d="${path}" fill="none" stroke="#F4C84A" stroke-width="2.5" stroke-linejoin="round"/><g id="cur" visibility="hidden"><path d="M0 34V${H}" stroke="#A0A5B4"/><circle r="5" fill="#F4C84A"/></g>`;
+ s.onpointermove=e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(d.v.length-1,Math.round((e.clientX-r.left)/W*(d.v.length-1)))),g=$('#cur');g.setAttribute('visibility','visible');g.setAttribute('transform',`translate(${x(i)} 0)`);g.lastChild.setAttribute('cy',y(d.v[i]));const t=$('#tip');t.hidden=false;t.textContent=(range==='day'?`${7+i}:00  `:range==='week'?d.labels[i]+'  ':`Day ${i+1}  `)+money(d.v[i]);t.style.left=Math.max(56,Math.min(W-56,x(i)))+'px'};
+ s.onpointerleave=()=>{$('#cur').setAttribute('visibility','hidden');$('#tip').hidden=true};
+ $('#axis').innerHTML=d.labels.map(l=>`<span>${l}</span>`).join('');const t=d.v.reduce((a,b)=>a+b),k=Math.round((t/d.was-1)*100);$('#sum').textContent=money(t);$('#cmp').innerHTML=`<b class="${k<0?'down':''}">${Math.abs(k)}% ${k<0?'below':'above'}</b> ${word[range]}`;
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===range))}
+function list(){const q=$('#find').value.trim().toLowerCase(),r=orders.filter(o=>(filter==='all'||o.st===filter)&&(o.who+' '+o.what).toLowerCase().includes(q));
+ $('#rows').innerHTML=r.map(o=>`<tr><td>${o.who}<small>${o.what}</small></td><td><button class="st ${o.st}" data-id="${o.id}" aria-label="${o.who}: ${label[o.st]}. Move to next step">${label[o.st]}</button></td><td class="${o.min>10&&o.st!=='out'?'late':''}">${o.st==='out'?'':o.min+' min'}</td><td class="n">${money(o.t)}</td></tr>`).join('');
+ $('#none').hidden=!!r.length;$('#none').textContent=q?`Nothing matches "${$('#find').value.trim()}".`:'Nothing here right now.';
+ document.querySelectorAll('[data-f]').forEach(b=>{b.setAttribute('aria-current',b.dataset.f===filter);b.lastChild.textContent=orders.filter(o=>b.dataset.f==='all'||o.st===b.dataset.f).length})}
+function shelf(){$('#shelf').innerHTML=stock.map((s,i)=>`<li><div><span>${s.n}</span><button data-s="${i}" ${s.done?'disabled':''}>${s.done?'Reordered':'Reorder'}</button></div><meter min="0" max="${s.of}" low="${s.of*.35}" optimum="${s.of}" value="${s.left}">${s.left}</meter><small>${s.left} ${s.u} left</small></li>`).join('')}
+$('#bars').innerHTML=top5.map(([n,v])=>`<dt>${n}</dt><i style="width:${v/top5[0][1]*100}%"></i><dd>${v}</dd>`).join('');
+$('.seg').onclick=e=>{if(e.target.dataset.r){range=e.target.dataset.r;$('#hi').textContent={day:'Today',week:'This week',month:'This month'}[range]+' at the counter';chart()}};
+$('.side').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;list()}};
+$('#rows').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const o=orders.find(o=>o.id==b.dataset.id);o.st=flow[(flow.indexOf(o.st)+1)%4];list();document.querySelector(`[data-id="${o.id}"]`)?.focus()};
+$('#shelf').onclick=e=>{const i=e.target.dataset.s;if(i){stock[i].done=true;shelf()}};$('#find').oninput=list;addEventListener('resize',chart);chart();list();shelf();
+</script>
+</body>
+</html>

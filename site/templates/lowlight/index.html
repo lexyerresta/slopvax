@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lowlight, photographs after dark</title>
+<meta name="description" content="A photographer's portfolio on one continuous strip." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+<style>
+:root{--black:#050505;--white:#F4F4F2;--dim:#9A9A97;--neon:#FF3D6E;--face:'Archivo',sans-serif;--edge:clamp(16px,3vw,48px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--white);font:400 16px/1.5 var(--face)}
+h1,h2,p,figure{margin:0}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--neon);outline-offset:4px}
+.stage{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{display:flex;justify-content:space-between;gap:24px;padding:18px var(--edge)}
+.top nav{display:flex;gap:24px}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+
+/* one strip, native scrolling, wheel mapped sideways */
+.strip{display:flex;gap:10px;overflow-x:auto;padding:0 var(--edge);scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;user-select:none}
+.strip button{height:100%;flex:none;position:relative;overflow:hidden;background:#141414}
+.strip img{height:100%;width:auto;display:block;transition:filter .35s;pointer-events:none}
+.strip:hover button:not(:hover) img{filter:brightness(.45)}
+/* the name sits on the photographs and inverts them; it leaves as you move along the strip */
+.title{position:absolute;left:var(--edge);bottom:76px;z-index:2;pointer-events:none;mix-blend-mode:difference;color:#fff;transition:opacity .3s}
+.title.off{opacity:0}
+h1{font-size:clamp(64px,17.4vw,320px);line-height:.95;font-stretch:125%;font-weight:800;letter-spacing:-.055em;margin-left:-.05em}
+
+.under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px var(--edge) 22px}
+.track{height:2px;background:#2B2B2A;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--neon);transform-origin:0 50%;transform:scaleX(0)}
+.under p{font-variant-numeric:tabular-nums;color:var(--dim)}
+
+.about{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,8vw,140px);padding:22vh var(--edge) 16vh}
+.about h2{font-size:clamp(30px,4.4vw,72px);line-height:1.04;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.about p{color:var(--dim);max-width:44ch}.about p+p{margin-top:16px}
+.mail{display:block;padding:0 var(--edge) 6vh;font-size:clamp(28px,7.4vw,132px);font-stretch:125%;font-weight:800;letter-spacing:-.05em;line-height:1;text-decoration:none}
+.mail:hover{color:var(--neon)}
+footer{padding:20px var(--edge) 32px;color:var(--dim)}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--black);color:var(--white)}
+dialog::backdrop{background:var(--black)}
+dialog img{width:100%;height:calc(100dvh - 72px);object-fit:contain;display:block}
+dialog div{height:72px;display:flex;align-items:center;gap:24px;padding:0 var(--edge)}
+dialog div p{margin-right:auto}
+dialog button:hover{color:var(--neon)}
+@media (max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.strip img{max-width:86vw;object-fit:cover}}
+@media (prefers-reduced-motion:reduce){.strip img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="stage">
+  <header class="top"><a href="#strip">Rin Asano, photographer</a><nav aria-label="Main"><a href="#about">About</a><a href="mailto:rin@example.com">Email</a></nav></header>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photographs. Use the left and right arrow keys."></div>
+  <h1 class="title">Lowlight</h1>
+  <div class="under"><div class="track"><i id="bar"></i></div><p id="pos"></p></div>
+</section>
+<section class="about" id="about">
+  <h2>Cities between the last train and the first one. I walk until the shops close, then I start taking pictures.</h2>
+  <div><p>Rain helps. So does being slightly lost. Most of these were made with one lens and whatever light the street had left on.</p><p>Available for editorial, album covers and night work of any kind.</p></div>
+</section>
+<a class="mail" href="mailto:rin@example.com">rin@example.com</a>
+</main>
+<footer id="credits"></footer>
+<dialog id="box" aria-label="Photograph"><img id="big" width="1600" height="1200" alt="" /><div><p id="cap"></p><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></dialog>
+<script>
+// Swap these for your own photographs: [file, width, height, caption, Unsplash username]
+const shots=[
+ ['1643717581437-6085fb85219b',4,5,'Car park, after eleven','denizdowntown'],
+ ['1671630372378-b8c1997304ae',3,2,'Waiting for nobody','eugene_rus'],
+ ['1643717582014-01f5c62fa36c',5,4,'The crossing, empty','denizdowntown'],
+ ['1643717581389-9d10a7cd2f63',4,5,'Lantern alley','denizdowntown'],
+ ['1613488329064-aafbeb1e4db1',3,2,'Ground level','patkrupa'],
+ ['1643717581504-b25b83d88d75',4,5,'Pink umbrella','denizdowntown'],
+ ['1645343182679-bf59289a9c89',3,2,'Side street, half open','breakify'],
+ ['1643717582806-76a314d8666b',5,4,'Last orders','denizdowntown'],
+ ['1542090519-c85d2802dbd7',4,3,'Nobody, both ways','ramonkagie'],
+ ['1643717583347-32f317e3647e',4,5,'From the forty-fifth floor','denizdowntown']];
+const $=s=>document.querySelector(s),strip=$('#strip'),url=(i,h)=>`https://images.unsplash.com/photo-${i}?h=${h}&q=80&auto=format&fit=crop`;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+shots.forEach(([f,w,h,c],i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Open '+c);b.style.aspectRatio=`${w}/${h}`;b.innerHTML=`<img src="${url(f,1000)}&w=${Math.round(1000*w/h)}" width="${w*200}" height="${h*200}" alt="${c}">`;b.onclick=()=>{if(!moved)open(i)};strip.append(b)});
+$('#credits').innerHTML='Sample photographs from Unsplash by '+[...new Set(shots.map(s=>s[4]))].map(h=>`<a href="https://unsplash.com/@${h}">${h}</a>`).join(', ')+'.';
+// position
+const items=[...strip.querySelectorAll('button')];
+function pos(){const m=strip.scrollWidth-strip.clientWidth,k=m?strip.scrollLeft/m:0;$('#bar').style.transform=`scaleX(${k})`;
+  const mid=strip.scrollLeft+strip.clientWidth*k,i=items.findIndex(b=>b.offsetLeft-strip.offsetLeft+b.offsetWidth>mid);const n=i<0?shots.length-1:i;$('#pos').textContent=`${n+1} / ${shots.length}  ${shots[n][3]}`}
+strip.addEventListener('scroll',()=>$('.title').classList.toggle('off',strip.scrollLeft>innerWidth*.25),{passive:true});strip.addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos);pos();
+// wheel goes sideways until the strip ends, then the page takes over
+strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.ctrlKey)return;const m=strip.scrollWidth-strip.clientWidth;if((e.deltaY>0&&strip.scrollLeft<m-2)||(e.deltaY<0&&strip.scrollLeft>2)){e.preventDefault();strip.scrollLeft+=e.deltaY}},{passive:false});
+strip.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();strip.scrollBy({left:d*strip.clientWidth*.6,behavior:still?'auto':'smooth'})}});
+// mouse drag (touch already scrolls natively)
+let from=null,moved=false;strip.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){from=[e.clientX,strip.scrollLeft];moved=false}});
+addEventListener('pointermove',e=>{if(!from)return;const dx=e.clientX-from[0];if(Math.abs(dx)>5){moved=true;strip.classList.add('drag')}if(moved)strip.scrollLeft=from[1]-dx});
+addEventListener('pointerup',()=>{from=null;strip.classList.remove('drag');setTimeout(()=>moved=false)});
+// viewer
+const box=$('#box');let at=0;const show=i=>{at=(i+shots.length)%shots.length;const s=shots[at];$('#big').src=url(s[0],1800);$('#big').alt=s[3];$('#cap').textContent=s[3]};
+const open=i=>{show(i);box.showModal()};$('#prev').onclick=()=>show(at-1);$('#next').onclick=()=>show(at+1);$('#close').onclick=()=>box.close();
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+</script>
+</body>
+</html>

@@ -1,9 +1,36 @@
 # SLOPVAX
 
-**A vaccine for AI slop.** A design-genome engine that makes AI-built interfaces
-immune to the generic look.
+**Website templates that don't look like AI made them**, plus the Claude Code skill
+and scanner that keep your own pages from looking that way.
 
 [Website](https://slopvax.nodezio.com) · [Bahasa Indonesia](README.id.md)
+
+<img src="site/shots/lowlight.webp" width="49%" alt="lowlight template" />
+<img src="site/shots/kotak.webp" width="49%" alt="kotak template" />
+<img src="site/shots/nada.webp" width="49%" alt="nada template" />
+<img src="site/shots/sajen.webp" width="49%" alt="sajen template" />
+
+## Templates
+
+One HTML file each, no build step. Preview them live at [slopvax.nodezio.com](https://slopvax.nodezio.com).
+
+| Template | For | What it does |
+|---|---|---|
+| [**Goraikō**](https://slopvax.nodezio.com/templates/goraiko/) | Travel guide | The sky brightens and the altitude climbs as you scroll. |
+| [**Kotak**](https://slopvax.nodezio.com/templates/kotak/) | Product page | A drum machine you can really play, with shareable beats. |
+| [**Lowlight**](https://slopvax.nodezio.com/templates/lowlight/) | Photo portfolio | One sideways strip of photographs. Scroll, drag or use the keys. |
+| [**Tailrace**](https://slopvax.nodezio.com/templates/tailrace/) | Developer tool | A live log console that filters while you type. |
+| [**Sajen**](https://slopvax.nodezio.com/templates/sajen/) | Restaurant | Hover a dish to see the plate, then write a booking email. |
+| [**Nada Malam**](https://slopvax.nodezio.com/templates/nada/) | Festival | A timetable that saves your picks and warns about clashes. |
+| [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Orders, sales and stock for a small shop. Every control works. |
+| [**Batu**](https://slopvax.nodezio.com/templates/batu/) | Architecture studio | Each house flips between photograph, plan and section. |
+
+```bash
+npx github:lexyerresta/slopvax templates            # list them
+npx github:lexyerresta/slopvax new kotak my-site    # writes my-site/index.html
+```
+
+Before you publish: replace the copy, the photos and every `example.com` address. The scanner flags those addresses until you do.
 
 > Slop isn't ugly. Slop is *interchangeable*.
 > Swap the product name for a competitor's. If the page still makes sense, it's slop.
@@ -42,7 +69,7 @@ SLOPVAX treats slop as an infection and works like an immune system:
 
 ## Install
 
-**As a Claude Code skill**: copy `skills/slopvax/` to `~/.claude/skills/slopvax/`
+**As a Claude Code skill**: `npx skills add lexyerresta/slopvax`, or copy `skills/slopvax/` to `~/.claude/skills/slopvax/`
 (or `.claude/skills/slopvax/` inside a project). It triggers on any UI work.
 
 **Scanner** (Node ≥ 18, no dependencies):
@@ -79,7 +106,8 @@ skills/slopvax/
 ├─ templates/               slopvax.genome.json, GENOME.md
 └─ scripts/slopvax.mjs      the scanner
 examples/                   slop vs alive fixtures
-site/                       slopvax.nodezio.com, built with SLOPVAX's own genome
+site/templates/             the eight templates and index.json
+site/                       slopvax.nodezio.com
 ```
 
 ## License

@@ -2,6 +2,37 @@
 
 [English](README.md)
 
+**Template website yang nggak kelihatan buatan AI**, plus skill Claude Code dan scanner-nya.
+
+<img src="site/shots/lowlight.webp" width="49%" alt="lowlight template" />
+<img src="site/shots/kotak.webp" width="49%" alt="kotak template" />
+<img src="site/shots/nada.webp" width="49%" alt="nada template" />
+<img src="site/shots/sajen.webp" width="49%" alt="sajen template" />
+
+## Template
+
+Masing-masing satu file HTML, tanpa build. Coba langsung di [slopvax.nodezio.com](https://slopvax.nodezio.com/?lang=id).
+
+| Template | Untuk | Fitur khas |
+|---|---|---|
+| [**Goraikō**](https://slopvax.nodezio.com/templates/goraiko/) | Panduan perjalanan | Langit makin terang dan ketinggian naik seiring kamu scroll. |
+| [**Kotak**](https://slopvax.nodezio.com/templates/kotak/) | Halaman produk | Drum machine yang beneran bisa dimainkan, beat-nya bisa dibagikan. |
+| [**Lowlight**](https://slopvax.nodezio.com/templates/lowlight/) | Portofolio foto | Satu strip foto menyamping. Bisa di-scroll, digeser, atau pakai keyboard. |
+| [**Tailrace**](https://slopvax.nodezio.com/templates/tailrace/) | Alat developer | Konsol log live yang memfilter sambil kamu mengetik. |
+| [**Sajen**](https://slopvax.nodezio.com/templates/sajen/) | Restoran | Sorot menu untuk lihat piringnya, lalu tulis email reservasi. |
+| [**Nada Malam**](https://slopvax.nodezio.com/templates/nada/) | Festival musik | Jadwal yang menyimpan pilihanmu dan memberi tahu kalau bentrok. |
+| [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Pesanan, penjualan, dan stok toko kecil. Semua tombolnya jalan. |
+| [**Batu**](https://slopvax.nodezio.com/templates/batu/) | Studio arsitektur | Tiap rumah bisa dilihat sebagai foto, denah, atau potongan. |
+
+```bash
+npx github:lexyerresta/slopvax templates            # daftar template
+npx github:lexyerresta/slopvax new kotak my-site    # membuat my-site/index.html
+```
+
+Sebelum online: ganti teks, foto, dan semua alamat `example.com`.
+
+## Skill dan scanner
+
 **Vaksin untuk AI slop.** Mesin genom desain yang membuat UI kebal terhadap hasil generik.
 Bukan sekadar daftar larangan — Slopvax menumbuhkan *genom* desain dari dunia produkmu
 sendiri, memaksa setiap keputusan visual diturunkan dari genom itu, lalu sebuah
@@ -62,4 +93,4 @@ node skills/slopvax/scripts/slopvax.mjs sequence src                  # ekstrak 
 Abaikan satu baris: `<!-- slopvax-ignore ORN-04 -->` (atau `/* */`, `//`).
 
 ## Lisensi
-Tentukan sendiri (MIT disarankan bila ingin dipakai luas).
+MIT

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tailrace, live logs you can question</title>
+<meta name="description" content="Tail every service in one stream and filter it as you type." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--deep:#08161A;--basin:#0D2127;--line:#1D3A42;--foam:#E3F1EF;--silt:#8FB0B1;--flow:#5FD3C4;--warn:#F3B95F;--err:#FF7A66;--sans:'Instrument Sans',sans-serif;--mono:'JetBrains Mono',monospace;--edge:clamp(20px,4vw,64px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--foam);font:400 17px/1.6 var(--sans)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flow);outline-offset:3px}
+code{font-family:var(--mono)}
+.top{display:flex;align-items:center;gap:32px;padding:20px var(--edge)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:28px}
+.top nav a{text-decoration:none;color:var(--silt)}
+.top nav a:hover{color:var(--foam)}
+.btn{display:inline-block;background:var(--flow);color:#06201F;border:0;padding:12px 20px;border-radius:6px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:#86E4D8}
+.btn:active{transform:translateY(1px)}
+
+.intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(48px,9vh,110px) var(--edge) 48px}
+h1{font-size:clamp(44px,6.9vw,112px)}
+.intro p{max-width:40ch;color:var(--silt);margin-bottom:24px}
+
+/* the product, running */
+.console{margin:0 var(--edge);border:1px solid var(--line);border-radius:10px;background:var(--basin);overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar input{flex:1 1 220px;min-width:0;background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font:400 15px/1.4 var(--mono)}
+.bar input::placeholder{color:#6F9294}
+.chip{background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:400 14px/1.4 var(--mono);color:var(--silt);cursor:pointer}
+.chip[aria-pressed=true]{color:var(--foam);background:#17343C}
+.chip:hover{border-color:var(--silt)}
+#hist{display:block;width:100%;height:72px;border-bottom:1px solid var(--line)}
+#log{height:min(46vh,440px);overflow:auto;margin:0;padding:12px 16px;list-style:none;font:400 14px/1.75 var(--mono)}
+#log li{display:grid;grid-template-columns:104px 60px 110px minmax(0,1fr);gap:12px;white-space:nowrap}
+#log li>*{overflow:hidden;text-overflow:ellipsis}
+#log time,#log .svc{color:var(--silt)}
+.info b{color:var(--flow)}.warn b{color:var(--warn)}.error b{color:var(--err)}
+#log b{font-weight:500}
+#log mark{background:#28525A;color:var(--foam)}
+.foot{display:flex;justify-content:space-between;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font:400 14px/1.5 var(--mono);color:var(--silt)}
+
+.query{padding:clamp(96px,16vh,180px) var(--edge) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(40px,7vw,120px)}
+h2{font-size:clamp(34px,4.2vw,64px)}
+.query>div>p{margin-top:20px;color:var(--silt);max-width:36ch}
+.query table{width:100%;border-collapse:collapse}
+.query td{padding:18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.query button{background:none;border:0;padding:0;font:400 16px/1.5 var(--mono);color:var(--flow);cursor:pointer;text-align:left}
+.query button:hover{text-decoration:underline;text-underline-offset:4px}
+.query td:last-child{color:var(--silt);padding-left:24px}
+
+.run{margin:clamp(96px,16vh,180px) 0 0;padding:clamp(56px,10vh,112px) var(--edge);background:var(--flow);color:#06201F}
+.run h2{max-width:14ch}
+.run pre{margin:40px 0 0;font:500 clamp(15px,2vw,26px)/1.7 var(--mono);white-space:pre-wrap}
+.run .btn{background:#06201F;color:var(--foam);margin-top:32px}
+.price{padding:clamp(80px,14vh,150px) var(--edge)}
+.price dl{margin:48px 0 0}
+.price dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:24px;padding:28px 0;border-top:1px solid var(--line);align-items:baseline}
+.price dt{font-size:26px;font-weight:500;letter-spacing:-.02em}
+.price dd{margin:0;color:var(--silt)}
+.price dd:last-child{color:var(--foam);font-family:var(--mono)}
+footer{padding:28px var(--edge) 40px;border-top:1px solid var(--line);color:var(--silt)}
+@media (max-width:800px){
+  .top nav{display:none}
+  .intro,.query{grid-template-columns:minmax(0,1fr)}
+  #log li{grid-template-columns:48px minmax(0,1fr)}#log time,#log .svc{display:none}
+  .price dl div{grid-template-columns:minmax(0,1fr) auto}.price dd:first-of-type{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#5FD3C4" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M1.5 3h15M1.5 9h23M1.5 15h9"/></svg>Tailrace</a>
+  <nav aria-label="Main"><a href="#query">Query</a><a href="#run">Install</a><a href="#price">Pricing</a></nav>
+  <a class="btn" href="#run">Install the agent</a>
+</header>
+<main id="top">
+<section class="intro">
+  <h1>Ask your logs while they're still moving</h1>
+  <div><p>Tailrace joins every service into one stream. Type in the box below: it filters as the lines arrive.</p></div>
+</section>
+<section class="console" aria-label="Live demo with generated logs">
+  <div class="bar">
+    <input id="q" type="search" placeholder="service:checkout timeout" aria-label="Filter logs" autocomplete="off" spellcheck="false" />
+    <button class="chip" data-l="info" aria-pressed="true">info</button><button class="chip" data-l="warn" aria-pressed="true">warn</button><button class="chip" data-l="error" aria-pressed="true">error</button>
+    <button class="chip" id="pause" aria-pressed="false">Pause</button>
+  </div>
+  <canvas id="hist" aria-hidden="true"></canvas>
+  <ol id="log" tabindex="0" aria-label="Log lines"></ol>
+  <div class="foot"><span id="count"></span><span>Generated demo data</span></div>
+</section>
+
+<section class="query" id="query">
+  <div><h2>A query is just what you'd type</h2><p>No pipeline language to learn. Pick one and it runs in the console above.</p></div>
+  <table><tbody>
+    <tr><td><button data-q="service:checkout">service:checkout</button></td><td>One service only</td></tr>
+    <tr><td><button data-q="timeout">timeout</button></td><td>Any line containing the word</td></tr>
+    <tr><td><button data-q="-healthz">-healthz</button></td><td>Everything except the noise</td></tr>
+    <tr><td><button data-q="ms>400">ms&gt;400</button></td><td>Requests slower than 400 ms</td></tr>
+    <tr><td><button data-q="service:auth level:error">service:auth level:error</button></td><td>Combine them with a space</td></tr>
+  </tbody></table>
+</section>
+
+<section class="run" id="run">
+  <h2>One binary, no sidecar to babysit</h2>
+  <pre id="cmd">curl -fsSL https://example.com/install | sh
+tailrace follow ./services/*</pre>
+  <button class="btn" id="copy">Copy both lines</button>
+</section>
+
+<section class="price" id="price">
+  <h2>Pay for what you keep</h2>
+  <dl>
+    <div><dt>Local</dt><dd>Tail and query on your own machine. Nothing leaves it.</dd><dd>Free</dd></div>
+    <div><dt>Team</dt><dd>Shared streams, saved queries, thirty days of history.</dd><dd>$12 a seat</dd></div>
+    <div><dt>Self-hosted</dt><dd>The whole thing on your own cluster, with your own storage.</dd><dd><a href="mailto:sales@example.com">Talk to us</a></dd></div>
+  </dl>
+</section>
+</main>
+<footer>Tailrace is a sample brand. Replace the copy, keep the console.</footer>
+<script>
+const $=s=>document.querySelector(s),log=$('#log'),q=$('#q'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const levels={info:true,warn:true,error:true},buf=[],hist=Array(90).fill(0).map(()=>[0,0,0]);let paused=still;
+const pick=a=>a[Math.random()*a.length|0];
+const gen=()=>{const r=Math.random(),svc=pick(['checkout','auth','search','billing','gateway']),ms=Math.round(20+Math.random()**4*1400);
+  if(r<.09)return{l:'error',svc,ms,m:pick([`upstream timeout after ${ms+800}ms`,'connection reset by peer','token signature mismatch','deadlock detected, rolling back'])};
+  if(r<.24)return{l:'warn',svc,ms,m:pick([`slow query ${ms+300}ms orders_by_customer`,'retry 2 of 5','pool at 90% capacity','cache miss, falling back to origin'])};
+  return{l:'info',svc,ms,m:pick([`GET /healthz 200 ${ms%9+1}ms`,`POST /v1/orders 201 ${ms}ms`,`GET /v1/items 200 ${ms}ms`,'session refreshed','job settled'])}};
+const match=e=>levels[e.l]&&q.value.trim().toLowerCase().split(/\s+/).filter(Boolean).every(t=>{
+  if(t.startsWith('service:'))return e.svc.startsWith(t.slice(8));if(t.startsWith('level:'))return e.l.startsWith(t.slice(6));
+  const n=t.match(/^ms([<>])(\d+)$/);if(n)return n[1]==='>'?e.ms>+n[2]:e.ms<+n[2];
+  const hay=(e.m+' '+e.svc).toLowerCase();return t[0]==='-'&&t.length>1?!hay.includes(t.slice(1)):hay.includes(t)});
+function row(e){const li=document.createElement('li');li.className=e.l;const w=q.value.trim().toLowerCase().split(/\s+/).find(t=>t&&!/[:<>]/.test(t)&&t[0]!=='-');
+  li.innerHTML=`<time>${e.t}</time><b>${e.l}</b><span class="svc">${e.svc}</span><span></span>`;const s=li.lastChild,i=w?e.m.toLowerCase().indexOf(w):-1;
+  if(i<0)s.textContent=e.m;else{const k=document.createElement('mark');k.textContent=e.m.slice(i,i+w.length);s.append(e.m.slice(0,i),k,e.m.slice(i+w.length))}return li}
+const stat=()=>{$('#count').textContent=`${buf.filter(match).length} of ${buf.length} lines`};
+function render(){log.replaceChildren(...buf.filter(match).slice(-160).map(row));log.scrollTop=log.scrollHeight;stat()}
+let clock=Date.now()-95e3;
+function push(live=true){const e=gen(),at=new Date(live?Date.now():clock+=170);e.t=at.toTimeString().slice(0,8)+'.'+String(at%1000).padStart(3,'0');buf.push(e);if(buf.length>600)buf.shift();
+  if(match(e)){hist.at(-1)[['info','warn','error'].indexOf(e.l)]++;if(live){const end=log.scrollHeight-log.scrollTop-log.clientHeight<40;log.append(row(e));if(log.children.length>160)log.firstChild.remove();if(end)log.scrollTop=log.scrollHeight}}if(live)stat()}
+const cv=$('#hist'),c=cv.getContext('2d');
+function bars(){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);const bw=w/hist.length,mx=Math.max(8,...hist.map(a=>a[0]+a[1]+a[2]));
+  hist.forEach((a,i)=>{let y=h;a.forEach((n,k)=>{const x=n/mx*(h-14);c.fillStyle=['#2F7F7B','#F3B95F','#FF7A66'][k];c.fillRect(i*bw+1,y-x,bw-2,x);y-=x})})}
+for(let i=0;i<90;i++){for(let k=0;k<2+Math.random()*7;k++)push(false);if(i<89){hist.push([0,0,0]);hist.shift()}}
+render();bars();
+setInterval(()=>{if(!paused&&!document.hidden){push();bars()}},170);setInterval(()=>{if(!paused&&!document.hidden){hist.push([0,0,0]);hist.shift()}},1100);
+const redo=()=>{hist.forEach(a=>a.fill(0));buf.filter(match).forEach((e,i,all)=>hist[Math.min(89,i/all.length*90|0)][['info','warn','error'].indexOf(e.l)]++);render();bars()};
+q.addEventListener('input',redo);addEventListener('resize',bars);
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{levels[b.dataset.l]=!levels[b.dataset.l];b.setAttribute('aria-pressed',levels[b.dataset.l]);redo()});
+const setPause=()=>{$('#pause').textContent=paused?'Resume':'Pause';$('#pause').setAttribute('aria-pressed',paused)};$('#pause').onclick=()=>{paused=!paused;setPause()};setPause();
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{q.value=b.dataset.q;redo();$('.console').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})});
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#cmd').textContent);e.target.textContent='Copied'}catch{getSelection().selectAllChildren($('#cmd'));e.target.textContent='Selected, press Ctrl+C'}setTimeout(()=>e.target.textContent='Copy both lines',1800)};
+</script>
+</body>
+</html>
