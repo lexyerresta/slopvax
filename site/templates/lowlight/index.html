@@ -84,7 +84,7 @@ const shots=[
  ['1643717582806-76a314d8666b',5,4,'Last orders','denizdowntown'],
  ['1542090519-c85d2802dbd7',4,3,'Nobody, both ways','ramonkagie'],
  ['1643717583347-32f317e3647e',4,5,'From the forty-fifth floor','denizdowntown']];
-const $=s=>document.querySelector(s),strip=$('#strip'),url=(i,h)=>`https://images.unsplash.com/photo-${i}?h=${h}&q=80&auto=format&fit=crop`;
+const $=s=>document.querySelector(s),strip=$('#strip'),url=(i,h)=>/[.:]/.test(i)?i+'#':`https://images.unsplash.com/photo-${i}?h=${h}&q=80&auto=format&fit=crop`;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 shots.forEach(([f,w,h,c],i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Open '+c);b.style.aspectRatio=`${w}/${h}`;b.innerHTML=`<img src="${url(f,1000)}&w=${Math.round(1000*w/h)}" width="${w*200}" height="${h*200}" alt="${c}">`;b.onclick=()=>{if(!moved)open(i)};strip.append(b)});
 $('#credits').innerHTML='Sample photographs from Unsplash by '+[...new Set(shots.map(s=>s[4]))].map(h=>`<a href="https://unsplash.com/@${h}">${h}</a>`).join(', ')+'.';

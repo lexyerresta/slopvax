@@ -114,7 +114,7 @@ const menu=[
  ['The last spoon','Burnt sugar, frozen cream, petals','Ice','1621494268492-d01b98eba7e4']];
 const $=s=>document.querySelector(s);
 $('#dishes').innerHTML=menu.map((d,i)=>`<li><button type="button" aria-pressed="${!i}"><b>${d[0]}</b><span>${d[1]}</span><i>${d[2]}</i></button></li>`).join('');
-$('#plate').innerHTML=menu.map((d,i)=>`<img class="${i?'':'on'}" src="https://images.unsplash.com/photo-${d[3]}?w=1100&h=1400&q=80&auto=format&fit=crop" width="1100" height="1400" alt="${i?'':d[0]}">`).join('');
+$('#plate').innerHTML=menu.map((d,i)=>`<img class="${i?'':'on'}" src="${/[.:]/.test(d[3])?d[3]+'#':`https://images.unsplash.com/photo-${d[3]}?w=1100&h=1400&q=80&auto=format&fit=crop`}" width="1100" height="1400" alt="${i?'':d[0]}">`).join('');
 const btns=[...$('#dishes').querySelectorAll('button')],pics=[...$('#plate').children];
 const see=i=>{btns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));pics.forEach((p,j)=>{p.classList.toggle('on',i===j);p.alt=i===j?menu[j][0]:''})};
 btns.forEach((b,i)=>{b.onclick=()=>see(i);b.onpointerenter=e=>{if(e.pointerType==='mouse')see(i)}});
