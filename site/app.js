@@ -1,4 +1,4 @@
-// SLOPVAX site: pick a template and the page wears it. No dependencies.
+// SLOPVAX site: open a template and the page wears its colours. No dependencies.
 (async () => {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const root = document.documentElement, dict = window.SLOPVAX_I18N;
@@ -18,19 +18,15 @@
 
   // ── cards ──
   let group = 'all';
+  const shown = () => list.filter((x) => group === 'all' || x.group === group);
   const cards = () => {
     $('#sort').innerHTML = ['all', 'sell', 'show', 'local', 'tech'].map((g) => `<button type="button" data-g="${g}" aria-pressed="${g === group}">${t(g)}</button>`).join('');
-    $('#cards').innerHTML = list.filter((x) => group === 'all' || x.group === group).map((x) => `<li>
-      <button type="button" class="shot" data-view="${x.id}" aria-label="${t('preview')} ${x.name}"><img src="shots/${x.id}.webp" width="1440" height="900" loading="lazy" alt="" /><img src="shots/${x.id}-m.webp" width="390" height="844" loading="lazy" alt="" /></button>
-      <div class="meta"><h3>${x.name}</h3><span>${x.kind[lang]}</span><p>${x.does[lang]}</p>
-      <div class="do"><button type="button" data-view="${x.id}">${t('preview')}</button><button type="button" data-html="${x.id}">${t('copyhtml')}</button><a href="${file(x)}" download="${x.id}.html">${t('download')}</a></div></div></li>`).join('');
+    $('#cards').innerHTML = shown().map((x) => `<li><button type="button" class="card" data-view="${x.id}">
+      <span class="shot"><img src="shots/${x.id}.webp" width="1440" height="900" alt="" /><img src="shots/${x.id}-m.webp" width="390" height="844" loading="lazy" alt="" /></span>
+      <strong>${x.name}</strong><span class="kind">${x.kind[lang]}</span></button></li>`).join('');
   };
   $('#sort').addEventListener('click', (e) => { const g = e.target.dataset.g; if (g) { group = g; cards(); $(`[data-g=${g}]`).focus({ preventScroll: true }); } });
-  $('#cards').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-view],[data-html]'); if (!b) return;
-    const x = list.find((i) => i.id === (b.dataset.view || b.dataset.html));
-    if (b.dataset.view) view(x); else copyHtml(x);
-  });
+  $('#cards').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) view(list.find((x) => x.id === b.dataset.view)); });
 
   // ── wearing a template ──
   const vars = ['--bg', '--panel', '--ink', '--quiet', '--rule', '--accent', '--on'];
@@ -38,32 +34,36 @@
     worn[theme].forEach((c, i) => root.style.setProperty(vars[i], c));
     $('meta[name="theme-color"]').content = worn[theme][0];
   };
-  $('#tabs').innerHTML = list.map((x) => `<button type="button" data-id="${x.id}"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="${x.dark[1]}" d="M0 0h30v30H0z"/><path fill="${x.dark[2]}" d="M0 0h15v15H0z"/><path fill="${x.dark[5]}" d="M15 15h15v15H15z"/></svg>${x.name}</button>`).join('');
-  const live = $('#live'), frame = $('#frame'), poster = $('#poster'), phone = matchMedia('(max-width: 760px)');
-  const fit = () => live.style.setProperty('--fit', live.clientWidth / (phone.matches ? 390 : 1440));
-  new ResizeObserver(fit).observe(live); fit();
-  const play = (on) => { live.classList.toggle('on', on); $('#done').hidden = !on; frame.tabIndex = on ? 0 : -1; if (on) frame.focus(); };
-  const wear = (x, focus) => {
-    worn = x; play(false); skin();
-    live.classList.remove('ready');
-    poster.src = `shots/${x.id}${phone.matches ? '-m' : ''}.webp`;
-    frame.src = file(x);
-    $('#cmd1').textContent = `npx github:lexyerresta/slopvax new ${x.id} my-site`;
-    $$('#tabs button').forEach((b) => { const me = b.dataset.id === x.id; b.setAttribute('aria-pressed', me); if (me && focus) $('#tabs').scrollTo({ left: b.offsetLeft - $('#tabs').offsetLeft - 40 }); });
-  };
-  frame.addEventListener('load', () => { if (frame.getAttribute('src')) live.classList.add('ready'); });
-  $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) wear(list.find((x) => x.id === b.dataset.id), true); });
-  $('#touch').addEventListener('click', () => play(true));
-  $('#done').addEventListener('click', () => { play(false); $('#touch').focus(); });
+  const wear = (x) => { worn = x; skin(); $('#cmd1').textContent = `npx github:lexyerresta/slopvax new ${x.id} my-site`; };
 
-  // ── viewer ──
-  const box = $('#viewer'), vf = $('#v_frame');
-  const size = (w) => { box.style.setProperty('--w', w ? w + 'px' : '100%'); $$('[data-w]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === w)); };
-  function view(x) { seen = x; $('#v_name').textContent = x.name; $('#v_open').href = file(x); vf.src = file(x); size(''); box.showModal(); document.body.style.overflow = 'hidden'; }
+  // ── viewer: the page is laid out at a real screen width, then scaled to fit the window ──
+  const box = $('#viewer'), body = $('#v_body'), vf = $('#v_frame'), phone = matchMedia('(max-width: 760px)');
+  let width = 1440;
+  const fit = () => {
+    const w = phone.matches ? body.clientWidth : width, k = Math.min(1, body.clientWidth / w);
+    vf.style.width = (k < 1 ? w : Math.min(w, body.clientWidth)) + 'px'; vf.style.height = body.clientHeight / k + 'px';
+    vf.style.transform = `translateX(-50%) scale(${k})`;
+  };
+  new ResizeObserver(fit).observe(body);
+  const size = (w) => { width = +w; body.classList.toggle('wide', width === 1440); $$('[data-w]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.w === width)); fit(); };
+  const show = (x) => {
+    seen = x; wear(x); body.classList.remove('ready');
+    $('#v_name').textContent = x.name; $('#v_does').textContent = x.does[lang];
+    $('#v_open').href = $('#v_down').href = file(x); $('#v_down').download = x.id + '.html';
+    $('#v_poster').src = `shots/${x.id}${phone.matches ? '-m' : ''}.webp`;
+    vf.contentWindow.location.replace(new URL(file(x), location.href)); // keeps the Back button clean
+  };
+  const view = (x) => { document.body.style.overflow = 'hidden'; box.showModal(); size(1440); show(x); };
+  const step = (n) => { const l = shown(); show(l[(l.indexOf(seen) + n + l.length) % l.length]); };
+  vf.addEventListener('load', () => { if (seen && vf.contentWindow.location.pathname.includes(`/${seen.id}/`)) body.classList.add('ready'); });
   $$('[data-w]').forEach((b) => b.addEventListener('click', () => size(b.dataset.w)));
+  $('#v_prev').addEventListener('click', () => step(-1));
+  $('#v_next').addEventListener('click', () => step(1));
   $('#v_copy').addEventListener('click', () => copyHtml(seen));
   $('#v_close').addEventListener('click', () => box.close());
-  box.addEventListener('close', () => { vf.src = 'about:blank'; document.body.style.overflow = ''; });
+  box.addEventListener('keydown', (e) => { const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (n) { e.preventDefault(); step(n); } });
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('close', () => { vf.contentWindow.location.replace('about:blank'); document.body.style.overflow = ''; $(`[data-view=${seen.id}]`)?.focus(); });
 
   // ── language ──
   const nodes = $$('[data-i18n]'), aria = $$('[data-i18n-aria]'), title = document.title;
