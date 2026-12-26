@@ -18,12 +18,20 @@ One HTML file each, no build step. Preview them live at [slopvax.nodezio.com](ht
 |---|---|---|
 | [**Goraikō**](https://slopvax.nodezio.com/templates/goraiko/) | Travel guide | The sky brightens and the altitude climbs as you scroll. |
 | [**Perigee**](https://slopvax.nodezio.com/templates/perigee/) | Space company | Set an orbit on a 3D globe and see when it passes over your city. |
+| [**Sill**](https://slopvax.nodezio.com/templates/sill/) | Plant shop | Drag a plant around the room and see whether it would live there. |
+| [**Runout**](https://slopvax.nodezio.com/templates/runout/) | Band and record | A vinyl that plays, spins backwards and scratches. |
 | [**Roda**](https://slopvax.nodezio.com/templates/roda/) | Product builder | Build a bicycle: colours, bars and extras change the drawing and the price. |
+| [**Selasar**](https://slopvax.nodezio.com/templates/selasar/) | Villa and homestay | Pick a room and dates, see the total, ask on WhatsApp. |
 | [**Janji**](https://slopvax.nodezio.com/templates/janji/) | Wedding invitation | Batik doors open on the couple. Guest names, countdown, calendar and RSVP. In Indonesian. |
+| [**Seduh**](https://slopvax.nodezio.com/templates/seduh/) | Coffee roaster | A brew timer that tells you when to pour and how much. |
 | [**Tinta**](https://slopvax.nodezio.com/templates/tinta/) | Creative studio | Live ink that swirls around your pointer and changes with each project. |
+| [**Lereng**](https://slopvax.nodezio.com/templates/lereng/) | Trail race | Drag the runner along the route and see when you'd arrive. |
 | [**Kotak**](https://slopvax.nodezio.com/templates/kotak/) | Product page | A drum machine you can really play, with shareable beats. |
+| [**Overlap**](https://slopvax.nodezio.com/templates/overlap/) | Meeting planner | Slide one hour across real time zones and copy the invite. |
 | [**Cukur**](https://slopvax.nodezio.com/templates/cukur/) | Barbershop | Pick a cut, barber and time, then book by WhatsApp. In Indonesian. |
+| [**Warung**](https://slopvax.nodezio.com/templates/warung/) | Food stall menu | Guests order from the table and send it on WhatsApp. |
 | [**Lowlight**](https://slopvax.nodezio.com/templates/lowlight/) | Photo portfolio | One sideways strip of photographs. Scroll, drag or use the keys. |
+| [**Margin**](https://slopvax.nodezio.com/templates/margin/) | CV | Highlight a skill, then print it on one clean page. |
 | [**Tanah**](https://slopvax.nodezio.com/templates/tanah/) | Online shop | Filters, stock limits and a cart that's still there when you come back. |
 | [**Meja**](https://slopvax.nodezio.com/templates/meja/) | Personal portfolio | A desk of prints to drag, flip and inspect with a magnifying glass. |
 | [**Tailrace**](https://slopvax.nodezio.com/templates/tailrace/) | Developer tool | A live log console that filters while you type. |
@@ -114,7 +122,7 @@ skills/slopvax/
 ├─ templates/               slopvax.genome.json, GENOME.md
 └─ scripts/slopvax.mjs      the scanner
 examples/                   slop vs alive fixtures
-site/templates/             the sixteen templates and index.json
+site/templates/             the twenty-four templates and index.json
 site/                       slopvax.nodezio.com
 ```
 

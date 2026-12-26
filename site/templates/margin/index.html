@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nadia Prawira, product designer</title>
+<meta name="description" content="A CV that filters by skill and prints on one clean page." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--sheet:#FFFFFF;--ink:#0C1030;--soft:#535877;--blue:#2438E0;--wash:#E4E8FF;--rule:#D0D4EA;--edge:clamp(18px,4.4vw,80px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sheet);color:var(--ink);font:400 18px/1.5 'Schibsted Grotesk',sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400}ul{list-style:none}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:26px 60px;align-items:end;padding:clamp(30px,7vh,80px) var(--edge) 46px}
+h1{font-weight:800;font-size:clamp(56px,11vw,212px);line-height:.82;letter-spacing:-.065em;margin-left:-.05em}
+.head p{font-size:21px;line-height:1.4;max-width:34ch}.reach{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+.btn{background:var(--blue);color:#fff;border:0;padding:14px 22px;border-radius:4px;font-weight:700}.btn:hover{background:#1524A8}
+.pick{position:sticky;top:0;z-index:2;background:var(--blue);color:#fff;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px var(--edge)}.pick p{margin-right:14px;white-space:nowrap}.pick button{border:0;background:none;border-radius:4px;padding:10px 15px;white-space:nowrap}.pick button:hover{background:#1524A8}.pick button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:700}
+.life{position:relative;padding:0 var(--edge)}
+.job{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3.6fr);gap:0 clamp(20px,4vw,70px);border-bottom:1px solid var(--rule);transition:opacity .25s}
+.when{position:relative;padding:34px 0;min-height:calc(var(--m) * 5px)}.when::before{content:'';position:absolute;right:0;top:0;bottom:-1px;width:14px;background:var(--wash)}.job.now .when::before{background:var(--blue)}.when b{display:block;font-weight:800;font-size:clamp(26px,3vw,50px);letter-spacing:-.045em;line-height:1}.when span{color:var(--soft)}
+.what{padding:32px 0 38px}.what h2{font-weight:700;font-size:clamp(25px,2.5vw,42px);letter-spacing:-.03em;line-height:1.1}.what>p{color:var(--soft);margin-bottom:14px}
+.what li{position:relative;padding:5px 0 5px 24px;max-width:66ch;transition:opacity .25s}.what li::before{content:'';position:absolute;left:0;top:16px;width:10px;height:3px;background:var(--blue)}
+.dim{opacity:.22}.what li.hit{font-weight:500}.what li.hit::before{width:14px;height:14px;top:12px;left:-3px;border-radius:50%}
+.rest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,70px);padding:70px var(--edge)}.rest h2{font-weight:700;font-size:28px;letter-spacing:-.03em;margin-bottom:12px}.rest li{padding:8px 0;border-top:1px solid var(--rule)}.rest li span{display:block;color:var(--soft)}
+.end{background:var(--ink);color:#fff;padding:13vh var(--edge) 9vh}.end a{font-weight:800;font-size:clamp(28px,6.4vw,118px);letter-spacing:-.055em;line-height:1;text-decoration-thickness:.05em}.end p{margin-top:26px;color:#B9BEDD}
+@media (max-width:760px){.head,.rest{grid-template-columns:minmax(0,1fr)}h1{font-size:19vw}.job{grid-template-columns:minmax(0,1fr)}.when{min-height:0;padding:26px 0 0}.when::before{left:0;right:auto;width:calc(var(--m) * 2.4px);max-width:100%;height:8px;bottom:auto}.what{padding:14px 0 28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.job,.what li{transition:none}}
+@media print{@page{size:A4;margin:13mm}body{font-size:9.6pt;line-height:1.38}.pick,.btn,.end p{display:none}.head,.life,.rest{padding-left:0;padding-right:0}.head{padding-top:0;padding-bottom:10pt;grid-template-columns:1.2fr 1fr}h1{font-size:40pt}.head p{font-size:10.5pt}.reach{margin-top:4pt}.job{break-inside:avoid;grid-template-columns:86pt 1fr;gap:0 14pt}.when{min-height:0;padding:8pt 0}.when::before{width:4pt;print-color-adjust:exact}.when b{font-size:14pt}.what{padding:8pt 0}.what h2{font-size:13pt}.what>p{margin-bottom:3pt}.what li{padding:1pt 0 1pt 11pt;max-width:none}.what li::before{top:6pt;width:5pt;height:1.5pt;print-color-adjust:exact}.dim{opacity:1}.rest{padding-top:12pt;padding-bottom:0;gap:14pt;grid-template-columns:repeat(3,1fr)}.rest h2{font-size:12pt;margin-bottom:4pt}.rest li{padding:3pt 0}.end{display:none}}
+</style>
+</head>
+<body>
+<header class="head"><h1>Nadia Prawira</h1><div><p>Product designer who writes the error messages first. Eight years in payments, transport and health.</p><div class="reach"><button class="btn" id="print">Print or save as PDF</button><a href="mailto:nadia@example.com">nadia@example.com</a></div></div></header>
+<nav class="pick" id="pick" aria-label="Highlight a skill"></nav>
+<main><section class="life" id="life" aria-label="Work history"></section>
+<section class="rest"><div><h2>Studied</h2><ul><li>Visual communication design<span>Bandung, 2014 to 2018</span></li><li>Accessibility for the web<span>Short course, 2021</span></li></ul></div><div><h2>Speaks</h2><ul><li>Indonesian<span>First language</span></li><li>English<span>Works in it every day</span></li><li>Dutch<span>Enough to order lunch</span></li></ul></div><div><h2>Away from the desk</h2><ul><li>Repairs film cameras<span>Eleven working, three hopeful</span></li><li>Runs a Sunday drawing table<span>Bring your own pencil</span></li></ul></div></section></main>
+<footer class="end"><a href="mailto:nadia@example.com">nadia@example.com</a><p>Nadia is made up. Swap in your own years.</p></footer>
+<script>
+// Your skills, counted from 0.
+const skills=['Interface','Research','Writing','Leading','Code','Systems','Print'];
+// Your work, newest first: from and to as [year, month], leave to empty if you still work there. Each line ends with the numbers of the skills it shows.
+const jobs=[
+ {from:[2023,3],to:null,role:'Lead product designer',place:'Klinik Dekat, Jakarta',did:[['Rebuilt booking so a first visit takes four taps instead of eleven',[0,1]],['Wrote one voice for reminders, receipts and bad news',[2]],['Set up weekly calls with patients that engineers join too',[1,3]],['Hired and looks after three designers',[3]]]},
+ {from:[2020,6],to:[2023,2],role:'Senior designer',place:'Trem, Amsterdam',did:[['Designed the ticket screen people read while running',[0]],['Prototyped offline tickets in code before anyone agreed to them',[4,0]],['Moved forty screens onto one set of components',[5,4]]]},
+ {from:[2018,8],to:[2020,5],role:'Interface designer',place:'Dompet Kita, Bandung',did:[['Sat in market stalls for two weeks to watch people pay',[1]],['Rewrote every error message, starting with the scary ones',[2,0]],['Kept the icon set, all of it, on one grid',[5]]]},
+ {from:[2017,1],to:[2018,7],role:'Junior designer',place:'Studio Pagi, Bandung',did:[['Made menus, posters and one very large sign',[6]],['Learned to say no to a fourth typeface',[6,5]]]}];
+const $=s=>document.querySelector(s),now=new Date(),len=j=>{const e=j.to||[now.getFullYear(),now.getMonth()+1];return (e[0]-j.from[0])*12+e[1]-j.from[1]+1},span=m=>{const y=m/12|0,r=m%12;return [y&&`${y} year${y>1?'s':''}`,r&&`${r} month${r>1?'s':''}`].filter(Boolean).join(', ')};
+let on=-1;
+$('#life').innerHTML=jobs.map(j=>`<article class="job ${j.to?'':'now'}" style="--m:${len(j)}"><div class="when"><b>${j.from[0]}</b><span>${j.to?`to ${j.to[0]}`:'to today'}, ${span(len(j))}</span></div><div class="what"><h2>${j.role}</h2><p>${j.place}</p><ul>${j.did.map(d=>`<li data-s="${d[1]}">${d[0]}</li>`).join('')}</ul></div></article>`).join('');
+function draw(){const months=s=>jobs.filter(j=>j.did.some(d=>d[1].includes(s))).reduce((a,j)=>a+len(j),0);$('#pick').innerHTML=`<p>${on>=0?`${skills[on]}, in jobs over ${span(months(on))}`:'Show me where you did'}</p>`+skills.map((s,i)=>`<button data-k="${i}" aria-pressed="${i===on}">${s}</button>`).join('');
+ document.querySelectorAll('.what li').forEach(l=>{const h=l.dataset.s.split(',').includes(String(on));l.classList.toggle('hit',h);l.classList.toggle('dim',on>=0&&!h)})}
+$('#pick').onclick=e=>{const k=e.target.dataset.k;if(!k)return;on=on===+k?-1:+k;draw();document.querySelector(`[data-k="${k}"]`).focus({preventScroll:true})};$('#print').onclick=()=>print();draw();
+</script>
+</body>
+</html>

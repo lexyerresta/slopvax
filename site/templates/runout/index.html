@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Halte Terakhir, a record by Runout</title>
+<meta name="description" content="A record you can put on, spin backwards and order." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--sleeve:#C4E538;--ink:#11150A;--soft:#404A1C;--rule:#93AE22;--wax:#14160F;--label:#F05A9B;--big:'Dela Gothic One',sans-serif;--edge:clamp(18px,3.4vw,60px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sleeve);color:var(--ink);font:400 18px/1.5 'Onest',sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul{margin:0;padding:0;font-weight:400}ol,ul{list-style:none}h1,h2{font-family:var(--big);line-height:.95;letter-spacing:-.03em}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top{display:flex;gap:28px;align-items:baseline;padding:22px var(--edge)}.top strong{font:400 22px/1 var(--big);margin-right:auto}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.deck{position:relative;overflow-x:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);padding:0 var(--edge);min-height:calc(100svh - 72px);align-items:center}
+h1{font-size:clamp(50px,7.4vw,136px);margin-bottom:.35em}
+.side ol button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;border:0;border-top:2px solid var(--rule);background:none;padding:14px 0;font-size:21px;font-weight:500}.side ol button:hover{border-color:var(--ink)}.side span:last-child{font-variant-numeric:tabular-nums}.side svg{align-self:center}
+.side ol button[aria-pressed=true]{border-color:var(--ink)}
+.buy{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:30px}.btn+.btn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn+.btn:hover{background:#D6F060}
+.btn{display:inline-block;background:var(--ink);color:var(--sleeve);border:0;padding:17px 28px;font-weight:600;text-decoration:none}.btn:hover{background:#333C15}
+.turn{position:relative;width:min(100%,84svh);justify-self:end;aspect-ratio:1;margin-right:calc(var(--edge) * -.4)}
+.disc{position:absolute;inset:0;border-radius:50%;cursor:grab;touch-action:none;background:radial-gradient(circle,#0000 0 17.4%,#0000 17.5%),repeating-radial-gradient(circle,#0B0C08 0 1.4px,#24271C 1.8px 3.2px);box-shadow:0 22px 50px rgb(40 52 0/.45)}.disc:active{cursor:grabbing}
+.disc svg{position:absolute;inset:0;width:100%;height:100%}
+.shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,#fff0 0 8%,#ffffff2e 13%,#fff0 19% 56%,#ffffff24 63%,#fff0 70%);mask:radial-gradient(circle,#0000 34.5%,#000 35%)}
+.arm{position:absolute;pointer-events:none;right:-3%;top:-3%;width:40%;height:76%;transform-origin:78% 12%;transition:rotate .5s}
+.tip{position:absolute;left:0;bottom:-4px;background:var(--ink);color:var(--sleeve);padding:6px 12px}
+.dates{background:var(--ink);color:var(--sleeve);padding:14vh var(--edge)}.dates h2,.words h2{font-size:clamp(42px,7vw,130px)}.dates ul{margin-top:52px}.dates li{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:20px;align-items:baseline;border-top:2px solid #3B4320;padding:20px 0}.dates b{font:400 clamp(24px,3vw,46px)/1.05 var(--big)}.dates li span:first-child{font-variant-numeric:tabular-nums}
+.words{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px 60px;align-items:end;padding:16vh var(--edge)}.words p{font-size:20px;max-width:42ch}.words p+p{margin-top:16px}
+footer{border-top:2px solid var(--rule);padding:24px var(--edge) 38px;color:var(--soft)}
+@media (max-width:860px){.top a{display:none}.deck{grid-template-columns:minmax(0,1fr);padding-bottom:50px}.turn{grid-row:1;width:min(100%,46svh);justify-self:center;margin:26px 0 0}h1{font-size:14.6vw}.dates li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.dates b{grid-column:1/-1;grid-row:1}.words{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.arm{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><strong>Runout</strong><a href="#dates">Dates</a><a href="#record">The record</a></header>
+<main><section class="deck"><div class="side"><h1>Halte Terakhir</h1><ol id="tracks"></ol><div class="buy"><button class="btn" id="play">Drop the needle</button><a class="btn" id="order" href="mailto:records@example.com?subject=Halte%20Terakhir%20on%20vinyl">Order the vinyl, $28</a></div></div>
+<div class="turn"><div class="disc" id="disc" role="slider" tabindex="0" aria-label="Record. Left and right arrows spin it" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 400 400" id="label" aria-hidden="true"></svg></div><div class="shine"></div>
+<svg class="arm" id="arm" viewBox="0 0 160 300" aria-hidden="true"><circle cx="125" cy="36" r="27" fill="#F1F3E6"/><circle cx="125" cy="36" r="13" fill="#11150A"/><path d="M125 6V150L62 262" fill="none" stroke="#F1F3E6" stroke-width="9" stroke-linejoin="round"/><path d="m70 244-22 40 15 8 22-40z" fill="#F05A9B"/></svg></div></section>
+<section class="dates" id="dates"><h2>Four nights, then home</h2><ul id="list"></ul></section>
+<section class="words" id="record"><h2>Made on night buses</h2><div><p>Four songs written between two cities, on whichever seat had a working socket. Everything you hear is played by this page, note by note.</p><p>Grab the record and pull it back if you missed a bar.</p></div></section></main>
+<footer>Sample band, sample dates. The music is generated in your browser.</footer>
+<script>
+// Your tracks: [title, beats per minute, bass notes, melody notes (0 rests), wave]. Notes are MIDI numbers.
+const songs=[['Kursi Belakang',96,[45,45,52,45,41,41,48,43],[69,0,72,76,0,74,72,0,69,0,67,69,0,64,0,0],'triangle'],['Lampu Tol',122,[40,40,47,40,43,43,50,45],[64,67,71,0,74,0,71,67,66,0,69,0,71,0,0,0],'square'],['Rest Area',78,[43,50,48,46],[70,0,0,74,0,0,77,0,75,0,74,0,70,0,0,0],'sine'],['Turun di Depan',110,[38,45,41,48,36,43,41,43],[62,0,65,69,72,0,69,0,67,65,0,64,65,0,0,0],'sawtooth']];
+const bars=16; // length of each song, in bars
+// Your dates: [date, city, venue, ticket link]
+const dates=[['12 March','Surabaya','Gudang Pelabuhan','mailto:records@example.com?subject=Surabaya'],['14 March','Yogyakarta','Halaman Belakang','mailto:records@example.com?subject=Yogyakarta'],['19 March','Bandung','Ruang Bawah','mailto:records@example.com?subject=Bandung'],['21 March','Jakarta','Terminal Lama','mailto:records@example.com?subject=Jakarta']];
+const $=s=>document.querySelector(s),secs=s=>bars*4*60/s[1],mm=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+let n=0,pos=0,on=false,ang=0,ac,out,noise,next=0,last=0,held=false,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#list').innerHTML=dates.map(d=>`<li><span>${d[0]}</span><b>${d[1]}</b><span>${d[2]}</span><a href="${d[3]}" aria-label="Tickets for ${d[1]}">Tickets</a></li>`).join('');
+$('#label').innerHTML=`<circle cx="200" cy="200" r="70" fill="#F05A9B"/><path d="M130 200a70 70 0 0 1 140 0z" fill="#C4E538"/><path d="M142 200h116M152 176h96M168 154h64" stroke="#11150A" stroke-width="5"/><path id="arc" d="M148 200a52 52 0 0 0 104 0" fill="none"/><text font-family="Dela Gothic One" font-size="15" fill="#11150A"><textPath href="#arc" startOffset="50%" text-anchor="middle">Runout</textPath></text><circle cx="200" cy="200" r="5" fill="#C4E538"/>`+[88,112,137,160].map(r=>`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#3E4330" stroke-width="1.6"/>`).join('');
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,d,type,v,f){const o=ac.createOscillator(),g=ac.createGain(),l=ac.createBiquadFilter();o.type=type;o.frequency.value=hz(m);l.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(l).connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+function hit(t,v,f,d){const b=ac.createBufferSource(),g=ac.createGain(),l=ac.createBiquadFilter();b.buffer=noise;l.type='highpass';l.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);b.connect(l).connect(g).connect(out);b.start(t,Math.random()*.4,d+.05)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g).connect(out);o.start(t);o.stop(t+.3)}
+function start(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.55;const c=ac.createDynamicsCompressor();out.connect(c).connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}ac.resume()}
+const step=()=>60/songs[n][1]/4;
+function plan(){const s=songs[n],q=step();while(next*q<pos+.12&&next<bars*16){const t=ac.currentTime+Math.max(0,next*q-pos),i=next%16,bar=next/16|0;
+ if(i%4===0&&bar>1)kick(t);if(i%8===4&&bar>1)hit(t,.16,1400,.14);if(i%2===0&&bar>3)hit(t,.05,7000,.05);
+ if(i%2===0)tone(s[2][(next/2|0)%s[2].length],t,q*2.4,'triangle',.3,700);const m=s[3][(next+(bar%4===3?8:0))%s[3].length];if(m&&bar%8<7)tone(m,t,q*3.4,s[4],s[4]==='sine'||s[4]==='triangle'?.2:.07,2400);if(i===0)[0,7,12].forEach(k=>tone(s[2][(next/2|0)%s[2].length]+12+k,t,q*15,'sine',.05,1800));next++}}
+function paint(){const d=secs(songs[n]),p=pos/d;$('#disc').style.rotate=ang+'deg';$('#arm').style.rotate=(on||pos>0?6+((n+p)/songs.length)*19:-9)+'deg';$('#disc').setAttribute('aria-valuenow',Math.round(p*100));document.querySelectorAll('[data-n]').forEach((b,i)=>{b.setAttribute('aria-pressed',i===n&&on);b.lastChild.textContent=i===n&&pos>0?mm(pos)+' of '+mm(d):mm(secs(songs[i]))})}
+function loop(t){const dt=Math.max(0,Math.min(.1,(t-last)/1000));last=t;if(on&&!held){pos+=dt;if(!still)ang+=dt*200;if(pos>=secs(songs[n])){n=(n+1)%songs.length;pos=0;next=0}plan()}paint();if(on||held)requestAnimationFrame(loop)}
+const go=()=>{last=performance.now();next=Math.ceil(pos/step());requestAnimationFrame(loop)};
+function set(v){on=v;$('#play').textContent=on?'Lift the needle':'Drop the needle';if(on){start();go()}paint()}
+$('#tracks').innerHTML=songs.map((s,i)=>`<li><button data-n="${i}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" fill="#11150A"/><circle cx="10" cy="10" r="3.4" fill="${['#F05A9B','#C4E538','#F1F3E6','#7FA8FF'][i%4]}"/></svg><span>${s[0]}</span><span></span></button></li>`).join('');
+$('#tracks').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=+b.dataset.n;if(i===n&&on)return set(false);if(i!==n)pos=0;n=i;on=false;set(true)};$('#play').onclick=()=>set(!on);
+const D=$('#disc');let a0=0;const at=e=>{const r=D.parentElement.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+const spin=d=>{ang+=d;pos=Math.max(0,Math.min(secs(songs[n])-.1,pos+d/200));if(ac&&Math.abs(d)>1.5)hit(ac.currentTime,Math.min(.2,Math.abs(d)/70),500+Math.abs(d)*90,.05);paint()};
+D.onpointerdown=e=>{D.setPointerCapture(e.pointerId);held=true;a0=at(e)};D.onpointermove=e=>{if(!held)return;const a=at(e);let d=a-a0;if(d>180)d-=360;if(d<-180)d+=360;a0=a;spin(d)};D.onpointerup=D.onpointercancel=()=>{if(!held)return;held=false;if(on)go()};
+D.onkeydown=e=>{const d={ArrowLeft:-120,ArrowRight:120}[e.key];if(d){e.preventDefault();spin(d);next=Math.ceil(pos/step())}if(e.key===' '||e.key==='Enter'){e.preventDefault();set(!on)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)set(false)});paint();
+</script>
+</body>
+</html>

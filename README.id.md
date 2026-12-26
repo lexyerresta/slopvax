@@ -17,12 +17,20 @@ Masing-masing satu file HTML, tanpa build. Coba langsung di [slopvax.nodezio.com
 |---|---|---|
 | [**Goraikō**](https://slopvax.nodezio.com/templates/goraiko/) | Panduan perjalanan | Langit makin terang dan ketinggian naik seiring kamu scroll. |
 | [**Perigee**](https://slopvax.nodezio.com/templates/perigee/) | Perusahaan antariksa | Atur orbit di globe 3D dan lihat kapan satelitnya lewat di atas kotamu. |
+| [**Sill**](https://slopvax.nodezio.com/templates/sill/) | Toko tanaman | Geser tanaman di ruangan dan lihat apakah dia betah di situ. |
+| [**Runout**](https://slopvax.nodezio.com/templates/runout/) | Band dan album | Piringan hitam yang bisa diputar, ditarik mundur, dan digesek. |
 | [**Roda**](https://slopvax.nodezio.com/templates/roda/) | Rakit produk | Rakit sepeda sendiri. Warna, setang, dan aksesori langsung mengubah gambar dan harganya. |
+| [**Selasar**](https://slopvax.nodezio.com/templates/selasar/) | Vila dan homestay | Pilih kamar dan tanggal, lihat totalnya, tanya lewat WhatsApp. |
 | [**Janji**](https://slopvax.nodezio.com/templates/janji/) | Undangan nikah | Pintu batik terbuka ke foto pengantin. Ada nama tamu, hitung mundur, kalender, dan RSVP WhatsApp. |
+| [**Seduh**](https://slopvax.nodezio.com/templates/seduh/) | Toko kopi | Timer seduh yang bilang kapan menuang dan seberapa banyak. |
 | [**Tinta**](https://slopvax.nodezio.com/templates/tinta/) | Studio kreatif | Tinta hidup yang berputar mengikuti kursor dan berubah di tiap proyek. |
+| [**Lereng**](https://slopvax.nodezio.com/templates/lereng/) | Lomba lari gunung | Geser pelari di rutenya dan lihat jam berapa kamu sampai. |
 | [**Kotak**](https://slopvax.nodezio.com/templates/kotak/) | Halaman produk | Drum machine yang beneran bisa dimainkan, beat-nya bisa dibagikan. |
+| [**Overlap**](https://slopvax.nodezio.com/templates/overlap/) | Perencana rapat | Geser satu jam di banyak zona waktu, lalu salin undangannya. |
 | [**Cukur**](https://slopvax.nodezio.com/templates/cukur/) | Barbershop | Pilih potongan, tukang cukur, dan jam, lalu pesan lewat WhatsApp. |
+| [**Warung**](https://slopvax.nodezio.com/templates/warung/) | Menu warung makan | Tamu pesan dari meja, pesanannya terkirim ke WhatsApp. |
 | [**Lowlight**](https://slopvax.nodezio.com/templates/lowlight/) | Portofolio foto | Satu strip foto menyamping. Bisa di-scroll, digeser, atau pakai keyboard. |
+| [**Margin**](https://slopvax.nodezio.com/templates/margin/) | CV | Sorot satu keahlian, lalu cetak rapi dalam satu halaman. |
 | [**Tanah**](https://slopvax.nodezio.com/templates/tanah/) | Toko online | Ada filter, batas stok, dan keranjang yang tetap ada saat kamu kembali. |
 | [**Meja**](https://slopvax.nodezio.com/templates/meja/) | Portofolio pribadi | Meja penuh foto yang bisa digeser, dibalik, dan dilihat pakai kaca pembesar. |
 | [**Tailrace**](https://slopvax.nodezio.com/templates/tailrace/) | Alat developer | Konsol log live yang memfilter sambil kamu mengetik. |

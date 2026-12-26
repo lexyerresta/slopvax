@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lereng, lomba lari gunung 30 km</title>
+<meta name="description" content="Geser pelari di sepanjang rute dan lihat kapan kamu sampai." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,500;100,400;100,500;125,800&display=swap" rel="stylesheet" />
+<style>
+:root{--langit:#C9D9E8;--awan:#EEF4F9;--ungu:#3A17B8;--tua:#170A4D;--pudar:#4B4678;--rumput:#E3B34C;--garis:#A9BED2;--edge:clamp(18px,3.6vw,62px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--awan);color:var(--tua);font:400 18px/1.5 'Archivo',sans-serif}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}h1,h2{font-weight:800;font-stretch:125%;line-height:.9;letter-spacing:-.045em;text-wrap:balance}a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ungu);outline-offset:3px}
+.btn{display:inline-block;background:var(--ungu);color:#fff;border:0;border-radius:999px;padding:17px 30px;font-weight:500;text-decoration:none}.btn:hover{background:#2A0E92}
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--langit)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 100%}
+.top{position:relative;display:flex;gap:28px;align-items:center;padding:24px var(--edge)}.top strong{margin-right:auto;font-weight:800;font-stretch:125%;font-size:24px;letter-spacing:-.04em}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+h1{position:relative;font-size:clamp(58px,9vw,172px);padding:1.5vh var(--edge) 0;margin-left:-.05em}
+.kartu{position:absolute;left:var(--edge);bottom:44px;max-width:330px;background:var(--awan);padding:24px;border-radius:18px}.kartu p{margin-bottom:18px}
+.rute{padding:14vh 0 0;background:var(--awan)}.rute header{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 60px;align-items:end;padding:0 var(--edge)}.rute h2,.ikut h2{font-size:clamp(42px,6.2vw,112px)}.rute header p{color:var(--pudar);max-width:42ch}
+.atur{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;padding:44px var(--edge) 0}
+.jarak{display:flex;background:#D9E5EF;border-radius:999px;padding:5px}.jarak button{border:0;background:none;border-radius:999px;padding:12px 24px;font-weight:500}.jarak button[aria-pressed=true]{background:var(--tua);color:#fff}
+.atur label{display:flex;align-items:center;gap:16px;flex:1;min-width:280px;max-width:560px}.atur input{flex:1;min-width:0;accent-color:var(--ungu);height:30px}.atur output{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.angka{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px;padding:36px var(--edge) 0}.angka dt{color:var(--pudar)}.angka dd{font-weight:800;font-stretch:125%;font-size:clamp(28px,4.4vw,78px);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.gunung{position:relative;margin-top:18px;touch-action:pan-y;cursor:ew-resize;user-select:none}.gunung svg{display:block;width:100%;height:min(58vh,520px)}
+.gunung input{position:absolute;inset:0;margin:0;width:100%;opacity:0;pointer-events:none}.gunung:has(:focus-visible){outline:3px solid var(--ungu);outline-offset:-3px}
+.pos{background:var(--tua);color:#fff;padding:36px var(--edge) 12vh}.pos ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 36px}.pos li{border-top:1px solid #4C3C96;padding-top:16px}.pos b{display:block;font-weight:500;font-size:22px}.pos span{color:#C3BAEE}.pos li.lewat b{color:var(--rumput)}
+.ikut{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px 60px;padding:16vh var(--edge);align-items:end;background:var(--rumput)}.ikut p{margin-bottom:24px;font-size:20px}
+footer{padding:28px var(--edge) 40px;color:var(--pudar)}
+@media (max-width:760px){.top a{display:none}.hero>img{object-position:76% 100%}h1{font-size:17.6vw}.rute header,.ikut{grid-template-columns:minmax(0,1fr)}.angka{grid-template-columns:1fr 1fr}.gunung svg{height:300px}.kartu{right:var(--edge);max-width:none;bottom:20px}.atur label{flex-wrap:wrap}.atur input{flex:1 0 100%;order:3}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><img src="https://images.unsplash.com/photo-1530143311094-34d807799e8f?w=2200&q=80&auto=format&fit=crop" width="2200" height="1467" alt="Pelari melintasi punggung bukit berumput di atas lautan kabut" fetchpriority="high" /><div class="top"><strong>Lereng</strong><a href="#rute">Rute</a><a href="#ikut">Daftar</a></div><h1>Naiknya pelan saja</h1><div class="kartu"><p id="kapan"></p><a class="btn" href="#rute">Hitung waktumu</a></div></header>
+<main><section class="rute" id="rute"><header><h2>Geser pelarinya</h2><p>Setel kecepatanmu di jalan datar. Tanjakan dan turunan sudah ikut dihitung, istirahat belum.</p></header>
+<div class="atur"><div class="jarak" id="jarak" role="group" aria-label="Pilih jarak"></div><label>Kecepatan datar<input type="range" id="pace" min="4.5" max="11" step="0.25" value="7.5" /><output id="pout"></output></label></div>
+<dl class="angka"><div><dt>Jarak</dt><dd id="km"></dd></div><div><dt>Ketinggian</dt><dd id="mdpl"></dd></div><div><dt>Kemiringan</dt><dd id="miring"></dd></div><div><dt>Sampai jam</dt><dd id="jam"></dd></div></dl>
+<div class="gunung" id="gunung"><svg id="svg" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="di" min="0" max="1000" value="380" aria-label="Posisi pelari di rute" /></div></section>
+<section class="pos"><ul id="pos"></ul></section>
+<section class="ikut" id="ikut"><h2>Nomor dada ada 400</h2><div><p id="biaya"></p><a class="btn" id="daftar" href="mailto:daftar@example.com">Daftar lewat email</a></div></section></main>
+<footer>Contoh acara, rute dan tanggalnya rekaan. Foto dari Unsplash oleh <a href="https://unsplash.com/@asoggetti">asoggetti</a>.</footer>
+<script>
+// Ganti bagian ini
+const mulai='2027-05-16T05:30';
+// tiap jarak: nama, biaya ribu, batas jam, rute [km, mdpl], pos [km, nama, isinya]
+const lomba=[{n:'30 km',biaya:450,batas:9,rute:[[0,1180],[3,1260],[6,1540],[9,1980],[11,2090],[13,1890],[16,2240],[18.5,2615],[20,2480],[23,1960],[26,1520],[28,1290],[30,1180]],pos:[[6,'Kebun teh','Air dan pisang'],[13,'Pondok ranger','Air, semangka, toilet'],[18.5,'Puncak','Teh panas'],[26,'Gerbang desa','Air dan kurma']]},{n:'12 km',biaya:250,batas:4,rute:[[0,1180],[2,1240],[4,1420],[6,1690],[7.5,1610],[9,1380],[11,1210],[12,1180]],pos:[[6,'Bukit pandang','Air dan roti'],[9,'Jembatan','Air']]}];
+const $=s=>document.querySelector(s);let j=0;const L=()=>lomba[j],ujung=()=>L().rute.at(-1)[0],awal=new Date(mulai);
+const tinggi=k=>{const r=L().rute;let i=r.findIndex(p=>p[0]>=k);if(i<1)return r[0][1];const a=r[i-1],b=r[i],t=(k-a[0])/(b[0]-a[0]),s=(1-Math.cos(t*Math.PI))/2;return a[1]+(b[1]-a[1])*s};
+const miring=k=>{const a=Math.max(0,k-.15),b=Math.min(ujung(),k+.15);return (tinggi(b)-tinggi(a))/((b-a)*10)};
+const menit=k=>{let m=0;const p=+$('#pace').value;for(let x=0;x<k;x+=.1){const g=miring(x);m+=p*Math.min(.1,k-x)*(1+(g>0?g*.085:g>-10?g*.012:-.12+(-g-10)*.02))}return m};
+const jam=m=>{const d=new Date(+awal+m*6e4);return `${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')}`};
+let W=1000,H=500;const X=k=>k/ujung()*W,Y=t=>{const v=L().rute.map(r=>r[1]),a=Math.min(...v),b=Math.max(...v);return H*.86-(t-a)/(b-a)*H*.66};
+function gunung(){W=$('#gunung').clientWidth;H=$('#svg').clientHeight;$('#svg').setAttribute('viewBox',`0 0 ${W} ${H}`);let d='';for(let i=0;i<=240;i++){const k=ujung()*i/240;d+=(i?'L':'M')+X(k).toFixed(1)+' '+Y(tinggi(k)).toFixed(1)}
+ $('#svg').innerHTML=`<defs><clipPath id="c"><rect id="cr" width="0" height="${H}"/></clipPath></defs><path d="${d}V${H}H0Z" fill="#170A4D"/><path d="${d}V${H}H0Z" fill="#3A17B8" clip-path="url(#c)"/>${L().pos.map(p=>`<path d="M${X(p[0])} ${Y(tinggi(p[0]))}v-34" stroke="#170A4D" stroke-width="2"/><path d="M${X(p[0])} ${Y(tinggi(p[0]))-34}l22 8-22 8z" fill="#E3B34C"/>`).join('')}<g id="org"><circle r="17" fill="#fff" stroke="#170A4D" stroke-width="3"/><circle r="7" fill="#3A17B8"/></g>`}
+function gambar(){const k=$('#di').value/1000*ujung(),t=tinggi(k),g=miring(k),m=menit(k);$('#km').textContent=k.toFixed(1).replace('.',',')+' km';$('#mdpl').textContent=Math.round(t).toLocaleString('id-ID')+' m';$('#miring').textContent=(g>0?'+':'')+Math.round(g)+'%';$('#jam').textContent=jam(m);$('#org').setAttribute('transform',`translate(${X(k)} ${Y(t)})`);$('#cr').setAttribute('width',X(k));
+ const p=+$('#pace').value;$('#pout').textContent=`${Math.floor(p)}.${String(Math.round(p%1*60)).padStart(2,'0')} menit per km`;
+ const f=menit(ujung());$('#pos').innerHTML=L().pos.map(p=>`<li class="${p[0]<=k?'lewat':''}"><b>${p[1]}</b><span>Km ${String(p[0]).replace('.',',')}, sekitar jam ${jam(menit(p[0]))}</span><br><span>${p[2]}</span></li>`).join('')+`<li class="${k>=ujung()?'lewat':''}"><b>Garis akhir</b><span>Sekitar jam ${jam(f)}</span><br><span>${f<=L().batas*60?`Batas waktu ${L().batas} jam, kamu aman`:`Lewat dari batas waktu ${L().batas} jam`}</span></li>`}
+function pilih(){$('#jarak').innerHTML=lomba.map((l,i)=>`<button data-j="${i}" aria-pressed="${i===j}">${l.n}</button>`).join('');$('#biaya').textContent=`Lomba ${L().n}, Rp${(L().biaya*1000).toLocaleString('id-ID')}. Sudah termasuk kaus, asuransi, dan makan siang.`;$('#daftar').href='mailto:daftar@example.com?subject='+encodeURIComponent('Daftar Lereng '+L().n);gunung();gambar()}
+$('#kapan').textContent=awal.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+`, start jam ${jam(0)} dari lapangan desa.`;
+$('#jarak').onclick=e=>{if(e.target.dataset.j){j=+e.target.dataset.j;pilih();document.querySelector(`[data-j="${j}"]`).focus()}};$('#pace').oninput=$('#di').oninput=gambar;
+const G=$('#gunung'),ke=e=>{const r=G.getBoundingClientRect();$('#di').value=(e.clientX-r.left)/r.width*1000;gambar()};G.onpointerdown=e=>{G.setPointerCapture(e.pointerId);ke(e)};G.onpointermove=e=>{if(e.pointerType==='mouse'&&!e.buttons)return;if(G.hasPointerCapture(e.pointerId))ke(e)};
+new ResizeObserver(()=>{gunung();gambar()}).observe(G);pilih();
+</script>
+</body>
+</html>

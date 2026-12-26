@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Overlap, find the hour everyone is awake</title>
+<meta name="description" content="Add your cities, slide the hour, copy the invite. Works with real time zones." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{--night:#1A1030;--dusk:#2A1C4A;--cell:#35265A;--moon:#F3EDFB;--haze:#B3A5D0;--rule:#443369;--peach:#FFAF87;--work:#FFD9A8;--edge:clamp(18px,4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--moon);font:400 18px/1.5 'Red Hat Display',sans-serif}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0;font-weight:400}ul{list-style:none}h1,h2{font-weight:900;letter-spacing:-.045em;line-height:.95;text-wrap:balance}a{color:inherit;text-underline-offset:4px}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.btn{display:inline-block;background:var(--peach);color:#35140A;border:0;border-radius:12px;padding:15px 24px;font-weight:700;text-decoration:none}.btn:hover{background:#FFC6A8}
+.top{display:flex;gap:28px;align-items:center;padding:22px var(--edge)}.top strong{font-weight:900;font-size:24px;letter-spacing:-.04em;margin-right:auto}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.lead{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 60px;align-items:end;padding:5vh var(--edge) 40px}h1{font-size:clamp(46px,6.2vw,112px)}.lead p{color:var(--haze);max-width:36ch;font-size:20px}
+.tool{margin:0 var(--edge);background:var(--dusk);border-radius:22px;padding:clamp(16px,2vw,32px)}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px;margin-bottom:24px}.say p{font-size:clamp(20px,2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.2}.say div{display:flex;flex-wrap:wrap;gap:10px}
+.quiet{background:none;border:1px solid var(--rule);border-radius:12px;padding:14px 20px;font-weight:500}.quiet:hover{border-color:var(--haze)}
+.rows{position:relative}.row{display:grid;grid-template-columns:210px minmax(0,1fr) 44px;gap:18px;align-items:center;padding:9px 0}
+.who b{display:block;font-weight:700;font-size:21px;line-height:1.2}.who span{color:var(--haze);font-variant-numeric:tabular-nums}
+.day{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px}.day i{font-style:normal;display:grid;place-items:center;height:clamp(44px,6vh,62px);background:var(--cell);border-radius:6px;font-variant-numeric:tabular-nums;font-size:16px;color:var(--haze)}.day i.up{background:#7A5677;color:#fff}.day i.work{background:var(--work);color:#3B2110;font-weight:500}.day i.on{outline:3px solid var(--moon);outline-offset:0;z-index:1}
+.row>button{width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--haze);font-size:22px}.row>button:hover{background:var(--cell);color:#fff}
+.slide{display:grid;grid-template-columns:210px minmax(0,1fr) 44px;gap:18px;align-items:center;margin-top:12px}.slide input{width:100%;margin:0;accent-color:var(--peach);height:32px}
+select{background:var(--night);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;width:100%}select:hover{border-color:var(--haze)}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--haze);margin-top:20px}.key span::before{content:'';display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:9px;vertical-align:-2px;background:var(--c)}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:50px clamp(40px,8vw,140px);padding:18vh var(--edge)}.more h2{font-size:clamp(40px,5vw,88px)}.more dt{font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.2}.more dd{color:var(--haze);margin:8px 0 30px;max-width:52ch}
+.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px;background:var(--peach);color:#35140A;padding:11vh var(--edge)}.price h2{font-size:clamp(44px,7vw,126px);max-width:11ch}.price .btn{background:var(--night);color:var(--moon)}.price .btn:hover{background:var(--cell)}.price p{max-width:30ch;margin-bottom:18px;font-weight:500}
+footer{padding:28px var(--edge) 40px;color:var(--haze)}
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 0;background:var(--moon);color:var(--night);padding:12px 18px;border-radius:12px;font-weight:500}[hidden]{display:none!important}
+@media (max-width:860px){.top a{display:none}.lead,.more{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 44px;gap:8px}.day{grid-column:1/-1;grid-row:2;gap:2px}.day i{font-size:0;height:34px;border-radius:3px}.slide{grid-template-columns:minmax(0,1fr)}.slide>span{display:none}.tool{margin:0 10px}.slide select{order:2}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><strong>Overlap</strong><a href="#how">How it works</a><a href="#teams">For teams</a></header>
+<main><section class="lead"><h1>Nobody should join at 3 a.m.</h1><p>Slide to an hour that is kind to everyone, then paste the invite into your chat.</p></section>
+<section class="tool" aria-label="Meeting planner"><div class="say"><p id="say" aria-live="polite"></p><div><button class="quiet" id="best">Find a kind hour</button><button class="btn" id="copy">Copy the invite</button></div></div><div class="rows" id="rows"></div>
+<div class="slide"><select id="add" aria-label="Add a city"></select><input type="range" id="hour" min="0" max="23" aria-label="Meeting hour" /><span></span></div>
+<div class="key"><span style="--c:#FFD9A8">Working hours</span><span style="--c:#7A5677">Awake</span><span style="--c:#35265A">Asleep</span></div></section>
+<section class="more" id="how"><h2>Clocks are harder than they look</h2><dl><dt>Daylight saving is handled</dt><dd>Offsets come from your browser's own time zone data for today, so London in July and London in January are not the same row.</dd><dt>The link remembers</dt><dd>Your cities and the hour live in the address bar. Send it and the other person sees the same table.</dd><dt>No calendar access</dt><dd>It never asks what you are doing at two o'clock. It only knows where you are.</dd></dl></section>
+<section class="price" id="teams"><h2>Free for people, $4 for teams</h2><div><p>Teams get shared city lists and quiet hours nobody can book over.</p><a class="btn" href="mailto:hello@example.com?subject=Overlap%20for%20teams">Ask for a team space</a></div></section></main>
+<footer>Sample product. The planner above really works.</footer><div id="toast" role="status" hidden></div>
+<script>
+// Your cities: [name, IANA time zone]. The first three are on the table when the page opens.
+const cities=[['Jakarta','Asia/Jakarta'],['Amsterdam','Europe/Amsterdam'],['New York','America/New_York'],['Makassar','Asia/Makassar'],['Singapore','Asia/Singapore'],['Tokyo','Asia/Tokyo'],['Sydney','Australia/Sydney'],['Mumbai','Asia/Kolkata'],['Dubai','Asia/Dubai'],['Nairobi','Africa/Nairobi'],['London','Europe/London'],['Lisbon','Europe/Lisbon'],['São Paulo','America/Sao_Paulo'],['Chicago','America/Chicago'],['San Francisco','America/Los_Angeles'],['Auckland','Pacific/Auckland']];
+const work=[9,17],awake=[7,22]; // working hours and waking hours, 24-hour clock
+const $=s=>document.querySelector(s);let mine=[0,1,2],h=15;
+const m=location.hash.match(/^#([\d.]+)@(\d+)$/);if(m){const a=[...new Set(m[1].split('.').map(Number))].filter(i=>cities[i]);if(a.length)mine=a;h=Math.min(23,+m[2])}
+const base=new Date();base.setMinutes(0,0,0);
+const off=z=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(base).map(x=>[x.type,+x.value]));return (Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-+base)/36e5};
+const offs=cities.map(c=>off(c[1])),at=(i,x)=>x+offs[i]-offs[mine[0]],wrap=x=>(x%24+24)%24,clock=x=>{const w=wrap(x),a=Math.floor(w);return `${String(a).padStart(2,'0')}:${String(Math.round((w-a)*60)).padStart(2,'0')}`},kind=x=>{const w=wrap(x);return w>=work[0]&&w<work[1]?'work':w>=awake[0]&&w<awake[1]?'up':''},dayword=x=>x<0?', the day before':x>=24?', the next day':'';
+const score=x=>mine.reduce((a,i)=>a+({work:0,up:3,'':20})[kind(at(i,x))]+Math.abs(wrap(at(i,x))-13)/20,0);
+function draw(){$('#rows').innerHTML=mine.map((c,r)=>`<div class="row"><div class="who"><b>${cities[c][0]}</b><span>${clock(at(c,h))}${dayword(at(c,h))}</span></div><div class="day">${Array.from({length:24},(_,x)=>`<i data-x="${x}" class="${kind(at(c,x))} ${x===h?'on':''}">${Math.floor(wrap(at(c,x)))}</i>`).join('')}</div><button data-del="${r}" aria-label="Remove ${cities[c][0]}" ${mine.length<2?'hidden':''}>×</button></div>`).join('');
+ $('#hour').value=h;$('#hour').setAttribute('aria-valuetext',`${clock(h)} in ${cities[mine[0]][0]}`);$('#add').innerHTML='<option value="">Add a city</option>'+cities.map((c,i)=>mine.includes(i)?'':`<option value="${i}">${c[0]}</option>`).join('');
+ const s=mine.filter(i=>!kind(at(i,h))),u=mine.filter(i=>kind(at(i,h))==='up'),names=a=>a.map(i=>cities[i][0]).join(' and ');$('#say').textContent=s.length?`${names(s)} would be asleep`:u.length?`Everyone is awake, but it's off hours in ${names(u)}`:'Working hours for everyone';history.replaceState(null,'',`#${mine.join('.')}@${h}`)}
+const toast=t=>{$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').hidden=true,2200)};
+$('#hour').oninput=e=>{h=+e.target.value;draw()};$('#add').onchange=e=>{if(e.target.value!==''){mine.push(+e.target.value);draw();$('#add').focus()}};
+$('#rows').onclick=e=>{const{x,del}=e.target.dataset;if(x)h=+x;else if(del){const k=offs[mine[0]];mine.splice(+del,1);h=Math.floor(wrap(h+offs[mine[0]]-k))}else return;draw()};
+$('#best').onclick=()=>{let b=0;for(let x=1;x<24;x++)if(score(x)<score(b))b=x;h=b;draw()};
+$('#copy').onclick=async()=>{const t=mine.map(i=>`${cities[i][0]} ${clock(at(i,h))}${dayword(at(i,h))}`).join('\n');try{await navigator.clipboard.writeText(t+'\n'+location.href);toast('Copied, paste it in your chat')}catch{toast('Your browser blocked copying')}};draw();
+</script>
+</body>
+</html>

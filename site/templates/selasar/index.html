@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Selasar, tiga kamar di tepi kebun</title>
+<meta name="description" content="Pilih kamar dan tanggal, lihat totalnya, lalu tanya lewat WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--malam:#0C1A20;--teras:#142830;--lampu:#F4C873;--kapur:#EDF1EC;--kabut:#A3B5B8;--garis:#29424B;--judul:'Bellefair',serif;--teks:'Instrument Sans',sans-serif;--edge:clamp(18px,4.4vw,76px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--malam);color:var(--kapur);font:400 18px/1.55 var(--teks)}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400}ul{list-style:none}h1,h2,h3{font-family:var(--judul);line-height:.96;letter-spacing:-.02em;text-wrap:balance}a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--lampu);outline-offset:3px}
+.btn{display:inline-block;background:var(--lampu);color:#241800;border:0;border-radius:4px;padding:16px 26px;font-weight:600;text-decoration:none}.btn:hover{background:#FFDA94}.btn:disabled{background:var(--garis);color:var(--kabut);cursor:default}
+.hero{position:relative;height:100svh;min-height:600px;display:grid;align-content:space-between;padding:26px var(--edge) 44px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(#0C1A2099,#0C1A2000 26%,#0C1A2000 48%,#0C1A20E0)}
+.hero>*:not(img){position:relative;z-index:1}
+.top{display:flex;gap:28px;align-items:baseline}.top strong{font:400 32px/1 var(--judul);margin-right:auto}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.sapa{display:flex;justify-content:space-between;align-items:end;gap:32px}h1{font-size:clamp(58px,9.4vw,164px);max-width:9.5ch}.sapa div{max-width:310px}.sapa p{margin-bottom:22px}
+.pesan{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);padding:16vh var(--edge)}
+.pesan h2,.jalan h2{font-size:clamp(46px,5.8vw,98px)}
+.kamar{display:grid;gap:14px;margin-top:44px}
+.kamar label{position:relative;display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr);gap:22px;align-items:center;border-radius:6px;overflow:hidden;background:var(--teras);cursor:pointer}
+.kamar input{position:absolute;opacity:0}.kamar img{width:100%;height:172px;object-fit:cover;display:block}.kamar h3{font-size:34px}.kamar p{color:var(--kabut);margin:6px 18px 8px 0;line-height:1.4}.kamar label:hover{background:#1A333D}
+.kamar label:has(:checked){box-shadow:inset 0 0 0 2px var(--lampu)}.kamar label:has(:focus-visible){outline:2px solid var(--kapur);outline-offset:3px}
+.kal{position:sticky;top:24px;align-self:start}
+.bln{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.bln h3{font-size:36px}.bln div{display:flex;gap:8px}.bln button{width:46px;height:46px;border:1px solid var(--garis);background:none;border-radius:4px;font-size:20px}.bln button:hover{border-color:var(--kabut)}.bln button:disabled{opacity:.35;cursor:default}
+.hari{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center;font-variant-numeric:tabular-nums}.hari span{color:var(--kabut);padding-bottom:8px;font-size:16px}
+.hari button{border:0;background:none;height:clamp(46px,4.2vw,62px);padding:0;border-radius:4px}.hari button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--kabut)}.hari button:disabled{color:#5C7177;cursor:default}.hari button.penuh{text-decoration:line-through}
+.hari button.antara{background:#2C4A54;border-radius:0}.hari button.ujung{background:var(--lampu);color:#241800;font-weight:600}
+.nota{border-top:1px solid var(--garis);margin-top:22px;padding-top:20px}.nota li{display:flex;justify-content:space-between;gap:20px;padding:5px 0}.nota li:last-child{font:400 38px/1.1 var(--judul);padding:14px 0 20px}.nota .btn{width:100%}.nota>p{color:var(--kabut);margin-bottom:20px}
+.jalan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:end;gap:clamp(28px,6vw,110px);background:var(--teras)}.jalan img{width:100%;height:min(86vh,60vw);object-fit:cover;display:block}.jalan>div{padding:70px 0 70px var(--edge)}.jalan p{color:var(--kabut);margin-top:22px;max-width:40ch}
+footer{padding:36px var(--edge) 44px;color:var(--kabut)}
+@media (max-width:860px){.top a{display:none}.sapa{display:block}.sapa div{margin-top:18px}.pesan,.jalan{grid-template-columns:minmax(0,1fr)}.kal{position:static}.jalan>div{padding:60px var(--edge) 0}.kamar img{height:158px}.kamar h3{font-size:29px}.kamar label{gap:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><img src="https://images.unsplash.com/photo-1759372945658-1e9f56e751bd?w=2200&q=80&auto=format&fit=crop" width="2200" height="1467" alt="Vila beratap alang-alang menyala di malam hari, di depannya kolam renang" fetchpriority="high" />
+<div class="top"><strong>Selasar</strong><a href="#kamar">Kamar</a><a href="#jalan">Cara ke sini</a></div>
+<div class="sapa"><h1>Pulang yang agak jauh</h1><div><p>Tiga kamar, satu kolam, dan kebun yang lebih luas dari rumahnya.</p><a class="btn" href="#kamar">Cek tanggal kosong</a></div></div></header>
+<main><section class="pesan" id="kamar"><div><h2>Pilih kamar, lalu tanggalnya</h2><div class="kamar" id="pilih" role="radiogroup" aria-label="Kamar"></div></div>
+<div class="kal"><div class="bln"><h3 id="bulan" aria-live="polite"></h3><div><button id="mundur" aria-label="Bulan sebelumnya">←</button><button id="maju" aria-label="Bulan berikutnya">→</button></div></div><div class="hari" id="hari"></div><div class="nota"><p id="ket"></p><ul id="nota"></ul><button class="btn" id="tanya" disabled>Tanya lewat WhatsApp</button></div></div></section>
+<section class="jalan" id="jalan"><div><h2>Mobil berhenti di jembatan</h2><p>Dari jembatan bambu, jalan kaki lima menit lewat kebun. Kabari jam datangmu, nanti kopermu ada yang bawakan.</p></div><img src="https://images.unsplash.com/photo-1668854085665-0eed599e8078?w=1700&q=80&auto=format&fit=crop" width="1700" height="1133" loading="lazy" alt="Kolam kecil di antara pohon kelapa yang rapat" /></section></main>
+<footer>Contoh penginapan, nama dan nomornya rekaan. Foto dari Unsplash oleh <a href="https://unsplash.com/@hellobalikadek19_">hellobalikadek19_</a>, <a href="https://unsplash.com/@mawiswiss">mawiswiss</a>, <a href="https://unsplash.com/@pepitamartasya">pepitamartasya</a>, <a href="https://unsplash.com/@marvelous">marvelous</a> dan <a href="https://unsplash.com/@p_kuzovkova">p_kuzovkova</a>.</footer>
+<script>
+// Ganti bagian ini
+const wa='620000000000'; // nomor WhatsApp penginapan, pakai 62
+// nama, keterangan, harga ribu Minggu sampai Kamis, harga ribu Jumat dan Sabtu, id foto Unsplash atau alamat foto sendiri
+const kamar=[['Kamar Pakis','Dinding kaca ke kebun, lantai kayu ulin',850,1100,'1774280954999-9758f11f3d41'],['Kamar Kapur','Teras sendiri, tiga langkah dari kolam',1200,1500,'1720161263981-84281892ee4b'],['Kamar Batu','Paling sejuk, langit-langit tinggi',950,1250,'1613553474179-e1eda3ea5734']];
+// Malam yang sudah terisi, contoh: '2027-01-24'. Baris contoh di bawahnya boleh dihapus.
+const penuh=[[],[],[]];
+[[4,5,12,13,14],[2,3,9,10,16,17,18],[6,7,20,21]].forEach((a,i)=>a.forEach(n=>{const d=new Date();d.setDate(d.getDate()+n);penuh[i].push(kunci(d))}));
+function kunci(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const $=s=>document.querySelector(s),foto=i=>/[.:]/.test(i)?i+'#':`https://images.unsplash.com/photo-${i}?w=700&h=420&q=80&auto=format&fit=crop`,rp=n=>'Rp'+(n*1000).toLocaleString('id-ID'),tgl=d=>d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'}),geser=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const kini=new Date();kini.setHours(0,0,0,0);let lihat=new Date(kini.getFullYear(),kini.getMonth()+(geser(kini,7).getMonth()!==kini.getMonth()?1:0),1),masuk=null,keluar=null,k=0;
+$('#pilih').innerHTML=kamar.map((r,i)=>`<label><input type="radio" name="k" value="${i}" ${i?'':'checked'}><img src="${foto(r[4])}" width="700" height="420" alt="${r[0]}"><div><h3>${r[0]}</h3><p>${r[1]}</p><span>Mulai ${rp(r[2])}</span></div></label>`).join('');
+const isi=d=>penuh[k].includes(kunci(d)),bebas=(a,b)=>{for(let d=a;d<b;d=geser(d,1))if(isi(d))return false;return true};
+function gambar(){$('#bulan').textContent=lihat.toLocaleDateString('id-ID',{month:'long',year:'numeric'});$('#mundur').disabled=lihat<=kini;const awal=(lihat.getDay()+6)%7,n=new Date(lihat.getFullYear(),lihat.getMonth()+1,0).getDate();
+ $('#hari').innerHTML=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(h=>`<span>${h}</span>`).join('')+Array.from({length:n},(_,i)=>{const d=new Date(lihat.getFullYear(),lihat.getMonth(),i+1),p=isi(d),bisaKeluar=masuk&&!keluar&&d>masuk&&bebas(masuk,d),u=+d===+masuk||+d===+keluar;return `<button data-t="${+d}" ${i?'':`style="grid-column:${awal+1}"`} class="${p?'penuh ':''}${u?'ujung':masuk&&keluar&&d>masuk&&d<keluar?'antara':''}" ${d<kini||(p&&!bisaKeluar&&!u)?'disabled':''} aria-label="${tgl(d)}${p?', terisi':''}">${i+1}</button>`}).join('');
+ const r=kamar[k];if(!masuk||!keluar){$('#ket').textContent=masuk?`Masuk ${tgl(masuk)}. Sekarang pilih tanggal pulang.`:'Pilih tanggal datang. Tanggal yang dicoret sudah terisi.';$('#nota').innerHTML='';$('#tanya').disabled=true;return}
+ let a=0,b=0;for(let d=masuk;d<keluar;d=geser(d,1))[5,6].includes(d.getDay())?b++:a++;$('#ket').textContent=`${tgl(masuk)} sampai ${tgl(keluar)}`;
+ $('#nota').innerHTML=(a?`<li><span>${a} malam biasa</span><span>${rp(a*r[2])}</span></li>`:'')+(b?`<li><span>${b} malam akhir pekan</span><span>${rp(b*r[3])}</span></li>`:'')+`<li><span>${r[0]}</span><span>${rp(a*r[2]+b*r[3])}</span></li>`;$('#tanya').disabled=false}
+$('#hari').onclick=e=>{const t=+e.target.dataset.t;if(!t)return;const d=new Date(t);if(masuk&&!keluar&&d>masuk&&bebas(masuk,d))keluar=d;else{masuk=isi(d)?null:d;keluar=null}gambar();document.querySelector(`[data-t="${t}"]`)?.focus()};
+$('#mundur').onclick=()=>{lihat=new Date(lihat.getFullYear(),lihat.getMonth()-1,1);gambar()};$('#maju').onclick=()=>{lihat=new Date(lihat.getFullYear(),lihat.getMonth()+1,1);gambar()};
+$('#pilih').onchange=e=>{k=+e.target.value;if(masuk&&(isi(masuk)||(keluar&&!bebas(masuk,keluar))))masuk=keluar=null;gambar()};
+$('#tanya').onclick=()=>open(`https://wa.me/${wa}?text=`+encodeURIComponent(`Halo Selasar, apakah ${kamar[k][0]} kosong dari ${tgl(masuk)} sampai ${tgl(keluar)}? Total di situs ${$('#nota li:last-child span:last-child').textContent}.`),'_blank','noopener');gambar();
+</script>
+</body>
+</html>

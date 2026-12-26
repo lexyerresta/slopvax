@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sill, plants for the light you have</title>
+<meta name="description" content="Drag a plant around the room and see whether it would live there." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{--wall:#A9C6E0;--floor:#7B5A48;--leaf:#12402B;--ink:#0F2A1E;--soft:#34524A;--paper:#E9F1F7;--rule:#B9CDDD;--sun:#FFE79A;--pot:#D9633A;--serif:'Gloock',serif;--edge:clamp(18px,3.8vw,66px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 'Karla',sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400}ul{list-style:none}h1,h2,h3{font-family:var(--serif);line-height:1;letter-spacing:-.025em;text-wrap:balance}a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.btn{display:inline-block;background:var(--leaf);color:#fff;border:0;border-radius:6px;padding:14px 22px;font-weight:700;text-decoration:none}.btn:hover{background:#1D5B40}
+.room{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--wall)}
+.room>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.top{position:relative;display:flex;gap:28px;padding:22px var(--edge);pointer-events:none}.top>*{pointer-events:auto}.top strong{font:400 28px/1 var(--serif);margin-right:auto}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.room h1{position:absolute;right:var(--edge);top:92px;font-size:clamp(46px,6.4vw,116px);max-width:8.4ch;text-align:right;pointer-events:none}
+.tell{position:absolute;right:var(--edge);bottom:34px;width:min(350px,calc(100% - var(--edge) * 2));background:var(--paper);padding:20px 22px 22px;border-radius:10px}.tell h2{font-size:30px;margin-bottom:6px}.tell p+p{margin:2px 0 16px;color:var(--soft)}
+.room input{position:absolute;left:0;bottom:0;width:100%;opacity:0;pointer-events:none;margin:0}.room:has(input:focus-visible) #ring{opacity:1}
+.shop{padding:14vh var(--edge)}.shop header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:46px}.shop h2{font-size:clamp(42px,5.6vw,98px);max-width:12ch}.shop header p{color:var(--soft);max-width:36ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;background:#fff;border-radius:10px;overflow:hidden;padding-bottom:20px}
+.grid svg{grid-column:1/-1;width:100%;height:290px;background:var(--wall);margin-bottom:16px}.grid li:nth-child(3n+2) svg{background:#F0C9A6}.grid li:nth-child(3n) svg{background:#C6D6A2}
+.grid h3,.grid p,.grid .btn{margin-left:20px}.grid h3{font-size:29px}.grid b{justify-self:end;font-size:22px;margin-right:20px;align-self:center}.grid p{grid-column:1/-1;margin-right:20px;color:var(--soft)}.grid .btn{margin-top:14px;justify-self:start}.grid .plain{background:none;border:0;text-decoration:underline;text-underline-offset:5px;margin:14px 20px 0 0;padding:14px 0}
+.fit{color:#17613C;font-weight:700}.meh{color:#8A3B12;font-weight:700}
+.care{background:var(--leaf);color:#EAF4EC;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px 60px;padding:15vh var(--edge);align-items:end}.care h2{font-size:clamp(42px,6vw,108px)}.care p{max-width:42ch;font-size:20px;margin-bottom:18px}
+footer{padding:28px var(--edge) 40px;color:var(--soft)}
+@media (max-width:860px){.top a{display:none}.room h1{top:74px;font-size:12.4vw}.tell{bottom:16px;right:16px;left:16px;width:auto}.grid{grid-template-columns:minmax(0,1fr)}.care{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main><section class="room" id="room"><svg id="scene" aria-hidden="true"></svg><div class="top"><strong>Sill</strong><a href="#shop">Plants</a><a href="#care">Care</a></div><h1>Would it live here?</h1>
+<input type="range" id="x" min="0" max="100" value="36" aria-label="How far the plant stands from the window" /><div class="tell"><h2 id="t1"></h2><p id="t2" aria-live="polite"></p><p id="t3"></p><button class="btn" id="swap">Try another plant</button></div></section>
+<section class="shop" id="shop"><header><h2>Sorted for that spot</h2><p id="spot"></p></header><ul class="grid" id="grid"></ul></section>
+<section class="care" id="care"><h2>Most plants die of kindness</h2><div><p>Push a finger into the soil. If it feels cool, leave the watering can where it is and check again on Sunday.</p><a href="mailto:plants@example.com?subject=My%20plant%20looks%20sad">Send us a photo of a sad plant</a></div></section></main>
+<footer>Sample shop. Every plant here is drawn by the page.</footer>
+<script>
+// Your plants: [name, shape, least light, most light (0 dark, 100 full sun), note, price]
+const plants=[['Snake plant','blades',8,70,'Forgives a month away.',24],['Split-leaf monstera','monstera',30,72,'Wants room to be dramatic.',46],['Barrel cactus','cactus',70,100,'Water it when you remember.',18],['Boston fern','fern',18,52,'Likes the bathroom best.',22],['Golden pothos','vine',12,62,'Will reach the floor by June.',16],['Rubber fig','fig',38,82,'Dust the leaves, it shows.',38]];
+const $=s=>document.querySelector(s);let at=1,W=1400,H=900,fl=0,win=null;
+const light=x=>Math.round(100*Math.exp(-Math.pow(x/100*2.1,1.35))),R=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const leaf=(x,y,a,l,w,f,v)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><path d="M0 0C${w} ${-l*.25} ${w*.9} ${-l*.75} 0 ${-l}C${-w*.9} ${-l*.75} ${-w} ${-l*.25} 0 0Z" fill="${f}"/>${v?`<path d="M0 0V${-l*.9}" stroke="${v}" stroke-width="1.6"/>`:''}</g>`;
+// Draws a plant with its pot standing on 0,0. sad goes from 0 (happy) to 1 (not for long).
+function grow(k,sad){const g=(a,b)=>mix(mix(a,b||a,.5),'#B99A4B',sad*.75),A=g('#1F6B45'),B=g('#2F8A56'),C=g('#14503A'),V=mix('#8FC79A','#D9C48A',sad);let s='';
+ if(k==='blades')for(let i=0;i<11;i++){const a=(i-5)*(4+sad*9),l=150+R(i)*110-Math.abs(i-5)*11;s+=leaf((i-5)*6,-92,a,l,13,i%2?A:C)+`<g transform="translate(${(i-5)*6} -92) rotate(${a})"><path d="M-5 ${-l*.3}q5 7 10 0M-6 ${-l*.5}q6 7 12 0M-4 ${-l*.7}q4 6 8 0" fill="none" stroke="${V}" stroke-width="3"/></g>`}
+ if(k==='monstera')[[-64,190],[-34,262],[-6,300],[24,270],[52,205],[78,140],[-86,128]].forEach(([a,l],i)=>{const t=(a+Math.sign(a||1)*sad*34)*Math.PI/180,x=Math.sin(t)*l*.86,y=-92-Math.cos(t)*l*.8,z=.72+R(i)*.36,r=a*.8+Math.sign(a||1)*sad*40;s+=`<path d="M0 -90Q${x*.25} ${y*.7} ${x} ${y}" fill="none" stroke="${C}" stroke-width="5"/><g transform="translate(${x} ${y}) rotate(${r}) scale(${z})"><path d="M0 16C44 34 78 4 70 -34L38 -30 66 -48C58 -78 36 -96 26 -98L20 -62 12 -106Q4 -114 0 -116Q-4 -114 -12 -106L-20 -62 -26 -98C-36 -96 -58 -78 -66 -48L-38 -30 -70 -34C-78 4 -44 34 0 16Z" fill="${i%2?A:B}"/><path d="M0 12V-100" stroke="${V}" stroke-width="2.4"/></g>`});
+ if(k==='cactus'){s+=`<g transform="rotate(${sad*12} 0 -92)"><rect x="-62" y="-232" width="124" height="150" rx="60" fill="${A}"/>`;for(let i=-2;i<=2;i++){s+=`<path d="M${i*22} -88Q${i*31} -160 ${i*12} -228" fill="none" stroke="${C}" stroke-width="5"/>`;for(let j=0;j<5;j++){const y=-108-j*25,x=i*(26-Math.abs(j-1.6)*3);s+=`<path d="M${x} ${y}l-7 -6M${x} ${y}l7 -6M${x} ${y}v-9" stroke="#F3E9C6" stroke-width="1.8"/>`}}s+=`<circle cx="-8" cy="-234" r="12" fill="#E4508A"/><circle cx="12" cy="-236" r="10" fill="#F27BA8"/></g>`}
+ if(k==='fern')for(let i=0;i<17;i++){const d=(i-8)/8,l=150+R(i)*70,dx=d*l*.95,top=-92-(1-Math.abs(d)*.7)*l*(.95-sad*.5),ey=-92-(1-Math.abs(d))*l*.75+Math.abs(d)*(40+sad*60),q=t=>[(1-t)**2*0+2*(1-t)*t*dx*.45+t*t*dx,(1-t)**2*-92+2*(1-t)*t*top+t*t*ey];for(let j=2;j<15;j++){const t=j/15,[x,y]=q(t),[u,w]=q(t+.04),a=Math.atan2(w-y,u-x)*180/Math.PI+90,z=(1-t*.7)*36;s+=leaf(x,y,a-64,z,6.6,i%2?A:B)+leaf(x,y,a+64,z,6.6,i%2?B:A)}}
+ if(k==='vine')for(let i=0;i<9;i++){const d=(i-4)/4,l=70+R(i+3)*130;for(let j=0;j<7;j++){const t=j/6,x=d*(34+t*62)+Math.sin(j*1.7+i)*7,y=-104-Math.sin(t*2.2)*42*(1-Math.abs(d)*.3)+t*t*l,yy=Math.min(-10,y);s+=leaf(x,yy,d*95+(j%2?52:-52)+(d<0?-60:60)*t+sad*30*Math.sign(d||1),38-t*8,17,j%3?B:mix(B,'#D8E27A',.55*(1-sad)),V)}}
+ if(k==='fig'){s+=`<path d="M0 -88C-8 -170 10 -220 0 -330M-2 -190Q34 -220 44 -262M2 -160Q-32 -196 -44 -226" fill="none" stroke="#6B4A36" stroke-width="8" stroke-linecap="round"/>`;for(let i=0;i<19;i++){const t=i/18,y=-150-t*180,d=i%2?1:-1,x=d*(8+R(i)*(i>5&&i<14?40:16));s+=leaf(x,y,d*(38+R(i+9)*42+sad*50)*(1-t*.55),66+R(i+2)*22,21,i%3?A:C,V)}}
+ return s+`<path d="M-58 -100H58L45 0H-45Z" fill="#D9633A"/><path d="M-64 -112H64V-88H-64Z" fill="#E87A4F"/>`}
+const fit=(p,l)=>l<p[2]?(p[2]-l)/Math.max(10,p[2])*-1:l>p[3]?(l-p[3])/Math.max(10,100-p[3]):0,sad=(p,l)=>Math.min(1,Math.abs(fit(p,l))*1.1);
+const words=(p,l)=>{const f=fit(p,l);return f===0?'Happy here.':f<0?(f<-.5?'Too dark. It would last until spring.':'A little dark. It will lean for the window.'):f>.5?'Too much sun. The leaves will burn.':'Bright for it. Pull it back a step.'};
+function room(){W=$('#room').clientWidth;H=$('#room').clientHeight;const small=W<860;fl=H*(small?.63:.8);const w=Math.min(W*(small?.36:.23),330),h=Math.min(fl*.62,520),x=W*.05,y=small?fl-h-70:fl-h-90;win={x,y,w,h};
+ $('#scene').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#scene').innerHTML=`<path d="M0 ${fl}H${W}V${H}H0Z" fill="#7B5A48"/><path d="M0 ${fl}H${W}" stroke="#E9F1F7" stroke-width="16"/>${[.3,.62].map(t=>`<path d="M0 ${fl+(H-fl)*t}H${W}" stroke="#6A4B3B" stroke-width="2"/>`).join('')}
+ <path d="M${x+w} ${y}L${W*.62} ${fl}V${H}H${x+w*.3}L${x} ${y+h}Z" fill="#FFE79A" opacity=".34"/><path d="M${x} ${y}H${x+w}V${y+h}H${x}Z" fill="#FFF6D2"/><path d="M${x} ${y+h*.72}Q${x+w*.3} ${y+h*.58} ${x+w*.55} ${y+h*.7}T${x+w} ${y+h*.64}V${y+h}H${x}Z" fill="#8DB48E"/><circle cx="${x+w*.66}" cy="${y+h*.24}" r="${w*.13}" fill="#FFD34D"/><path d="M${x} ${y}H${x+w}V${y+h}H${x}ZM${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" fill="none" stroke="#fff" stroke-width="12"/><path d="M${x-22} ${y+h+10}H${x+w+22}" stroke="#fff" stroke-width="18"/><g id="plant" style="cursor:grab"></g>`;draw(true)}
+const px=x=>{const a=win.x+win.w*.75,b=W*(W<860?.86:.64);return a+(b-a)*x/100};
+function draw(all){const x=+$('#x').value,l=light(x),p=plants[at],z=Math.min(1.5,fl/560)*(W<860?.72:1);$('#plant').setAttribute('transform',`translate(${px(x)} ${fl+(H-fl)*(W<860?.1:.36)}) scale(${z})`);$('#plant').innerHTML=`<ellipse rx="92" ry="13" cx="${14+x*.2}" cy="2" fill="#2E1D14" opacity=".35"/><circle id="ring" cy="-170" r="200" fill="none" stroke="#12402B" stroke-width="3" opacity="0"/>`+grow(p[1],sad(p,l));
+ const m=(x/100*5).toFixed(1);$('#t1').textContent=p[0];$('#t2').textContent=words(p,l);$('#t3').textContent=`${m} m from the window, ${l}% of the light outside.`;$('#x').setAttribute('aria-valuetext',`${m} metres. ${words(p,l)}`);if(all)shelf()}
+function shelf(){const l=light(+$('#x').value);$('#spot').textContent=`You left the plant ${(+$('#x').value/20).toFixed(1)} m from the window. The ones that suit it come first.`;
+ $('#grid').innerHTML=plants.map((p,i)=>[p,i,Math.abs(fit(p,l))]).sort((a,b)=>a[2]-b[2]).map(([p,i,f])=>`<li><svg viewBox="-230 -432 460 456" aria-hidden="true">${grow(p[1],0)}</svg><h3>${p[0]}</h3><b>$${p[5]}</b><p>${p[4]}</p><p class="${f?'meh':'fit'}">${words(p,l)}</p><a class="btn" href="mailto:plants@example.com?subject=${encodeURIComponent('I would like a '+p[0])}">Order it</a><button class="plain" data-i="${i}">Put it in the room</button></li>`).join('')}
+$('#x').oninput=()=>draw(true);$('#swap').onclick=()=>{at=(at+1)%plants.length;draw()};$('#grid').onclick=e=>{const i=e.target.dataset.i;if(i){at=+i;draw();$('#room').scrollIntoView();$('#x').focus({preventScroll:true})}};
+const S=$('#scene');let hold=false;const to=e=>{const r=S.getBoundingClientRect(),a=px(0),b=px(100);$('#x').value=((e.clientX-r.left)-a)/(b-a)*100;draw()};S.onpointerdown=e=>{hold=true;S.setPointerCapture(e.pointerId);to(e)};S.onpointermove=e=>{if(hold)to(e)};S.onpointerup=S.onpointercancel=()=>{if(hold){hold=false;shelf()}};
+new ResizeObserver(room).observe($('#room'));room();
+</script>
+</body>
+</html>

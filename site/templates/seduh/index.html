@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Seduh, coffee with the timer built in</title>
+<meta name="description" content="Pick your cups, press start, and pour along with the curve." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--roast:#2B0F04;--deep:#1C0902;--clay:#4A1D0A;--steam:#CFE6F5;--milk:#F6ECE4;--husk:#D0A78F;--line:#6A3419;--edge:clamp(18px,3.8vw,66px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--roast);color:var(--milk);font:400 18px/1.5 'Rethink Sans',sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:400}ul{list-style:none}a{color:inherit;text-underline-offset:5px}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.93;text-wrap:balance}
+:focus-visible{outline:3px solid var(--steam);outline-offset:3px}
+.top{position:absolute;z-index:2;left:0;right:0;display:flex;gap:28px;padding:24px var(--edge)}.top strong{margin-right:auto;font-size:26px;font-weight:800;letter-spacing:-.05em;line-height:1.1}.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.brew{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#3B1505}
+.brew>img{grid-column:2;grid-row:1;width:100%;height:100svh;position:sticky;top:0;object-fit:cover;object-position:50% 60%}
+.pan{grid-column:1;grid-row:1;display:flex;flex-direction:column;padding:92px var(--edge) 28px;min-height:100svh}
+h1{font-size:clamp(42px,5vw,88px);max-width:13ch}
+.set{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:28px}.set div{display:flex;align-items:center;gap:4px}.set span{color:var(--husk);margin-right:8px}
+.set button{border:0;background:none;border-radius:8px;padding:9px 14px}.set button:hover{background:var(--clay)}.set button[aria-pressed=true]{background:var(--milk);color:var(--roast);font-weight:500}
+.now{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:auto;padding-top:30px}.now b{display:block;font-weight:800;font-size:clamp(88px,min(13vw,24vh),230px);line-height:.76;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--steam)}.now b small{font-size:.28em;letter-spacing:-.03em;margin-left:.1em}
+.now p{text-align:right;max-width:250px;font-size:20px;line-height:1.35}.now p strong{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em;font-weight:700;margin-bottom:6px}
+.plot{position:relative;margin-top:26px;cursor:ew-resize;touch-action:pan-y;user-select:none}.plot svg{display:block;width:100%;height:clamp(150px,23vh,240px);overflow:visible}.plot input{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;width:100%}.plot:has(:focus-visible){outline:3px solid var(--steam);outline-offset:6px}
+.go{display:flex;gap:12px;align-items:center;margin-top:22px}.go p{margin-left:auto;color:var(--husk)}
+.btn{display:inline-block;background:var(--steam);color:#0D2230;border:0;border-radius:10px;padding:17px 30px;font-weight:700;text-decoration:none;font-size:19px}.btn:hover{background:#fff}.line{background:none;border:1px solid var(--line);border-radius:10px;padding:16px 22px}.line:hover{border-color:var(--husk)}
+.beans{background:var(--deep);padding:16vh var(--edge)}.beans h2{font-size:clamp(44px,6.6vw,118px);max-width:12ch;margin-bottom:60px}
+.beans li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto auto;gap:12px 32px;align-items:center;padding:28px 0;border-top:1px solid var(--clay)}.beans h3{font-weight:700;font-size:clamp(28px,3.2vw,52px);letter-spacing:-.04em;line-height:1}.beans li p{color:var(--husk)}.beans li b{font-weight:700;font-size:26px;font-variant-numeric:tabular-nums}
+.mail{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:30px 60px;background:var(--steam);color:#0D2230;padding:13vh var(--edge);align-items:end}.mail h2{font-size:clamp(44px,6.6vw,118px)}.mail p{max-width:36ch;margin-bottom:20px;font-size:20px}.mail a{font-weight:700}
+footer{padding:28px var(--edge) 42px;color:var(--husk)}
+@media (max-width:860px){.top a{display:none}.brew{grid-template-columns:minmax(0,1fr)}.brew>img{grid-column:1;opacity:.28;height:100%;position:absolute;inset:0}.pan{position:relative;padding-top:84px}.beans li{grid-template-columns:minmax(0,1fr) auto}.beans li p{grid-column:1/-1;grid-row:2}.beans li a{justify-self:start}.mail{grid-template-columns:minmax(0,1fr)}.now p{font-size:17px}.now p strong{font-size:23px}.go p{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><strong>Seduh</strong><a href="#beans">Beans</a><a href="#letters">Write to us</a></header>
+<main><section class="brew"><img src="https://images.unsplash.com/photo-1729277133095-bff46b56c29a?w=1400&q=80&auto=format&fit=crop" width="1400" height="2100" alt="Water falling into an amber glass coffee dripper against a brown wall" fetchpriority="high" />
+<div class="pan"><h1>Three minutes, poured together</h1><div class="set"><div id="cups" role="group" aria-label="Cups"></div><div id="taste" role="group" aria-label="Strength"></div></div>
+<div class="now"><b id="g"></b><p aria-live="polite"><strong id="step"></strong><span id="say"></span></p></div>
+<div class="plot" id="plot"><svg id="svg" aria-hidden="true"></svg><input type="range" id="at" min="0" max="180" value="0" aria-label="Time in the brew, in seconds" /></div>
+<div class="go"><button class="btn" id="play">Start pouring</button><button class="line" id="zero">Start over</button><p id="need"></p></div></div></section>
+<section class="beans" id="beans"><h2>Beans that like this recipe</h2><ul id="list"></ul></section>
+<section class="mail" id="letters"><h2>Tell us how it tasted</h2><div><p>Too sour? Grind finer. Too bitter? Go coarser. Still odd? Send us a photo of the grounds.</p><a href="mailto:brew@example.com">brew@example.com</a></div></section></main>
+<footer>Sample roaster. Photograph from Unsplash by <a href="https://unsplash.com/@btcarpenter">btcarpenter</a>.</footer>
+<script>
+// Your recipe. Steps: [name, what to do, share of the water by the end, starts at second, pours for seconds]
+const steps=[['Bloom','Wet all the grounds, then wait',.14,0,10],['First pour','Slow circles from the middle',.42,45,20],['Second pour','Same height, same pace',.72,75,20],['Last pour','Finish in the centre',1,105,20],['Hands off','Let it drain',1,125,0]],total=180,perCup=15;
+const strength=[['Light',17],['Even',16],['Strong',14]];
+// Your beans: [name, notes, price, weight]
+const beans=[['Kebun Atas','Orange peel, honey, black tea',18,'250 g'],['Dua Sungai','Cocoa, toasted peanut, low acid',16,'250 g'],['Panen Kedua','Ripe pineapple, a little wild',21,'200 g']];
+const $=s=>document.querySelector(s);let cups=2,tw=1,t=0,on=false,demo=true,last=0,ac,prev=-1;
+const dose=()=>cups*perCup,water=()=>Math.round(dose()*strength[tw][1]);
+const share=s=>{let v=0;for(const [,,end,a,d] of steps){if(s<a)break;v=d&&s<a+d?v+(end-v)*(s-a)/d:end}return v},idx=s=>steps.findLastIndex(p=>s>=p[3]);
+$('#list').innerHTML=beans.map(b=>`<li><h3>${b[0]}</h3><p><span>${b[1]}</span>, <span>${b[3]}</span></p><b>$${b[2]}</b><a class="line" style="text-decoration:none" href="mailto:brew@example.com?subject=${encodeURIComponent('One bag of '+b[0])}" aria-label="Order ${b[0]}">Order a bag</a></li>`).join('');
+let W=800,H=200;const X=s=>s/total*W,Y=v=>H-8-v*(H-26);
+function chart(){W=$('#plot').clientWidth;H=$('#svg').clientHeight;let d='';for(let s=0;s<=total;s++)d+=(s?'L':'M')+X(s).toFixed(1)+' '+Y(share(s)).toFixed(1);
+ $('#svg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('#svg').innerHTML=`<defs><clipPath id="c"><rect id="cr" height="${H+20}" y="-10" width="0"/></clipPath></defs><path d="${d}V${H}H0Z" fill="#4A1D0A"/><path d="${d}V${H}H0Z" fill="#8C4A28" clip-path="url(#c)"/><path d="${d}" fill="none" stroke="#D0A78F" stroke-width="2"/>${steps.map(s=>`<text x="${X(s[3])+8}" y="${H-12}" fill="#F6ECE4" font-size="16">${s[3]/60|0}:${String(s[3]%60).padStart(2,'0')}</text>`).filter((_,i)=>W>520||i%2===0).join('')}<circle id="dot" r="11" fill="#CFE6F5"/>`;draw()}
+function beep(){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}
+function draw(){const v=share(t),i=idx(t),s=steps[i],n=steps[i+1],pouring=t<s[3]+s[4],done=t>=total;$('#g').innerHTML=`${Math.round(v*water())}<small>g</small>`;$('#step').textContent=done?'Drink it':s[0];$('#say').textContent=done?'Swirl the pot first.':pouring?`${s[1]}, up to ${Math.round(s[2]*water())} g`:n?`Next pour in ${Math.ceil(n[3]-t)} s`:s[1];
+ $('#dot').setAttribute('cx',X(t));$('#dot').setAttribute('cy',Y(v));$('#cr').setAttribute('width',X(t));$('#at').value=t;$('#need').textContent=`${dose()} g coffee, ${water()} g water`;$('#play').textContent=on?'Pause':t>0&&!done&&!demo?'Carry on':'Start pouring';if(on&&i!==prev&&prev>=0)beep();prev=i}
+function tick(now){if(!on)return;t=Math.min(total,t+Math.max(0,now-last)/1000);last=now;if(t>=total){on=false;beep()}draw();if(on)requestAnimationFrame(tick)}
+$('#play').onclick=()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();if(t>=total||demo)t=0;demo=false;on=!on;last=performance.now();draw();if(on)requestAnimationFrame(tick)};$('#zero').onclick=()=>{demo=on=false;t=0;prev=-1;draw()};
+const sets=()=>{$('#cups').innerHTML='<span>Cups</span>'+[1,2,3,4].map(n=>`<button data-c="${n}" aria-pressed="${n===cups}">${n}</button>`).join('');$('#taste').innerHTML='<span>Strength</span>'+strength.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===tw}">${s[0]}</button>`).join('')};
+$('.set').onclick=e=>{const{c,s}=e.target.dataset;if(c)cups=+c;else if(s)tw=+s;else return;sets();draw();document.querySelector(c?`[data-c="${c}"]`:`[data-s="${s}"]`).focus()};
+$('#at').oninput=e=>{demo=false;t=+e.target.value;draw()};const P=$('#plot'),to=e=>{const r=P.getBoundingClientRect();t=Math.max(0,Math.min(total,(e.clientX-r.left)/r.width*total));draw()};P.onpointerdown=e=>{demo=false;P.setPointerCapture(e.pointerId);to(e)};P.onpointermove=e=>{if(P.hasPointerCapture(e.pointerId))to(e)};
+sets();new ResizeObserver(chart).observe(P);t=52;chart();
+</script>
+</body>
+</html>

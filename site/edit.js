@@ -25,7 +25,7 @@ window.SlopEdit = (() => {
     if (how === 'raw') return v;
     if (how === 'attr') return html(v).replaceAll('"', '&quot;');
     if (how === 'html') return html(v);
-    if (how === 'jshtml') return html(v).replace(/[\\`]/g, '\\$&').replaceAll('${', '\\${');
+    if (how === 'jshtml') return html(v).replaceAll("'", '&#39;').replaceAll('"', '&quot;').replace(/[\\`]/g, '\\$&').replaceAll('${', '\\${');
     return v.replace(/[<>]/g, '').replaceAll('"', '\u201d').replaceAll('\\', '\\\\').replaceAll(how, '\\' + how).replaceAll('${', '$ {');
   };
 
@@ -49,6 +49,27 @@ window.SlopEdit = (() => {
     roda: [
       [/BASE=(\d+)/g, () => ['Starting price', 'Harga dasar'], num],
       [/\['[A-Z]\w+','[^']+',(?:'[^']+',)?(\d+)\]/g, (s, i) => ((n) => [n + ', extra price', n + ', tambahan harga'])(before(s, i, /\['([A-Z]\w+)','/g)), num]],
+    warung: [
+      [/\['[^']+','[^']+',(\d+),'/g, (s, i) => ((n) => [n + ', price in thousands', n + ', harga (ribu)'])(before(s, i, /\['([^']+)','[^']+',/g)), num]],
+    selasar: [
+      [/\['[^']+','[^']+',(\d+),\d+,'/g, (s, i) => ((n) => [n + ', weeknight in thousands', n + ', malam biasa (ribu)'])(before(s, i, /\['([^']+)','[^']+',/g)), num],
+      [/\['[^']+','[^']+',\d+,(\d+),'/g, (s, i) => ((n) => [n + ', weekend in thousands', n + ', akhir pekan (ribu)'])(before(s, i, /\['([^']+)','[^']+',/g)), num]],
+    lereng: [
+      [/mulai='(\d{4}-\d\d-\d\d)T/g, () => ['Race date', 'Tanggal lomba'], 'date', 'one'],
+      [/mulai='[\d-]+T(\d\d:\d\d)/g, () => ['Start time', 'Jam mulai'], 'time', 'one'],
+      [/biaya:(\d+)/g, (s, i) => ((n) => [n + ', price in thousands', n + ', biaya (ribu)'])(before(s, i, /\{n:'([^']+)'/g)), num]],
+    seduh: [
+      [/\['[^']+','[^']+',(\d+),'/g, (s, i) => ((n) => [n + ', price', n + ', harga'])(before(s, i, /\['([^']+)','[^']+',/g)), num]],
+    sill: [
+      [/\['[^']+','\w+',\d+,\d+,'[^']+',(\d+)\]/g, (s, i) => ((n) => [n + ', price', n + ', harga'])(before(s, i, /\['([^']+)','\w+',\d+/g)), num]],
+    overlap: [
+      [/work=(\[\d+,\d+\])/g, () => ['Working hours', 'Jam kerja'], 'hours', 'one'],
+      [/awake=(\[\d+,\d+\])/g, () => ['Waking hours', 'Jam bangun'], 'hours', 'one']],
+    margin: [
+      [/from:\[(\d{4}),/g, (s, i, n) => [`Job ${n + 1}, first year`, `Pekerjaan ${n + 1}, tahun masuk`], num],
+      [/from:\[\d{4},(\d+)/g, (s, i, n) => [`Job ${n + 1}, first month`, `Pekerjaan ${n + 1}, bulan masuk`], num],
+      [/to:\[(\d{4}),/g, (s, i, n) => [`Job ${n + 2}, last year`, `Pekerjaan ${n + 2}, tahun keluar`], num],
+      [/to:\[\d{4},(\d+)/g, (s, i, n) => [`Job ${n + 2}, last month`, `Pekerjaan ${n + 2}, bulan keluar`], num]],
   };
   const show = { hours: (v) => (v === 'null' ? '' : v.replace(/[[\]]/g, '').replace(',', '-')) };
   const read = {
