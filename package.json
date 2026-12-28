@@ -9,6 +9,6 @@
   "scripts": { "test": "node skills/slopvax/scripts/slopvax.mjs scan examples/alive --genome examples/alive/slopvax.genome.json --gate 85" },
   "keywords": ["ai-slop", "design", "lint", "ui", "claude-skill", "design-system"],
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/lexyerresta/slopvax.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/nodezio-hq/slopvax.git" },
   "homepage": "https://slopvax.nodezio.com"
 }

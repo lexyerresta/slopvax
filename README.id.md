@@ -41,8 +41,8 @@ Masing-masing satu file HTML, tanpa build. Coba langsung di [slopvax.nodezio.com
 | [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Pesanan, penjualan, dan stok toko kecil. Semua tombolnya jalan. |
 
 ```bash
-npx github:lexyerresta/slopvax templates            # daftar template
-npx github:lexyerresta/slopvax new kotak my-site    # membuat my-site/index.html
+npx github:nodezio-hq/slopvax templates            # daftar template
+npx github:nodezio-hq/slopvax new kotak my-site    # membuat my-site/index.html
 ```
 
 Sebelum online: ganti teks, foto, dan semua alamat `example.com`.
