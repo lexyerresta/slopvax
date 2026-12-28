@@ -42,8 +42,8 @@ One HTML file each, no build step. Preview them live at [slopvax.nodezio.com](ht
 | [**Loka**](https://slopvax.nodezio.com/templates/loka/) | Dashboard | Orders, sales and stock for a small shop. Every control works. |
 
 ```bash
-npx github:lexyerresta/slopvax templates            # list them
-npx github:lexyerresta/slopvax new kotak my-site    # writes my-site/index.html
+npx github:nodezio-hq/slopvax templates            # list them
+npx github:nodezio-hq/slopvax new kotak my-site    # writes my-site/index.html
 ```
 
 Before you publish: replace the copy, the photos and every `example.com` address. The scanner flags those addresses until you do.
@@ -85,7 +85,7 @@ SLOPVAX treats slop as an infection and works like an immune system:
 
 ## Install
 
-**As a Claude Code skill**: `npx skills add lexyerresta/slopvax`, or copy `skills/slopvax/` to `~/.claude/skills/slopvax/`
+**As a Claude Code skill**: `npx skills add nodezio-hq/slopvax`, or copy `skills/slopvax/` to `~/.claude/skills/slopvax/`
 (or `.claude/skills/slopvax/` inside a project). It triggers on any UI work.
 
 **Scanner** (Node ≥ 18, no dependencies):

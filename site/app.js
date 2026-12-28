@@ -31,7 +31,7 @@
     worn[theme].forEach((c, i) => root.style.setProperty(vars[i], c));
     $('meta[name="theme-color"]').content = worn[theme][0];
   };
-  const wear = (x) => { worn = x; skin(); $('#cmd1').textContent = `npx github:lexyerresta/slopvax new ${x.id} my-site`; };
+  const wear = (x) => { worn = x; skin(); $('#cmd1').textContent = `npx github:nodezio-hq/slopvax new ${x.id} my-site`; };
 
   // ── viewer: the page is laid out at a real screen width, then scaled to fit the window ──
   const box = $('#viewer'), body = $('#v_body'), vf = $('#v_frame'), phone = matchMedia('(max-width: 760px)');
